@@ -70,7 +70,7 @@ function connect() {
   };
 }
 
-/** @type {SharedWorkerGlobalScope} */ (self).onconnect = (event) => {
+/** @type {typeof self & SharedWorkerGlobalScope} */ (self).onconnect = (event) => {
   const port = event.ports[0];
   ports.add(port);
   port.start();
