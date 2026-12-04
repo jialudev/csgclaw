@@ -1,12 +1,12 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { WorkspaceFeedback } from "@/components/business/Feedback";
+import { WorkspaceFeedback } from "csgclaw-ui/business/Feedback";
 import userEvent from "@testing-library/user-event";
 import { TooltipProvider } from "@/components/ui";
 import { WorkspaceControllerProvider } from "@/hooks/workspace";
 import type { WorkspaceController } from "@/hooks/workspace";
-import { emptyAuthStatus } from "@/models/auth";
-import type { TranslateFn } from "@/models/conversations";
+import { emptyAuthStatus } from "csgclaw-ui/internal/models/auth.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 import { AccountSection } from "@/pages/SettingsPage/sections/AccountSection";
 import { AppearanceSection } from "@/pages/SettingsPage/sections/AppearanceSection";
 import { NotificationsSection } from "@/pages/SettingsPage/sections/NotificationsSection";

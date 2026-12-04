@@ -6,8 +6,12 @@ import {
   parseAgentActivity,
   parseDeliveryCommand,
   parsePlainAgentCommand,
-} from "@/models/agentActivity";
-import { AgentActivityKinds, AgentActivityMsgTypes, CSGCLAW_AGENT_ACTIVITY_TYPE } from "@/shared/constants/messages";
+} from "csgclaw-ui/internal/models/agentActivity.ts";
+import {
+  AgentActivityKinds,
+  AgentActivityMsgTypes,
+  CSGCLAW_AGENT_ACTIVITY_TYPE,
+} from "csgclaw-ui/internal/shared/constants/messages.ts";
 
 describe("agent activity model", () => {
   it("parses tool activity payloads", () => {

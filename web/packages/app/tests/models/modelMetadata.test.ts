@@ -5,7 +5,7 @@ import {
   formatContextSize,
   parseContextSize,
   DEFAULT_CONTEXT_TOKENS,
-} from "@/models/modelMetadata";
+} from "csgclaw-ui/internal/models/modelMetadata.ts";
 describe("context display units", () => {
   it("uses decimal K tokens and switches to M tokens at one million tokens", () => {
     expect(DEFAULT_CONTEXT_TOKENS).toBe(200000);

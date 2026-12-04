@@ -1,14 +1,14 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { workspaceQueryKeys } from "@/hooks/workspace/workspaceQueries";
-import { createTranslator } from "@/shared/i18n";
+import { workspaceQueryKeys } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import { OutdatedDataNotice } from "./OutdatedDataNotice";
 
 const dismissMock = vi.fn().mockResolvedValue(undefined);
 
-vi.mock("@/api/app", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@/api/app")>();
+vi.mock("csgclaw-ui/internal/api/app.ts", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("csgclaw-ui/internal/api/app.ts")>();
   return {
     ...actual,
     dismissOutdatedDataNotice: () => dismissMock(),

@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { CalendarClock } from "lucide-react";
 import { InlineError, Button, PopoverAnchor, PopoverContent, PopoverRoot, TextArea } from "@/components/ui";
-import { AgentAvatarContent } from "@/components/business/AgentAvatar";
-import type { AgentLike } from "@/models/agents";
-import type { TranslateFn } from "@/models/conversations";
+import { AgentAvatarContent } from "csgclaw-ui/business/AgentAvatar";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 import { executorName, scheduledTaskExecutors, scheduledTaskMention } from "@/models/scheduledTasks";
 import styles from "./ScheduledTaskStart.module.css";
 

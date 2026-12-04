@@ -1,6 +1,11 @@
 import { describe, it, expect } from "vitest";
-import { applyIMEvent, mergeConversationMessageSnapshot, type IMData, type IMMessage } from "./conversations";
-import { conversationCompacting, type CompactionOperation } from "./contextCompaction";
+import {
+  applyIMEvent,
+  mergeConversationMessageSnapshot,
+  type IMData,
+  type IMMessage,
+} from "csgclaw-ui/internal/models/conversations.ts";
+import { conversationCompacting, type CompactionOperation } from "csgclaw-ui/internal/models/contextCompaction.ts";
 const operation: CompactionOperation = {
   id: "compact",
   epoch: 0,

@@ -1,8 +1,8 @@
 import { createRef } from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { ConversationMessageList } from "@/components/business/ConversationPane";
-import type { AgentLike } from "@/models/agents";
-import type { IMConversation, IMUser, TranslateFn } from "@/models/conversations";
+import { ConversationMessageList } from "csgclaw-ui/business/ConversationPane";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
+import type { IMConversation, IMUser, TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 
 const t: TranslateFn = (key) => key;
 

@@ -9,7 +9,7 @@ import {
   type RefObject,
 } from "react";
 import { TextArea } from "@/components/ui";
-import { matchComposerCommand } from "@/models/slashCommands";
+import { matchComposerCommand } from "csgclaw-ui/internal/models/slashCommands.ts";
 import styles from "../StartTaskPage.module.css";
 
 type TaskPromptEditorProps = Omit<ComponentProps<typeof TextArea>, "ref" | "value" | "onScroll"> & {

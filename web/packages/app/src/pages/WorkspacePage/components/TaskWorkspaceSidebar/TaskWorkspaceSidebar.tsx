@@ -1,16 +1,20 @@
 import { useMemo, useState } from "react";
-import { emptyConversationFilters } from "@/models/conversationAgentFilter";
-import { SidebarChevronIcon } from "@/components/business/Icons";
+import { emptyConversationFilters } from "csgclaw-ui/internal/models/conversationAgentFilter.ts";
+import { SidebarChevronIcon } from "csgclaw-ui/business/Icons";
 import { Plus } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { TaskConversationList } from "@/components/business/TaskConversationList";
-import { resolveAgentChannelUserID, agentRuntimeOptions, isManagerAgent } from "@/models/agents";
-import { resolveConversationUser, agentMatchesUser, userIDForLocalIdentity } from "@/models/conversations";
-import { pathForPane, WorkspacePaneTypes } from "@/models/routing";
+import { TaskConversationList } from "csgclaw-ui/business/TaskConversationList";
+import { resolveAgentChannelUserID, agentRuntimeOptions, isManagerAgent } from "csgclaw-ui/internal/models/agents.ts";
+import {
+  resolveConversationUser,
+  agentMatchesUser,
+  userIDForLocalIdentity,
+} from "csgclaw-ui/internal/models/conversations.ts";
+import { pathForPane, WorkspacePaneTypes } from "csgclaw-ui/internal/models/routing.ts";
 import { Tooltip } from "@/components/ui";
 import type { WorkspaceSidebarProps } from "@/hooks/workspace/contracts/sidebar";
-import type { TaskEntryController } from "@/hooks/workspace/useTaskEntry";
-import type { IMConversation } from "@/models/conversations";
+import type { TaskEntryController } from "csgclaw-ui/internal/hooks/workspace/useTaskEntry.ts";
+import type { IMConversation } from "csgclaw-ui/internal/models/conversations.ts";
 import styles from "./TaskWorkspaceSidebar.module.css";
 import { ManagerSetupNotice } from "../ManagerSetupNotice";
 import { WorkspaceAccountFooter } from "../WorkspaceUserMenu";

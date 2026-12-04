@@ -2,12 +2,15 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { fetchHubTemplates } from "@/api/hub";
-import type { HubTemplate } from "@/models/hubWorkspace";
-import { useWorkspaceHubTemplatesQuery, workspaceQueryKeys } from "@/hooks/workspace/workspaceQueries";
+import { fetchHubTemplates } from "csgclaw-ui/internal/api/hub.ts";
+import type { HubTemplate } from "csgclaw-ui/internal/models/hubWorkspace.ts";
+import {
+  useWorkspaceHubTemplatesQuery,
+  workspaceQueryKeys,
+} from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
 
-vi.mock("@/api/hub", async (original) => ({
-  ...(await original<typeof import("@/api/hub")>()),
+vi.mock("csgclaw-ui/internal/api/hub.ts", async (original) => ({
+  ...(await original<typeof import("csgclaw-ui/internal/api/hub.ts")>()),
   fetchHubTemplates: vi.fn(),
 }));
 

@@ -2,17 +2,17 @@ import { act, render, screen, waitFor, within } from "@testing-library/react";
 import { useState } from "react";
 import userEvent from "@testing-library/user-event";
 import { AgentCreateWizard } from "./AgentCreateWizard";
-import { AgentAvatarPicker } from "@/components/business/AgentAvatar";
-import { fetchSkills } from "@/api/skills";
-import { fetchMCPServers } from "@/api/mcp";
-import { fetchAppResources } from "@/api/apps";
-import { fetchRemoteKnowledgeBases } from "@/api/knowledgeBases";
-import { workspaceQueryKeys } from "@/hooks/workspace/workspaceQueries";
+import { AgentAvatarPicker } from "csgclaw-ui/business/AgentAvatar";
+import { fetchSkills } from "csgclaw-ui/internal/api/skills.ts";
+import { fetchMCPServers } from "csgclaw-ui/internal/api/mcp.ts";
+import { fetchAppResources } from "csgclaw-ui/internal/api/apps.ts";
+import { fetchRemoteKnowledgeBases } from "csgclaw-ui/internal/api/knowledgeBases.ts";
+import { workspaceQueryKeys } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
 import { createQueryWrapper } from "../../../../../../tests/helpers/queryClient";
-vi.mock("@/api/skills", () => ({ fetchSkills: vi.fn() }));
-vi.mock("@/api/mcp", () => ({ fetchMCPServers: vi.fn() }));
-vi.mock("@/api/apps", () => ({ fetchAppResources: vi.fn() }));
-vi.mock("@/api/knowledgeBases", () => ({ fetchRemoteKnowledgeBases: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/skills.ts", () => ({ fetchSkills: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/mcp.ts", () => ({ fetchMCPServers: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/apps.ts", () => ({ fetchAppResources: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/knowledgeBases.ts", () => ({ fetchRemoteKnowledgeBases: vi.fn() }));
 
 beforeEach(() => {
   vi.clearAllMocks();

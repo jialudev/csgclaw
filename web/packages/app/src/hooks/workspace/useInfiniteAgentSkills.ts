@@ -1,10 +1,14 @@
-import type { AgentSkillSummary } from "@/api/agents";
-import { builtinSlashCommandNames, suggestedSlashCommandNames, type SkillContinuation } from "@/models/slashCommands";
+import type { AgentSkillSummary } from "csgclaw-ui/internal/api/agents.ts";
+import {
+  builtinSlashCommandNames,
+  suggestedSlashCommandNames,
+  type SkillContinuation,
+} from "csgclaw-ui/internal/models/slashCommands.ts";
 import { useEffect, useRef, useState } from "react";
-import { useInfiniteAgentResources } from "./useInfiniteAgentResources";
-import { fetchAgentSkillBatch, fetchConversationResourceBatch } from "@/api/agentResources";
-import { workspaceQueryKeys } from "./workspaceQueries";
-import { conversationResourceQueryKey } from "./useConversationResources";
+import { useInfiniteAgentResources } from "csgclaw-ui/internal/hooks/workspace/useInfiniteAgentResources.ts";
+import { fetchAgentSkillBatch, fetchConversationResourceBatch } from "csgclaw-ui/internal/api/agentResources.ts";
+import { workspaceQueryKeys } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
+import { conversationResourceQueryKey } from "csgclaw-ui/internal/hooks/workspace/useConversationResources.ts";
 
 const excludedCommands = [...builtinSlashCommandNames, ...suggestedSlashCommandNames];
 export function useInfiniteAgentSkills(agentID: string, search: string | null, enabled: boolean, unified = false) {

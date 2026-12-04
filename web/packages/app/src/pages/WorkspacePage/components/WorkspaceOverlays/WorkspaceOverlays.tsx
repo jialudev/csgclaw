@@ -1,8 +1,8 @@
-import { WorkspaceFeedback } from "@/components/business/Feedback";
-import { OpenCSGConnectionDialog } from "@/components/business/OpenCSGConnectionDialog";
-import { useWorkspaceDialogs } from "@/hooks/workspace/useWorkspaceDialogs";
+import { WorkspaceFeedback } from "csgclaw-ui/business/Feedback";
+import { OpenCSGConnectionDialog } from "csgclaw-ui/business/OpenCSGConnectionDialog";
+import { useWorkspaceDialogs } from "csgclaw-ui/internal/hooks/workspace/useWorkspaceDialogs.ts";
 import { useWorkspaceControllerContext } from "@/hooks/workspace";
-import { workspaceShowsFloatingChat } from "@/models/routing";
+import { workspaceShowsFloatingChat } from "csgclaw-ui/internal/models/routing.ts";
 import { AuthLoginNotice } from "../AuthLoginNotice";
 import { FloatingChat } from "../FloatingChat";
 import { OutdatedDataNotice } from "../OutdatedDataNotice";
@@ -10,7 +10,7 @@ import { ProfilePreviewPopover } from "../ProfilePreviewPopover";
 import { OnboardingGuide } from "./OnboardingGuide";
 import { recoverableDialogPage } from "./recoverableDialogPage";
 import { AgentEditExitDialog } from "../WorkspaceModals/AgentEditExitDialog";
-import { SkillUpdateDialog } from "@/components/business/SkillUpdateDialog";
+import { SkillUpdateDialog } from "csgclaw-ui/business/SkillUpdateDialog";
 import {
   AgentProfileModal,
   CreateModelProviderModal,

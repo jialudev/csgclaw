@@ -1,9 +1,12 @@
-import { subscribeSidebarAutoCollapse } from "@/shared/layout/sidebarAutoCollapse";
+import { subscribeSidebarAutoCollapse } from "csgclaw-ui/internal/shared/layout/sidebarAutoCollapse.ts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useWorkspaceControllerContext } from "@/hooks/workspace";
-import { workspaceHasContextSidebar } from "@/models/routing";
-import { PRIMARY_SIDEBAR_WIDTH_STORAGE_KEY, SIDEBAR_WIDTH_STORAGE_KEY } from "@/shared/storage/keys";
-import { classNames } from "@/shared/lib/classNames";
+import { workspaceHasContextSidebar } from "csgclaw-ui/internal/models/routing.ts";
+import {
+  PRIMARY_SIDEBAR_WIDTH_STORAGE_KEY,
+  SIDEBAR_WIDTH_STORAGE_KEY,
+} from "csgclaw-ui/internal/shared/storage/keys.ts";
+import { classNames } from "csgclaw-ui/internal/shared/lib/classNames.ts";
 import { DesktopChrome } from "../DesktopChrome";
 import { WorkspaceMainPanel } from "../WorkspaceMainPanel";
 import { WorkspaceOverlays } from "../WorkspaceOverlays";

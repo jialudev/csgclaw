@@ -1,10 +1,10 @@
 import { act, renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { setAgentResourceEnabled } from "@/api/agents";
+import { setAgentResourceEnabled } from "csgclaw-ui/internal/api/agents.ts";
 import { useAgentResourceEnablement } from "@/hooks/workspace/useAgentResourceEnablement";
 import { createQueryWrapper } from "../helpers/queryClient";
 
-vi.mock("@/api/agents", () => ({ setAgentResourceEnabled: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/agents.ts", () => ({ setAgentResourceEnabled: vi.fn() }));
 const { showNotice } = vi.hoisted(() => ({ showNotice: vi.fn() }));
 vi.mock("@/components/ui", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/components/ui")>()),

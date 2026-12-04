@@ -1,11 +1,11 @@
-import previewStyles from "@/components/business/ProfilePreview/ProfilePreview.module.css";
+import previewStyles from "csgclaw-ui/internal/business/ProfilePreview/ProfilePreview.module.css";
 import { useLayoutEffect, useState } from "react";
 import type { RefObject } from "react";
 import { X } from "lucide-react";
-import { ProfilePreviewContent, type ProfilePreviewAnchorRect } from "@/components/business/ProfilePreview";
+import { ProfilePreviewContent, type ProfilePreviewAnchorRect } from "csgclaw-ui/business/ProfilePreview";
 import { IconButton } from "@/components/ui";
-import type { AgentLike } from "@/models/agents";
-import type { IMUser, TranslateFn } from "@/models/conversations";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
+import type { IMUser, TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 
 export type ProfilePreviewPopoverProps = {
   agent: AgentLike | null;

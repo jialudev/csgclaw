@@ -8,7 +8,7 @@ import {
   probeMCPServerRequest,
   syncMCPServerSource,
   syncAgentMCPServerSource,
-} from "@/api/mcp";
+} from "csgclaw-ui/internal/api/mcp.ts";
 
 function mockFetch(handler: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>) {
   const fetchMock = vi.fn<typeof fetch>(handler);

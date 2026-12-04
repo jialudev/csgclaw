@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { createTranslator } from "@/shared/i18n";
-import type { SkillSummary } from "@/models/skillhub";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
+import type { SkillSummary } from "csgclaw-ui/internal/models/skillhub.ts";
 import { SkillSourceDetails } from "./SkillSourceDetails";
 const selected = { tool: "Agents", path: "/shared/baocut", version: "0.9.1", updated_at: "2026-07-27" };
 const skill: SkillSummary = {

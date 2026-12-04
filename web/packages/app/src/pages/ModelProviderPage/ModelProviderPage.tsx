@@ -1,4 +1,4 @@
-import { ModelProviderSettings } from "@/components/business/ModelProviderSettings";
+import { ModelProviderSettings } from "csgclaw-ui/business/ModelProviderSettings";
 export function ModelProviderPage() {
   return <ModelProviderSettings />;
 }

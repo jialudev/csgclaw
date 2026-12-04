@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { messageTokenUsage, tokenCountLabel, visibleUsageModel } from "@/models/tokenUsage";
+import { messageTokenUsage, tokenCountLabel, visibleUsageModel } from "csgclaw-ui/internal/models/tokenUsage.ts";
 
 describe("turn token usage", () => {
   const usage = { known: true, model_id: "auto", input_tokens: 1000, output_tokens: 220, total_tokens: 1220 };

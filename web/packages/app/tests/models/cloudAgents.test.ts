@@ -6,10 +6,10 @@ import {
   sameCloudAgentReference,
   withCloudAgentAvatars,
   type CloudAgent,
-} from "@/models/cloudAgents";
-import { normalizeAvatarPath } from "@/shared/avatar";
-import { agentPlazaSearch, cloudAgentSearch } from "@/models/routing";
-import type { IMConversation } from "@/models/conversations";
+} from "csgclaw-ui/internal/models/cloudAgents.ts";
+import { normalizeAvatarPath } from "csgclaw-ui/internal/shared/avatar.ts";
+import { agentPlazaSearch, cloudAgentSearch } from "csgclaw-ui/internal/models/routing.ts";
+import type { IMConversation } from "csgclaw-ui/internal/models/conversations.ts";
 const agent: CloudAgent = {
   id: "agt_contract",
   relayURL: "http://relay.test",

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import type { SlashPickerCandidate } from "@/models/slashCommands";
+import type { SlashPickerCandidate } from "csgclaw-ui/internal/models/slashCommands.ts";
 
 // Keep the default at the top while skills replace the initial suggested-command list.
 // Preserve selection away from the top when another batch is inserted before it.

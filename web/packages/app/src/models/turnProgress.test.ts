@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { createTranslator } from "@/shared/i18n";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import {
   formatProgressToolDuration,
   newerProgressMessage,
   progressDuration,
   progressGroups,
   toolRowSummary,
-} from "./turnProgress";
-import type { ProgressItem, TurnProgress } from "./turnProgress";
+} from "csgclaw-ui/internal/models/turnProgress.ts";
+import type { ProgressItem, TurnProgress } from "csgclaw-ui/internal/models/turnProgress.ts";
 
 const tool = (id: string, action: string, status = "completed"): ProgressItem => ({
   id,

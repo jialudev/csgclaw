@@ -13,9 +13,9 @@ import {
   AgentSaveError,
   AgentCreateProgress,
   type AgentCreateProgressProps,
-} from "@/components/business/ProfileControls";
+} from "csgclaw-ui/business/ProfileControls";
 import type { AgentCreationResources } from "@/models/agentCreation";
-import type { TranslateFn } from "@/models/conversations";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 import { AgentCreationResourcesPicker } from "./AgentCreationResourcesPicker";
 import { useAgentCreationResourceQueries } from "./useAgentCreationResourceQueries";
 import styles from "./AgentCreateWizard.module.css";

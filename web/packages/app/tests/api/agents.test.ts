@@ -12,7 +12,7 @@ import {
   fetchAgentProfileModels,
   startFeishuRegistrationRequest,
   updateAgentMemory,
-} from "@/api/agents";
+} from "csgclaw-ui/internal/api/agents.ts";
 
 function mockFetch(): Mock<typeof fetch> {
   const fetchMock = vi.fn<typeof fetch>(async () => new Response("", { status: 200 }));

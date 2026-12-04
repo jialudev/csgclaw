@@ -1,5 +1,5 @@
 import { useWorkspaceControllerContext } from "@/hooks/workspace";
-import { TeamDetailPane } from "@/components/business/TeamDetailPane";
+import { TeamDetailPane } from "csgclaw-ui/business/TeamDetailPane";
 
 export function TeamPage() {
   const controller = useWorkspaceControllerContext();

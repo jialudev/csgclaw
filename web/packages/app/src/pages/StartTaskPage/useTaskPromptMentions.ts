@@ -1,10 +1,14 @@
-import { apiErrorCode } from "@/api/client";
+import { apiErrorCode } from "csgclaw-ui/internal/api/client.ts";
 import { useLayoutEffect, useRef, useState, type KeyboardEvent, type RefObject } from "react";
-import type { MentionPickerUser } from "@/components/business/ConversationPane";
+import type { MentionPickerUser } from "csgclaw-ui/business/ConversationPane";
 import { useQuery } from "@tanstack/react-query";
-import { fetchWorkspaceDirectory } from "@/api/chatFiles";
-import { fileReferenceKey, type ComposerFileReference } from "@/models/fileReferences";
-import { getMentionCandidates, indexComposerMentionNames, splitTextSegmentByMentions } from "@/models/composer";
+import { fetchWorkspaceDirectory } from "csgclaw-ui/internal/api/chatFiles.ts";
+import { fileReferenceKey, type ComposerFileReference } from "csgclaw-ui/internal/models/fileReferences.ts";
+import {
+  getMentionCandidates,
+  indexComposerMentionNames,
+  splitTextSegmentByMentions,
+} from "csgclaw-ui/internal/models/composer.ts";
 import {
   serializeTaskPromptMentions,
   taskPromptFileReferences,

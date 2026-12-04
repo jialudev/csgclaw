@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { fetchMessageOutline, fetchTranscriptPage } from "@/api/im";
+import { fetchMessageOutline, fetchTranscriptPage } from "csgclaw-ui/internal/api/im.ts";
 import {
   summarizeConversation,
   mergeConversationMessageSnapshot,
@@ -8,7 +8,7 @@ import {
   type IMConversation,
   type IMData,
   type MessageOutlineEntry,
-} from "@/models/conversations";
+} from "csgclaw-ui/internal/models/conversations.ts";
 import { emptyTranscriptWindow, readTranscriptWindow } from "./transcriptWindow";
 import type { WorkspaceQuerySetter } from "./types";
 type LiveDelivery = { message: IMMessage; moved: boolean };

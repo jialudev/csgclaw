@@ -1,8 +1,8 @@
 import { useRef, useState } from "react";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useMessageListAutoScroll } from "@/hooks/workspace/useMessageListAutoScroll";
-import { MESSAGE_LIST_NAVIGATE_EVENT } from "@/shared/constants/workspace";
+import { useMessageListAutoScroll } from "csgclaw-ui/internal/hooks/workspace/useMessageListAutoScroll.ts";
+import { MESSAGE_LIST_NAVIGATE_EVENT } from "csgclaw-ui/internal/shared/constants/workspace.ts";
 function Harness({
   active = true,
   inspecting,

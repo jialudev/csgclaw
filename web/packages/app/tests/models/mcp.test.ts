@@ -16,7 +16,7 @@ import {
   mcpServersFromTemplateDocument,
   mcpServerPayloadFromDocument,
   mcpToolParameters,
-} from "@/models/mcp";
+} from "csgclaw-ui/internal/models/mcp.ts";
 
 describe("MCP catalog helpers", () => {
   it("preserves presentation and managed identity while redacting detail credentials", () => {

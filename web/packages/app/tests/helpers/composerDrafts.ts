@@ -1,5 +1,5 @@
 import { saveComposerDraft } from "@/shared/storage/composerDrafts";
-import { COMPOSER_DRAFT_STORAGE_PREFIX } from "@/shared/storage/keys";
+import { COMPOSER_DRAFT_STORAGE_PREFIX } from "csgclaw-ui/internal/shared/storage/keys.ts";
 
 export function clearTestComposerDrafts() {
   window.dispatchEvent(new Event("pagehide"));

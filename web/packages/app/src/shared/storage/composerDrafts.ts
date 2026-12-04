@@ -1,8 +1,8 @@
-import { isComposerFileReference } from "@/models/fileReferences";
-import { isResourceSnapshot } from "@/models/agentResources";
-import { MAX_ATTACHMENTS_PER_MESSAGE, type ComposerAttachmentDraft } from "@/models/attachments";
-import type { ComposerSegment } from "@/models/composer";
-import { COMPOSER_DRAFT_STORAGE_PREFIX } from "./keys";
+import { isComposerFileReference } from "csgclaw-ui/internal/models/fileReferences.ts";
+import { isResourceSnapshot } from "csgclaw-ui/internal/models/agentResources.ts";
+import { MAX_ATTACHMENTS_PER_MESSAGE, type ComposerAttachmentDraft } from "csgclaw-ui/internal/models/attachments.ts";
+import type { ComposerSegment } from "csgclaw-ui/internal/models/composer.ts";
+import { COMPOSER_DRAFT_STORAGE_PREFIX } from "csgclaw-ui/internal/shared/storage/keys.ts";
 
 type DraftSnapshot = { content: Record<string, unknown>; attachments: ComposerAttachmentDraft[] };
 type CachedDraft = {

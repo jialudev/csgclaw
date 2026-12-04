@@ -1,10 +1,10 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { TemplateInstructionsDraftProvider } from "@/components/business/HubDetailPane/TemplateInstructionsDraftProvider";
-import { useTemplateInstructionsEditor } from "@/components/business/HubDetailPane/useTemplateInstructionsEditor";
-import { replaceManagedAgentInstructions } from "@/models/templateInstructions";
+import { TemplateInstructionsDraftProvider } from "csgclaw-ui/internal/business/HubDetailPane/TemplateInstructionsDraftProvider.tsx";
+import { useTemplateInstructionsEditor } from "csgclaw-ui/internal/business/HubDetailPane/useTemplateInstructionsEditor.ts";
+import { replaceManagedAgentInstructions } from "csgclaw-ui/internal/models/templateInstructions.ts";
 import { act, useContext } from "react";
-import { TemplateInstructionsDraftContext } from "@/components/business/HubDetailPane/templateInstructionsDraftStore";
+import { TemplateInstructionsDraftContext } from "csgclaw-ui/internal/business/HubDetailPane/templateInstructionsDraftStore.ts";
 
 const source = replaceManagedAgentInstructions("# Preface\n", "Original");
 function Editor({

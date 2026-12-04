@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { DesktopBridge } from "./desktopBridge";
+import type { DesktopBridge } from "csgclaw-ui/internal/shared/platform/desktopBridge.ts";
 import { confirmWithFocusRecovery } from "./confirm";
 
 function installDesktopBridge(restoreFocusAfterDialog: () => Promise<void>) {

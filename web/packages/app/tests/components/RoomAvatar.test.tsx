@@ -1,6 +1,6 @@
-import testRoomAvatarStyles from "@/components/business/RoomAvatar/RoomAvatar.module.css";
+import testRoomAvatarStyles from "csgclaw-ui/internal/business/RoomAvatar/RoomAvatar.module.css";
 import { render } from "@testing-library/react";
-import { RoomAvatar, resolveRoomAvatarMembers } from "@/components/business/RoomAvatar";
+import { RoomAvatar, resolveRoomAvatarMembers } from "csgclaw-ui/business/RoomAvatar";
 
 const members = [
   { id: "u-1", name: "Alpha", avatar: "" },

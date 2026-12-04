@@ -1,4 +1,4 @@
-import { feedbackAttachmentKind } from "@/models/feedback";
+import { feedbackAttachmentKind } from "csgclaw-ui/internal/models/feedback.ts";
 
 it.each([
   ["clipboard", "image/png", "image"],

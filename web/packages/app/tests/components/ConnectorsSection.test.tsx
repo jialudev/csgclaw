@@ -1,21 +1,21 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { installRemoteMCPServerRequest } from "@/api/mcp";
+import { installRemoteMCPServerRequest } from "csgclaw-ui/internal/api/mcp.ts";
 import { GlobalNoticeProvider } from "@/components/ui";
 import { WorkspaceControllerProvider } from "@/hooks/workspace";
 import { useWorkspaceMCPSelection } from "@/hooks/workspace/useWorkspaceMCPSelection";
-import { workspaceQueryKeys } from "@/hooks/workspace/workspaceQueries";
+import { workspaceQueryKeys } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
 import { ConnectorsSection } from "@/pages/SettingsPage/sections/ConnectorsSection";
-import { createTranslator } from "@/shared/i18n";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import { openCSGAuthGuardStub } from "../helpers/openCSGAuthGuard";
 
-vi.mock("@/api/mcp", async () => ({
-  ...(await vi.importActual<typeof import("@/api/mcp")>("@/api/mcp")),
+vi.mock("csgclaw-ui/internal/api/mcp.ts", async () => ({
+  ...(await vi.importActual<typeof import("csgclaw-ui/internal/api/mcp.ts")>("csgclaw-ui/internal/api/mcp.ts")),
   installRemoteMCPServerRequest: vi.fn(),
 }));
-vi.mock("@/components/business/Apps", async () => ({
-  ...(await vi.importActual<typeof import("@/components/business/Apps")>("@/components/business/Apps")),
+vi.mock("csgclaw-ui/business/Apps", async () => ({
+  ...(await vi.importActual<typeof import("csgclaw-ui/business/Apps")>("csgclaw-ui/business/Apps")),
   GlobalAppsPanel: ({ catalogOpen }: { catalogOpen?: boolean }) =>
     catalogOpen ? <div role="dialog" aria-label="Add application connector" /> : null,
 }));

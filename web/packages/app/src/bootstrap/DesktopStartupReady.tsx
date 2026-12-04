@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { getDesktopBridge } from "@/shared/platform/desktopBridge";
+import { getDesktopBridge } from "csgclaw-ui/internal/shared/platform/desktopBridge.ts";
 
 export function DesktopStartupReady() {
   useEffect(() => {

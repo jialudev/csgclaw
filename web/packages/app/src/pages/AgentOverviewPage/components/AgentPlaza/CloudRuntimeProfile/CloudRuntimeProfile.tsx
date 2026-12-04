@@ -1,15 +1,15 @@
 import type { ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { fetchCloudProfile } from "@/api/relay";
+import { fetchCloudProfile } from "csgclaw-ui/internal/api/relay.ts";
 import { Button, Field, InlineError, TextArea, TextInput } from "@/components/ui";
-import profileFormLayoutStyles from "@/components/business/ProfileControls/ProfileFormLayout.module.css";
-import type { CloudAgent } from "@/models/cloudAgents";
-import { formatProviderLabel, formatRuntimeKindLabel } from "@/models/agents";
-import type { ResourceType } from "@/models/conversationResources";
-import { cloudResourceScope } from "@/models/cloudResourceScope";
-import type { TranslateFn } from "@/models/conversations";
-import { useConversationResources } from "@/hooks/workspace/useConversationResources";
-import { localizeAPIError } from "@/shared/i18n";
+import profileFormLayoutStyles from "csgclaw-ui/internal/business/ProfileControls/ProfileFormLayout.module.css";
+import type { CloudAgent } from "csgclaw-ui/internal/models/cloudAgents.ts";
+import { formatProviderLabel, formatRuntimeKindLabel } from "csgclaw-ui/internal/models/agents.ts";
+import type { ResourceType } from "csgclaw-ui/internal/models/conversationResources.ts";
+import { cloudResourceScope } from "csgclaw-ui/internal/models/cloudResourceScope.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import { useConversationResources } from "csgclaw-ui/internal/hooks/workspace/useConversationResources.ts";
+import { localizeAPIError } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import styles from "./CloudRuntimeProfile.module.css";
 
 import { cloudRuntimeProfileSections, type CloudProfileSection } from "./sections";

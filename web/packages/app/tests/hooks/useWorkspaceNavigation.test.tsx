@@ -2,8 +2,8 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { useState } from "react";
 import { BrowserRouter, useLocation, useNavigate } from "react-router-dom";
 import { useWorkspaceNavigation } from "@/hooks/workspace/useWorkspaceNavigation";
-import { paneFromLocation } from "@/models/routing";
-import type { IMConversation } from "@/models/conversations";
+import { paneFromLocation } from "csgclaw-ui/internal/models/routing.ts";
+import type { IMConversation } from "csgclaw-ui/internal/models/conversations.ts";
 
 const rooms: IMConversation[] = [
   {

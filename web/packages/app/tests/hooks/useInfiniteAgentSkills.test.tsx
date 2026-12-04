@@ -1,10 +1,10 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
-import { fetchAgentSkillBatch } from "@/api/agentResources";
+import { fetchAgentSkillBatch } from "csgclaw-ui/internal/api/agentResources.ts";
 import { useInfiniteAgentSkills } from "@/hooks/workspace/useInfiniteAgentSkills";
-import { workspaceQueryKeys } from "@/hooks/workspace/workspaceQueries";
+import { workspaceQueryKeys } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
 import { createQueryWrapper } from "../helpers/queryClient";
 
-vi.mock("@/api/agentResources", () => ({ fetchAgentSkillBatch: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/agentResources.ts", () => ({ fetchAgentSkillBatch: vi.fn() }));
 it("loads on demand, appends batches, searches the server, and refreshes enabled membership", async () => {
   let disabled = false;
   vi.mocked(fetchAgentSkillBatch).mockImplementation(async (_id, cursor, { search } = {}) => ({

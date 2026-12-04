@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from "react";
-import { localizeAPIError } from "@/shared/i18n";
+import { localizeAPIError } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import { useWorkspaceControllerContext } from "@/hooks/workspace";
-import type { MCPServer, MCPProbeResult } from "@/models/mcp";
+import type { MCPServer, MCPProbeResult } from "csgclaw-ui/internal/models/mcp.ts";
 export function useMCPProbe() {
   const controller = useWorkspaceControllerContext();
   const detail = controller.hubViewProps?.hub?.detailPaneProps;

@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Send } from "lucide-react";
 import { Button, TextArea } from "@/components/ui";
-import type { CloudAgent } from "@/models/cloudAgents";
-import type { TranslateFn } from "@/models/conversations";
-import { localizeAPIErrorWithDiagnostics } from "@/shared/i18n";
+import type { CloudAgent } from "csgclaw-ui/internal/models/cloudAgents.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import { localizeAPIErrorWithDiagnostics } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import { useCloudAgentChat } from "./useCloudAgentChat";
 import styles from "./CloudAgentChat.module.css";
 

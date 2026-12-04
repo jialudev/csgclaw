@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatFileSize } from "@/shared/lib/fileSize";
+import { formatFileSize } from "csgclaw-ui/internal/shared/lib/fileSize.ts";
 
 describe("human-readable file sizes", () => {
   it.each([

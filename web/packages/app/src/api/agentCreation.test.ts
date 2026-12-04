@@ -5,18 +5,18 @@ import {
   fetchAgentMCPServers,
   runAgentActionRequest,
   updateAgentRequest,
-} from "./agents";
-import { bindAgentApp } from "./apps";
-import { fetchRemoteKnowledgeBaseMCPConfig } from "./knowledgeBases";
-vi.mock("./agents", () => ({
+} from "csgclaw-ui/internal/api/agents.ts";
+import { bindAgentApp } from "csgclaw-ui/internal/api/apps.ts";
+import { fetchRemoteKnowledgeBaseMCPConfig } from "csgclaw-ui/internal/api/knowledgeBases.ts";
+vi.mock("csgclaw-ui/internal/api/agents.ts", () => ({
   batchAddAgentMCPServersRequest: vi.fn(),
   fetchAgent: vi.fn(),
   fetchAgentMCPServers: vi.fn(),
   runAgentActionRequest: vi.fn(),
   updateAgentRequest: vi.fn(),
 }));
-vi.mock("./apps", () => ({ bindAgentApp: vi.fn() }));
-vi.mock("./knowledgeBases", () => ({ fetchRemoteKnowledgeBaseMCPConfig: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/apps.ts", () => ({ bindAgentApp: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/knowledgeBases.ts", () => ({ fetchRemoteKnowledgeBaseMCPConfig: vi.fn() }));
 
 beforeEach(() => {
   vi.clearAllMocks();

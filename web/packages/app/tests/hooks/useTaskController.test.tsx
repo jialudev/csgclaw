@@ -1,24 +1,26 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
-import { fetchGlobalTasks, fetchTeamEvents, fetchTeams } from "@/api/tasks";
+import { fetchGlobalTasks, fetchTeamEvents, fetchTeams } from "csgclaw-ui/internal/api/tasks.ts";
 import { fetchScheduledTaskRuns, fetchScheduledTasks, runScheduledTaskNow } from "@/api/scheduledTasks";
 import { useTaskController } from "@/hooks/workspace/useTaskController";
 import { useWorkspaceRealtime } from "@/hooks/workspace/useWorkspaceRealtime";
-import { workspaceQueryKeys } from "@/hooks/workspace/workspaceQueries";
-import { paneFromLocation, WorkspacePaneTypes } from "@/models/routing";
-import type { WorkspacePane } from "@/models/routing";
-import type { IMServerEvent, TranslateFn } from "@/models/conversations";
-import type { WorkspaceTask } from "@/models/tasks";
+import { workspaceQueryKeys } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
+import { paneFromLocation, WorkspacePaneTypes } from "csgclaw-ui/internal/models/routing.ts";
+import type { WorkspacePane } from "csgclaw-ui/internal/models/routing.ts";
+import type { IMServerEvent, TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import type { WorkspaceTask } from "csgclaw-ui/internal/models/tasks.ts";
 import type { WorkspaceScheduledTask, WorkspaceScheduledTaskRun } from "@/models/scheduledTasks";
 
 const subscribeIMEventsMock = vi.fn();
-vi.mock("@/shared/realtime/imEvents", () => ({
+vi.mock("csgclaw-ui/internal/shared/realtime/imEvents.ts", () => ({
   subscribeIMEvents: (handler: (event: IMServerEvent) => void) => subscribeIMEventsMock(handler),
 }));
 
-vi.mock("@/api/tasks", async () => {
-  const actual = await vi.importActual<typeof import("@/api/tasks")>("@/api/tasks");
+vi.mock("csgclaw-ui/internal/api/tasks.ts", async () => {
+  const actual = await vi.importActual<typeof import("csgclaw-ui/internal/api/tasks.ts")>(
+    "csgclaw-ui/internal/api/tasks.ts",
+  );
   return {
     ...actual,
     fetchGlobalTasks: vi.fn(async () => []),

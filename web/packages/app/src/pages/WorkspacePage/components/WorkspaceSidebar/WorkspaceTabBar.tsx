@@ -1,7 +1,7 @@
 import workspaceTabBarStyles from "./WorkspaceTabBar.module.css";
 import { Button, Tooltip } from "@/components/ui";
-import { HubIcon, RoomsIcon, TaskIcon, UsersIcon } from "@/components/business/Icons";
-import { WorkspaceTabs } from "@/models/routing";
+import { HubIcon, RoomsIcon, TaskIcon, UsersIcon } from "csgclaw-ui/business/Icons";
+import { WorkspaceTabs } from "csgclaw-ui/internal/models/routing.ts";
 import type { WorkspaceSidebarProps } from "@/hooks/workspace/contracts/sidebar";
 
 type WorkspaceTabBarProps = Pick<

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ScheduledTaskStart } from "@/pages/TasksPage/components/ScheduledTaskStart";
-import { createTranslator } from "@/shared/i18n";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 const agents = [
   { id: "agent-manager", name: "Manager", role: "manager" },
   { id: "agent-linda", name: "测试工程师 Linda", role: "worker" },

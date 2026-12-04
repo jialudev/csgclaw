@@ -1,12 +1,16 @@
 import { useState } from "react";
 import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { BrowserTab } from "@/components/business/ChatSidePanel/BrowserTab";
-import { getDesktopBridge, type DesktopBridge, type DesktopBrowserState } from "@/shared/platform/desktopBridge";
-import { createTranslator } from "@/shared/i18n";
+import { BrowserTab } from "csgclaw-ui/internal/business/ChatSidePanel/BrowserTab.tsx";
+import {
+  getDesktopBridge,
+  type DesktopBridge,
+  type DesktopBrowserState,
+} from "csgclaw-ui/internal/shared/platform/desktopBridge.ts";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import { TooltipProvider } from "@/components/ui";
 
-vi.mock("@/shared/platform/desktopBridge", async (original) => ({
+vi.mock("csgclaw-ui/internal/shared/platform/desktopBridge.ts", async (original) => ({
   ...(await original<object>()),
   getDesktopBridge: vi.fn(),
 }));

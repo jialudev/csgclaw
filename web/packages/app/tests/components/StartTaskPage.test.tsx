@@ -3,16 +3,16 @@ import { getComposerDraft, saveComposerDraft, startTaskDraftKey } from "@/shared
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createQueryWrapper } from "../helpers/queryClient";
-import { fetchConversationResourceBatch } from "@/api/agentResources";
+import { fetchConversationResourceBatch } from "csgclaw-ui/internal/api/agentResources.ts";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import { WorkspaceControllerProvider, type WorkspaceController } from "@/hooks/workspace";
-import { useWorkspaceDialogs } from "@/hooks/workspace/useWorkspaceDialogs";
-import { sendMessageRequest } from "@/api/im";
-import { fetchWorkspaceDirectory } from "@/api/chatFiles";
+import { useWorkspaceDialogs } from "csgclaw-ui/internal/hooks/workspace/useWorkspaceDialogs.ts";
+import { sendMessageRequest } from "csgclaw-ui/internal/api/im.ts";
+import { fetchWorkspaceDirectory } from "csgclaw-ui/internal/api/chatFiles.ts";
 import { StartTaskPage } from "@/pages/StartTaskPage/StartTaskPage";
-import type { IMConversation, LocaleCode } from "@/models/conversations";
-import { createTranslator } from "@/shared/i18n";
-import { fetchRelayCatalog } from "@/api/relay";
+import type { IMConversation, LocaleCode } from "csgclaw-ui/internal/models/conversations.ts";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
+import { fetchRelayCatalog } from "csgclaw-ui/internal/api/relay.ts";
 import { cloudAgentFixture } from "../helpers/cloudAgentFixture";
 import {
   CLOUD_AGENTS_STORAGE_KEY,
@@ -20,17 +20,17 @@ import {
   CLOUD_SEND_CONSENT_STORAGE_KEY,
   PINNED_ENTITIES_STORAGE_KEY,
   TASK_EXAMPLES_HIDDEN_STORAGE_KEY,
-} from "@/shared/storage/keys";
+} from "csgclaw-ui/internal/shared/storage/keys.ts";
 
 afterEach(clearTestComposerDrafts);
 
-vi.mock("@/api/chatFiles", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/api/chatFiles")>()),
+vi.mock("csgclaw-ui/internal/api/chatFiles.ts", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("csgclaw-ui/internal/api/chatFiles.ts")>()),
   fetchWorkspaceDirectory: vi.fn().mockResolvedValue({ entries: [] }),
 }));
-vi.mock("@/api/agentResources", () => ({ fetchConversationResourceBatch: vi.fn() }));
-vi.mock("@/api/relay", () => ({ fetchRelayCatalog: vi.fn().mockResolvedValue([]) }));
-vi.mock("@/api/im", () => ({ sendMessageRequest: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/agentResources.ts", () => ({ fetchConversationResourceBatch: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/relay.ts", () => ({ fetchRelayCatalog: vi.fn().mockResolvedValue([]) }));
+vi.mock("csgclaw-ui/internal/api/im.ts", () => ({ sendMessageRequest: vi.fn() }));
 const room: IMConversation = {
   id: "task-1",
   title: "Task",

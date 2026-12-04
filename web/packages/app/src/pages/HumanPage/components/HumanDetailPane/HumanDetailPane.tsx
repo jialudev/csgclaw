@@ -1,14 +1,14 @@
-import { PanelEmptyState } from "@/components/business/PanelEmptyState";
-import { EntityField, EntityAvatar, EntityHeader, EntityPane } from "@/components/business/EntityDetail";
+import { PanelEmptyState } from "csgclaw-ui/business/PanelEmptyState";
+import { EntityField, EntityAvatar, EntityHeader, EntityPane } from "csgclaw-ui/business/EntityDetail";
 import humanDetailPaneStyles from "./HumanDetailPane.module.css";
 import { StatusBadge, TextArea } from "@/components/ui";
 import { Check, CheckCircle2, Edit3, Link2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { AgentAvatarPicker } from "@/components/business/AgentAvatar";
-import { avatarFallbackText } from "@/shared/avatar";
-import { localizeRole } from "@/shared/i18n";
-import { feishuHumanParticipant } from "@/models/conversations";
-import type { IMUser, LocaleCode, TranslateFn } from "@/models/conversations";
+import { AgentAvatarPicker } from "csgclaw-ui/business/AgentAvatar";
+import { avatarFallbackText } from "csgclaw-ui/internal/shared/avatar.ts";
+import { localizeRole } from "csgclaw-ui/internal/shared/i18n/index.ts";
+import { feishuHumanParticipant } from "csgclaw-ui/internal/models/conversations.ts";
+import type { IMUser, LocaleCode, TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 
 type VoidOrPromise = void | Promise<void>;
 

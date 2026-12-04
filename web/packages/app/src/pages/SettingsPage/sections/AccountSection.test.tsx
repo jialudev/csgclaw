@@ -1,13 +1,16 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { fetchAuthLoginSites } from "@/api/auth";
+import { fetchAuthLoginSites } from "csgclaw-ui/internal/api/auth.ts";
 import { TooltipProvider } from "@/components/ui";
-import { authEnvironmentDraftFromPreset, defaultAuthEnvironmentDraft } from "@/models/authEnvironment";
+import {
+  authEnvironmentDraftFromPreset,
+  defaultAuthEnvironmentDraft,
+} from "csgclaw-ui/internal/models/authEnvironment.ts";
 import { AccountSection } from "./AccountSection";
 
 const { onLogin, onLogout } = vi.hoisted(() => ({ onLogin: vi.fn(), onLogout: vi.fn() }));
 
-vi.mock("@/api/auth", () => ({ checkAuthSite: vi.fn(), fetchAuthLoginSites: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/auth.ts", () => ({ checkAuthSite: vi.fn(), fetchAuthLoginSites: vi.fn() }));
 vi.mock("@/hooks/workspace", () => ({
   useWorkspaceControllerContext: () => ({
     sidebarProps: {

@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { isReadonlySkill, remoteSkillInstallName, skillOriginKind, skillSourceBadgeName } from "@/models/skillhub";
+import {
+  isReadonlySkill,
+  remoteSkillInstallName,
+  skillOriginKind,
+  skillSourceBadgeName,
+} from "csgclaw-ui/internal/models/skillhub.ts";
 
 describe("skill hub helpers", () => {
   it.each([

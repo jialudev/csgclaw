@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { flattenWorkspaceDirectoryListings } from "@/models/workspace";
+import { flattenWorkspaceDirectoryListings } from "csgclaw-ui/internal/models/workspace.ts";
 
 describe("flattenWorkspaceDirectoryListings", () => {
   it("places loaded children directly after their directory", () => {

@@ -1,31 +1,34 @@
-import { RecommendationBadge } from "@/components/business/RecommendationBadge";
-import { resolveTeamAvatarMembers, teamMemberIDs, teamStatusLabel } from "@/models/tasks";
+import { RecommendationBadge } from "csgclaw-ui/business/RecommendationBadge";
+import { resolveTeamAvatarMembers, teamMemberIDs, teamStatusLabel } from "csgclaw-ui/internal/models/tasks.ts";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Cloud, ExternalLink, List, LoaderCircle, LogIn, Plus, Search } from "lucide-react";
-import { apiErrorCode } from "@/api/client";
+import { apiErrorCode } from "csgclaw-ui/internal/api/client.ts";
 import { Button, LinkButton, PanelHeader, EmptyState, StatusBadge, TextInput } from "@/components/ui";
-import { AgentAvatarContent, AgentAvatarImage } from "@/components/business/AgentAvatar";
-import { EntityPinHeading, EntityPinRow } from "@/components/business/EntityPinRow";
+import { AgentAvatarContent, AgentAvatarImage } from "csgclaw-ui/business/AgentAvatar";
+import { EntityPinHeading, EntityPinRow } from "csgclaw-ui/business/EntityPinRow";
 import { entityPinKey, partitionPinned, usePinnedEntities, type Pinnable } from "@/hooks/workspace/usePinnedEntities";
-import { RoomAvatar } from "@/components/business/RoomAvatar";
+import { RoomAvatar } from "csgclaw-ui/business/RoomAvatar";
 import { useWorkspaceControllerContext } from "@/hooks/workspace";
-import { useWorkspaceHubTemplateQuery, useWorkspaceHubTemplatesQuery } from "@/hooks/workspace/workspaceQueries";
+import {
+  useWorkspaceHubTemplateQuery,
+  useWorkspaceHubTemplatesQuery,
+} from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
 import type { WorkspaceControllerReady } from "@/hooks/workspace/workspaceControllerContract";
-import { isVisibleInHubTemplateList } from "@/models/hubWorkspace";
-import { agenticHubTemplatesURL } from "@/models/agenticHub";
-import { isAuthenticated } from "@/models/auth";
-import { templateAvatar, templateInGroup } from "@/models/templateGroups";
+import { isVisibleInHubTemplateList } from "csgclaw-ui/internal/models/hubWorkspace.ts";
+import { agenticHubTemplatesURL } from "csgclaw-ui/internal/models/agenticHub.ts";
+import { isAuthenticated } from "csgclaw-ui/internal/models/auth.ts";
+import { templateAvatar, templateInGroup } from "csgclaw-ui/internal/models/templateGroups.ts";
 import {
   agentAvailabilityStatusLabel,
   agentRoleLabel,
   isAgentAvailable,
   isManagerAgent,
   type AgentLike,
-} from "@/models/agents";
+} from "csgclaw-ui/internal/models/agents.ts";
 import { AgentPlaza, AgentPlazaLayout, CloudAgentDetail } from "./components/AgentPlaza";
 import { useCloudAgents } from "@/hooks/workspace/useCloudAgents";
-import { filterCloudAgents } from "@/models/cloudAgents";
+import { filterCloudAgents } from "csgclaw-ui/internal/models/cloudAgents.ts";
 import {
   agentTemplatesSearch,
   agentPlazaSearch,
@@ -33,8 +36,8 @@ import {
   pathForNewCloudTask,
   pathForPane,
   WorkspacePaneTypes,
-} from "@/models/routing";
-import { defaultAgentAvatar } from "@/shared/avatarOptions";
+} from "csgclaw-ui/internal/models/routing.ts";
+import { defaultAgentAvatar } from "csgclaw-ui/internal/shared/avatarOptions.ts";
 
 import styles from "./AgentOverviewPage.module.css";
 import { useAgentViewBindings } from "@/hooks/workspace/useAgentViewBindings";
@@ -42,16 +45,16 @@ import { AgentOverviewGuide } from "./components";
 import { useAgentOverviewListState } from "./useAgentOverviewListState";
 
 const AgentView = lazy(() =>
-  import("@/components/business/AgentDetails").then((module) => ({ default: module.AgentView })),
+  import("csgclaw-ui/business/AgentDetails").then((module) => ({ default: module.AgentView })),
 );
 const TeamDetailPane = lazy(() =>
-  import("@/components/business/TeamDetailPane").then((module) => ({ default: module.TeamDetailPane })),
+  import("csgclaw-ui/business/TeamDetailPane").then((module) => ({ default: module.TeamDetailPane })),
 );
 const ConversationView = lazy(() =>
-  import("@/components/business/ConversationWorkspace").then((module) => ({ default: module.ConversationView })),
+  import("csgclaw-ui/business/ConversationWorkspace").then((module) => ({ default: module.ConversationView })),
 );
 const HubDetailPane = lazy(() =>
-  import("@/components/business/HubDetailPane").then((module) => ({ default: module.HubDetailPane })),
+  import("csgclaw-ui/business/HubDetailPane").then((module) => ({ default: module.HubDetailPane })),
 );
 
 function CloudSourceTemplate({

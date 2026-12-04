@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { fetchRelayCatalog } from "@/api/relay";
+import { fetchRelayCatalog } from "csgclaw-ui/internal/api/relay.ts";
 afterEach(() => vi.unstubAllGlobals());
 it.each([
   ["platform", "Agentichub"],
@@ -55,8 +55,8 @@ it.each([
 });
 
 it("routes cloud resource reads through the local read-only proxy", async () => {
-  const { cloudResourceScope } = await import("@/models/cloudResourceScope");
-  const { fetchConversationResourceBatch } = await import("@/api/agentResources");
+  const { cloudResourceScope } = await import("csgclaw-ui/internal/models/cloudResourceScope.ts");
+  const { fetchConversationResourceBatch } = await import("csgclaw-ui/internal/api/agentResources.ts");
   const fetcher = vi.fn().mockResolvedValue(
     new Response(JSON.stringify({ items: [], total: 0, list_revision: "revision", has_more: false }), {
       status: 200,

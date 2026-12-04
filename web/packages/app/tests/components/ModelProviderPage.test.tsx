@@ -1,5 +1,5 @@
-import testModelProviderSettingsStyles from "@/components/business/ModelProviderSettings/ModelProviderSettings.module.css";
-vi.mock("@/api/agents", () => ({
+import testModelProviderSettingsStyles from "csgclaw-ui/internal/business/ModelProviderSettings/ModelProviderSettings.module.css";
+vi.mock("csgclaw-ui/internal/api/agents.ts", () => ({
   fetchAgentProfileDefaults: vi.fn(async () => ({})),
   updateAgentProfileDefaults: vi.fn(),
 }));
@@ -11,15 +11,15 @@ import {
   deleteModelProvider,
   fetchModelProviderPresets,
   updateModelProvider,
-} from "@/api/modelProviders";
+} from "csgclaw-ui/internal/api/modelProviders.ts";
 import { WorkspaceControllerProvider } from "@/hooks/workspace";
 import { ModelProviderPage } from "@/pages/ModelProviderPage/ModelProviderPage";
-import { normalizeModelProviderCatalog } from "@/models/modelProviders";
-import { WorkspacePaneTypes } from "@/models/routing";
-import type { TranslateFn } from "@/models/conversations";
-import type { ModelServicePreset } from "@/models/modelProviderPresets";
+import { normalizeModelProviderCatalog } from "csgclaw-ui/internal/models/modelProviders.ts";
+import { WorkspacePaneTypes } from "csgclaw-ui/internal/models/routing.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import type { ModelServicePreset } from "csgclaw-ui/internal/models/modelProviderPresets.ts";
 
-vi.mock("@/api/modelProviders", () => ({
+vi.mock("csgclaw-ui/internal/api/modelProviders.ts", () => ({
   checkModelProvider: vi.fn(),
   deleteModelProvider: vi.fn(),
   fetchModelProviderPresets: vi.fn(),

@@ -3,9 +3,9 @@ import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
 import { HubPage } from "@/pages/HubPage/HubPage";
-import { workspaceQueryKeys } from "@/hooks/workspace/workspaceQueries";
-import { createTranslator } from "@/shared/i18n";
-import type { HubTemplate } from "@/models/hubWorkspace";
+import { workspaceQueryKeys } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
+import type { HubTemplate } from "csgclaw-ui/internal/models/hubWorkspace.ts";
 
 const controllerMock = vi.hoisted(() => vi.fn());
 vi.mock("@/hooks/workspace", () => ({ useWorkspaceControllerContext: controllerMock }));

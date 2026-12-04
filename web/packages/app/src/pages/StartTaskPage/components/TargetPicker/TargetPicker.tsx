@@ -1,18 +1,18 @@
-import type { CloudAgent } from "@/models/cloudAgents";
+import type { CloudAgent } from "csgclaw-ui/internal/models/cloudAgents.ts";
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { Check, ChevronDown, Plus, Search } from "lucide-react";
 import { Button, TextInput, PopoverContent, PopoverRoot, PopoverTrigger } from "@/components/ui";
-import { AgentAvatarContent } from "@/components/business/AgentAvatar";
-import { EntityPinHeading, EntityPinRow } from "@/components/business/EntityPinRow";
+import { AgentAvatarContent } from "csgclaw-ui/business/AgentAvatar";
+import { EntityPinHeading, EntityPinRow } from "csgclaw-ui/business/EntityPinRow";
 import { entityPinKey, partitionPinned, usePinnedEntities } from "@/hooks/workspace/usePinnedEntities";
-import { RoomAvatar } from "@/components/business/RoomAvatar";
-import { agentRoleLabel, isManagerAgent as isManagerAgentItem } from "@/models/agents";
-import { resolveTeamAvatarMembers } from "@/models/tasks";
-import { classNames } from "@/shared/lib/classNames";
+import { RoomAvatar } from "csgclaw-ui/business/RoomAvatar";
+import { agentRoleLabel, isManagerAgent as isManagerAgentItem } from "csgclaw-ui/internal/models/agents.ts";
+import { resolveTeamAvatarMembers } from "csgclaw-ui/internal/models/tasks.ts";
+import { classNames } from "csgclaw-ui/internal/shared/lib/classNames.ts";
 import styles from "./TargetPicker.module.css";
-import type { AgentLike } from "@/models/agents";
-import type { TranslateFn, UsersById } from "@/models/conversations";
-import type { WorkspaceTeam } from "@/models/tasks";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
+import type { TranslateFn, UsersById } from "csgclaw-ui/internal/models/conversations.ts";
+import type { WorkspaceTeam } from "csgclaw-ui/internal/models/tasks.ts";
 
 export type TargetKind = "agent" | "team" | "cloud";
 

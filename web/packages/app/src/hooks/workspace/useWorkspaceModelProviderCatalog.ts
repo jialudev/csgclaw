@@ -1,8 +1,11 @@
 import { useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { checkModelProvider, type ModelProviderPayload } from "@/api/modelProviders";
-import type { ModelProvider, ModelProviderCatalog } from "@/models/modelProviders";
-import { useWorkspaceModelProvidersQuery, workspaceQueryKeys } from "./workspaceQueries";
+import { checkModelProvider, type ModelProviderPayload } from "csgclaw-ui/internal/api/modelProviders.ts";
+import type { ModelProvider, ModelProviderCatalog } from "csgclaw-ui/internal/models/modelProviders.ts";
+import {
+  useWorkspaceModelProvidersQuery,
+  workspaceQueryKeys,
+} from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
 
 export function useWorkspaceModelProviderCatalog() {
   const queryClient = useQueryClient();

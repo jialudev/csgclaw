@@ -2,9 +2,9 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { WorkspaceControllerProvider } from "@/hooks/workspace";
 import { NotificationsSection } from "@/pages/SettingsPage/sections/NotificationsSection";
-import { createTranslator } from "@/shared/i18n";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import { readStoredTurnNotificationSound, writeStoredTurnNotificationSound } from "@/shared/storage/turnNotifications";
-import { TURN_NOTIFICATION_SOUND_STORAGE_KEY } from "@/shared/storage/keys";
+import { TURN_NOTIFICATION_SOUND_STORAGE_KEY } from "csgclaw-ui/internal/shared/storage/keys.ts";
 
 describe("notification sounds", () => {
   afterEach(() => localStorage.removeItem(TURN_NOTIFICATION_SOUND_STORAGE_KEY));

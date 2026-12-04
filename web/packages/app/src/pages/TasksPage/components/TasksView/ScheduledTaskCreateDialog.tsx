@@ -14,7 +14,7 @@ import { ScheduledTaskFormFields } from "./ScheduledTaskFormFields";
 import taskFormStyles from "./TaskForm.module.css";
 import type { Dispatch, SetStateAction } from "react";
 import type { SelectOption } from "@/components/ui";
-import type { TranslateFn } from "@/models/conversations";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 import type { ScheduledTaskFormDraft, ScheduledTaskFormFieldErrors } from "./taskDialogTypes";
 
 type ScheduledTaskCreateDialogProps = {

@@ -1,26 +1,26 @@
-import { SidebarChevronIcon } from "@/components/business/Icons";
-import { useComposerCompact } from "@/shared/layout/useComposerCompact";
+import { SidebarChevronIcon } from "csgclaw-ui/business/Icons";
+import { useComposerCompact } from "csgclaw-ui/internal/shared/layout/useComposerCompact.ts";
 import { usePersistedComposerDraft } from "@/hooks/usePersistedComposerDraft";
-import { ComposerDraftSaveNotice } from "@/components/business/ComposerDraftSaveNotice";
+import { ComposerDraftSaveNotice } from "csgclaw-ui/business/ComposerDraftSaveNotice";
 import {
   getComposerDraft,
   saveComposerDraft,
   startTaskDraftKey,
   subscribeToComposerDraft,
 } from "@/shared/storage/composerDrafts";
-import { isResourceSnapshot } from "@/models/agentResources";
+import { isResourceSnapshot } from "csgclaw-ui/internal/models/agentResources.ts";
 import { isStoredTaskPromptMention, type TaskPromptMention } from "./taskPromptMentions";
-import conversationSendButtonStyles from "@/components/business/ConversationPane/ConversationSendButton.module.css";
-import { CloudPrivacyDialog } from "@/components/business/CloudPrivacyDialog";
+import conversationSendButtonStyles from "csgclaw-ui/internal/business/ConversationPane/ConversationSendButton.module.css";
+import { CloudPrivacyDialog } from "csgclaw-ui/business/CloudPrivacyDialog";
 import { useCloudSendConsent } from "@/hooks/workspace/useCloudSendConsent";
 import { useCloudAgents } from "@/hooks/workspace/useCloudAgents";
-import { createUUID } from "@/shared/lib/uuid";
-import { ResourceTag } from "@/components/business/ResourceTag";
+import { createUUID } from "csgclaw-ui/internal/shared/lib/uuid.ts";
+import { ResourceTag } from "csgclaw-ui/business/ResourceTag";
 import {
   effectiveConversationProfile,
   supportsTaskConfiguration,
   type TaskConfiguration,
-} from "@/models/taskConfiguration";
+} from "csgclaw-ui/internal/models/taskConfiguration.ts";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useSearchParams, useLocation, useNavigate } from "react-router-dom";
 import {
@@ -52,22 +52,22 @@ import {
   StatusBadge,
   Tooltip,
 } from "@/components/ui";
-import { ChatSidePanel, useChatSidePanel } from "@/components/business/ChatSidePanel";
-import { closeChatSideTab } from "@/models/chatSidePanel";
-import { fileReferenceKey } from "@/models/fileReferences";
+import { ChatSidePanel, useChatSidePanel } from "csgclaw-ui/business/ChatSidePanel";
+import { closeChatSideTab } from "csgclaw-ui/internal/models/chatSidePanel.ts";
+import { fileReferenceKey } from "csgclaw-ui/internal/models/fileReferences.ts";
 import { useWorkspaceControllerContext } from "@/hooks/workspace";
-import { sendMessageRequest } from "@/api/im";
-import { errorMessage } from "@/api/client";
-import { localizeAPIError } from "@/shared/i18n";
+import { sendMessageRequest } from "csgclaw-ui/internal/api/im.ts";
+import { errorMessage } from "csgclaw-ui/internal/api/client.ts";
+import { localizeAPIError } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import {
   agentRuntimeOptions,
   normalizeAuthProviderName,
   providerNeedsAuth,
   resolveAgentChannelUserID,
-} from "@/models/agents";
-import { modelProviderConfigUsesOpenCSG } from "@/models/modelProviders";
-import { taskConversationTitle } from "@/models/taskConversations";
-import { RoomTypes, type IMConversation } from "@/models/conversations";
+} from "csgclaw-ui/internal/models/agents.ts";
+import { modelProviderConfigUsesOpenCSG } from "csgclaw-ui/internal/models/modelProviders.ts";
+import { taskConversationTitle } from "csgclaw-ui/internal/models/taskConversations.ts";
+import { RoomTypes, type IMConversation } from "csgclaw-ui/internal/models/conversations.ts";
 import styles from "./StartTaskPage.module.css";
 import { TargetPicker, SOLO_TEAM_ID } from "./components/TargetPicker";
 import {
@@ -75,10 +75,12 @@ import {
   SlashPicker,
   handleSlashPickerNavigation,
   type MentionPickerUser,
-} from "@/components/business/ConversationPane";
-import { AttachmentDraftStrip } from "@/components/business/ConversationPane/ConversationAttachments";
-import { dataTransferHasFiles, filesFromDataTransfer } from "@/components/business/ConversationPane/attachmentFiles";
-import { isComposerKeyboardEventComposing } from "@/models/composer";
+  AttachmentDraftStrip,
+  dataTransferHasFiles,
+  filesFromDataTransfer,
+  ComposerAddMenu,
+} from "csgclaw-ui/business/ConversationPane";
+import { isComposerKeyboardEventComposing } from "csgclaw-ui/internal/models/composer.ts";
 import {
   attachmentSelectionError,
   createAttachmentDrafts,
@@ -86,7 +88,7 @@ import {
   hasAttachmentFile,
   mergeComposerAttachments,
   type ComposerAttachmentDraft,
-} from "@/models/attachments";
+} from "csgclaw-ui/internal/models/attachments.ts";
 import {
   builtinSlashCommandNames,
   composerActionSuggestions,
@@ -95,7 +97,7 @@ import {
   normalizeSlashShorthandForPayload,
   suggestedSlashCommandNames,
   slashCommandLabel,
-} from "@/models/slashCommands";
+} from "csgclaw-ui/internal/models/slashCommands.ts";
 import {
   buildSlashPickerState,
   slashCommandInputText,
@@ -105,12 +107,8 @@ import { useInfiniteAgentSkills } from "@/hooks/workspace/useInfiniteAgentSkills
 import { useSlashSelection } from "@/hooks/workspace/useSlashSelection";
 import { useTaskPromptMentions } from "./useTaskPromptMentions";
 import { TaskPromptEditor } from "./components/TaskPromptEditor";
-import {
-  ConversationResourcePicker,
-  useComposerResourcePicker,
-} from "@/components/business/ConversationResourcePicker";
-import { ComposerAddMenu } from "@/components/business/ConversationPane/ComposerAddMenu";
-import { cloudResourceScope } from "@/models/cloudResourceScope";
+import { ConversationResourcePicker, useComposerResourcePicker } from "csgclaw-ui/business/ConversationResourcePicker";
+import { cloudResourceScope } from "csgclaw-ui/internal/models/cloudResourceScope.ts";
 import {
   resourceMessageInput,
   resourceSegment,
@@ -118,11 +116,11 @@ import {
   uniqueResources,
   resourceKey,
   type ResourceSnapshot,
-} from "@/models/conversationResources";
-import { TaskConfigurationToolbar } from "@/components/business/TaskConfigurationToolbar";
-import { useWorkspaceDialogs } from "@/hooks/workspace/useWorkspaceDialogs";
-import { TASK_EXAMPLES_HIDDEN_STORAGE_KEY } from "@/shared/storage/keys";
-import "@/components/business/ConversationPane/ConversationPane.css";
+} from "csgclaw-ui/internal/models/conversationResources.ts";
+import { TaskConfigurationToolbar } from "csgclaw-ui/business/TaskConfigurationToolbar";
+import { useWorkspaceDialogs } from "csgclaw-ui/internal/hooks/workspace/useWorkspaceDialogs.ts";
+import { TASK_EXAMPLES_HIDDEN_STORAGE_KEY } from "csgclaw-ui/internal/shared/storage/keys.ts";
+import "csgclaw-ui/internal/business/ConversationPane/ConversationPane.css";
 
 const collaborationModes = {
   [RoomTypes.onDemand]: { title: "onDemandCollaboration", hint: "onDemandCollaborationHint", icon: ListTodo },

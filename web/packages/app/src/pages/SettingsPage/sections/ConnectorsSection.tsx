@@ -1,7 +1,7 @@
 import { mcpOriginLabel as originLabel } from "./resourceOrigins";
 import { useEffect, useMemo, useState } from "react";
 import { ChevronDown, LoaderCircle, Plus } from "lucide-react";
-import { GlobalAppsPanel } from "@/components/business/Apps";
+import { GlobalAppsPanel } from "csgclaw-ui/business/Apps";
 import {
   InlineError,
   Button,
@@ -10,17 +10,17 @@ import {
   DropdownMenuRoot,
   DropdownMenuTrigger,
 } from "@/components/ui";
-import { ResourceList, ResourceListCard } from "@/components/business/ResourceListCard";
-import { SidebarMcpIcon } from "@/components/business/Icons";
+import { ResourceList, ResourceListCard } from "csgclaw-ui/business/ResourceListCard";
+import { SidebarMcpIcon } from "csgclaw-ui/business/Icons";
 import { useWorkspaceControllerContext } from "@/hooks/workspace";
-import { isAuthenticated } from "@/models/auth";
-import { isRemoteMCPInstalled, mcpServerDisplayName } from "@/models/mcp";
+import { isAuthenticated } from "csgclaw-ui/internal/models/auth.ts";
+import { isRemoteMCPInstalled, mcpServerDisplayName } from "csgclaw-ui/internal/models/mcp.ts";
 import {
   MCPServerCreateDialog,
   ResourceFeaturedIcon,
   ResourceFilterTabs,
   ResourceSearchField,
-} from "@/components/business/HubDetailPane";
+} from "csgclaw-ui/business/HubDetailPane";
 import { MCPDetailDialog, type MCPDetailTarget } from "./MCPDetailDialog";
 import { MCPMarketPane } from "./MCPMarketPane";
 import { SettingsRow } from "./SettingsRow";

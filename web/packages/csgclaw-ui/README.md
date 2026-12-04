@@ -37,6 +37,33 @@ The default theme is light. Set `data-csgclaw-ui-theme="dark"` on the document r
 
 Use a `TooltipProvider` around any subtree that uses tooltips, including the shared `DialogCloseButton`.
 
+## Business components
+
+Import the feature you need, and load the compiled business CSS once alongside the primitive CSS. The business CSS includes the package's workspace tokens and utilities.
+
+```tsx
+import { FileTypeIcon } from "csgclaw-ui/business/FileTypeIcon";
+import "csgclaw-ui/styles.css";
+import "csgclaw-ui/business.css";
+
+export function FileIcon() {
+  return <FileTypeIcon name="report.pdf" />;
+}
+```
+
+The feature folders under `src/business` expose their public components through `csgclaw-ui/business/<Feature>`. The `csgclaw-ui/business` entry also exports `createTranslator("en" | "zh")` and the workspace provider. Set `data-theme` and `data-csgclaw-ui-theme` on the document root to the same `light` or `dark` value when using both layers.
+
+Components driven by props can render by themselves. For connected views, mount the providers used by that feature:
+
+- Use `TooltipProvider` from `csgclaw-ui` for tooltips.
+- Install `@tanstack/react-query` and provide `QueryClientProvider` for views that fetch data. Use the same client as the host so query caches and invalidation are shared.
+- Install `react-router-dom` and provide a router for conversation workspace and connector views that use navigation.
+- Pass workspace state and host actions to `BusinessWorkspaceProvider` when using model provider settings or workspace actions. The provider takes the `BusinessWorkspace` interface. Views that call the backend use the CSGClaw HTTP API under the host's deployment base. Serve or proxy those endpoints from the host project.
+
+### Assets
+
+Add `csgclawBusinessAssets()` from `csgclaw-ui/vite` to a Vite project's plugins to serve and emit the shared event worker, avatars, icons, provider logos, and PDF preview assets. Other toolchains can copy the published package's `assets/sse-shared-worker.js` and `assets/{avatar,icons,model-providers}` folders to the site base. For PDF preview, copy `cmaps`, `standard_fonts`, `wasm`, and `build/pdf.worker.min.mjs` from the package's `pdfjs-dist` dependency to `pdfjs/` under that base, keeping the licenses with their assets. Configure the host document base so relative URLs resolve to that deployment base.
+
 ## Develop in CSGClaw
 
 Run `corepack pnpm install --frozen-lockfile` from `web/`.

@@ -8,8 +8,8 @@ import {
   modelProviderMessageLabel,
   modelProviderStatusLabel,
   type ModelProvider,
-} from "./modelProviders";
-import { createTranslator } from "@/shared/i18n";
+} from "csgclaw-ui/internal/models/modelProviders.ts";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 
 describe("mergeModelProviderModelIDs", () => {
   it("includes video-only models and keeps generative models after chat models", () => {

@@ -1,6 +1,6 @@
 import type { AgentCreationResources } from "@/models/agentCreation";
-import type { AgentDraft } from "@/models/agents";
-import { CREATION_DRAFT_STORAGE_PREFIX } from "@/shared/storage/keys";
+import type { AgentDraft } from "csgclaw-ui/internal/models/agents.ts";
+import { CREATION_DRAFT_STORAGE_PREFIX } from "csgclaw-ui/internal/shared/storage/keys.ts";
 
 const agentTextFields = [
   "name",

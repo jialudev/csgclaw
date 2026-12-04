@@ -1,1 +1,0 @@
-export { AgentResourceDetails } from "./AgentResourceDetails";

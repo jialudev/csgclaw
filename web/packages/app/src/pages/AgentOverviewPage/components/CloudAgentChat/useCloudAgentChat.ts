@@ -1,9 +1,14 @@
-import { createUUID } from "@/shared/lib/uuid";
+import { createUUID } from "csgclaw-ui/internal/shared/lib/uuid.ts";
 import { useEffect, useRef, useState } from "react";
-import { fetchCloudAgentResponse, sendCloudAgentMessage, type CloudChatTurn } from "@/api/relay";
-import type { CloudAgent } from "@/models/cloudAgents";
-import { cloudResponseText, emptyCloudChat, parseCloudChat, type CloudChatState } from "@/models/cloudChat";
-import { CLOUD_CHAT_STORAGE_KEY } from "@/shared/storage/keys";
+import { fetchCloudAgentResponse, sendCloudAgentMessage, type CloudChatTurn } from "csgclaw-ui/internal/api/relay.ts";
+import type { CloudAgent } from "csgclaw-ui/internal/models/cloudAgents.ts";
+import {
+  cloudResponseText,
+  emptyCloudChat,
+  parseCloudChat,
+  type CloudChatState,
+} from "csgclaw-ui/internal/models/cloudChat.ts";
+import { CLOUD_CHAT_STORAGE_KEY } from "csgclaw-ui/internal/shared/storage/keys.ts";
 
 export function useCloudAgentChat(agent: CloudAgent) {
   const key = `${CLOUD_CHAT_STORAGE_KEY}:${agent.connectionID}:${agent.id}`;

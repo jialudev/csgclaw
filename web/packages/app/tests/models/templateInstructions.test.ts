@@ -1,4 +1,7 @@
-import { extractManagedAgentInstructions, replaceManagedAgentInstructions } from "@/models/templateInstructions";
+import {
+  extractManagedAgentInstructions,
+  replaceManagedAgentInstructions,
+} from "csgclaw-ui/internal/models/templateInstructions.ts";
 
 const start = "<!-- BEGIN CSGCLAW-INSTRUCTIONS (auto-generated; do not edit) -->";
 const end = "<!-- END CSGCLAW-INSTRUCTIONS -->";

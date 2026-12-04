@@ -2,16 +2,20 @@ import { InlineError } from "@/components/ui";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { DragEvent } from "react";
 import { BookOpen, FileCode2, Plus } from "lucide-react";
-import { RoomAvatar } from "@/components/business";
-import { ModelsIcon, SidebarMcpIcon } from "@/components/business/Icons";
-import { isDirectConversation, resolveConversationUser } from "@/models/conversations";
-import { hubTemplateFullName, hubTemplateReviewState } from "@/models/hubWorkspace";
-import { modelProviderAvatarPath, providerStatusTone, type ModelProvider } from "@/models/modelProviders";
-import { WorkspacePaneTypes, WorkspaceTabs } from "@/models/routing";
-import { displayTeam, resolveTeamAvatarMembers, teamMemberIDs } from "@/models/tasks";
-import { localizeTemplateSourceTag } from "@/shared/i18n";
-import { classNames } from "@/shared/lib/classNames";
-import { WORKSPACE_SECTION_ORDER_STORAGE_KEY } from "@/shared/storage/keys";
+import { RoomAvatar } from "csgclaw-ui/business/RoomAvatar";
+import { ModelsIcon, SidebarMcpIcon } from "csgclaw-ui/business/Icons";
+import { isDirectConversation, resolveConversationUser } from "csgclaw-ui/internal/models/conversations.ts";
+import { hubTemplateFullName, hubTemplateReviewState } from "csgclaw-ui/internal/models/hubWorkspace.ts";
+import {
+  modelProviderAvatarPath,
+  providerStatusTone,
+  type ModelProvider,
+} from "csgclaw-ui/internal/models/modelProviders.ts";
+import { WorkspacePaneTypes, WorkspaceTabs } from "csgclaw-ui/internal/models/routing.ts";
+import { displayTeam, resolveTeamAvatarMembers, teamMemberIDs } from "csgclaw-ui/internal/models/tasks.ts";
+import { localizeTemplateSourceTag } from "csgclaw-ui/internal/shared/i18n/index.ts";
+import { classNames } from "csgclaw-ui/internal/shared/lib/classNames.ts";
+import { WORKSPACE_SECTION_ORDER_STORAGE_KEY } from "csgclaw-ui/internal/shared/storage/keys.ts";
 import { WorkspaceContextSectionIds } from "./types";
 import styles from "./WorkspaceTabPanels.module.css";
 import rowStyles from "../WorkspaceRows/WorkspaceRows.module.css";

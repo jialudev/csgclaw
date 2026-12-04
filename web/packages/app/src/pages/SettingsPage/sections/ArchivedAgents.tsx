@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArchiveRestore, Trash2 } from "lucide-react";
-import { permanentlyDeleteAgent, fetchArchivedAgents, restoreAgent } from "@/api/agents";
-import { errorMessage } from "@/api/client";
-import { resolveAgentAvatarSource, type AgentLike } from "@/models/agents";
-import type { TranslateFn, UsersById } from "@/models/conversations";
-import { AgentAvatarContent } from "@/components/business/AgentAvatar";
-import { avatarFallbackText } from "@/shared/avatar";
+import { permanentlyDeleteAgent, fetchArchivedAgents, restoreAgent } from "csgclaw-ui/internal/api/agents.ts";
+import { errorMessage } from "csgclaw-ui/internal/api/client.ts";
+import { resolveAgentAvatarSource, type AgentLike } from "csgclaw-ui/internal/models/agents.ts";
+import type { TranslateFn, UsersById } from "csgclaw-ui/internal/models/conversations.ts";
+import { AgentAvatarContent } from "csgclaw-ui/business/AgentAvatar";
+import { avatarFallbackText } from "csgclaw-ui/internal/shared/avatar.ts";
 import {
   Button,
   DialogRoot,

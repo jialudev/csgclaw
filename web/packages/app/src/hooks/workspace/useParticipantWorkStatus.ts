@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
-import { errorMessage } from "@/api/client";
-import { fetchParticipantWorkServerClock, stopParticipantWorkRequest } from "@/api/im";
-import type { ConversationWorkingParticipant } from "@/components/business/ConversationPane";
-import { agentRuntimeKind, type AgentLike } from "@/models/agents";
+import { errorMessage } from "csgclaw-ui/internal/api/client.ts";
+import { fetchParticipantWorkServerClock, stopParticipantWorkRequest } from "csgclaw-ui/internal/api/im.ts";
+import type { ConversationWorkingParticipant } from "csgclaw-ui/business/ConversationPane";
+import { agentRuntimeKind, type AgentLike } from "csgclaw-ui/internal/models/agents.ts";
 import {
   agentMatchesUser,
   buildUsersById,
   localIdentitiesMatch,
   resolveUserByLocalIdentity,
-} from "@/models/conversations";
-import type { IMServerEvent, IMUser, ParticipantWorkUpdate } from "@/models/conversations";
+} from "csgclaw-ui/internal/models/conversations.ts";
+import type { IMServerEvent, IMUser, ParticipantWorkUpdate } from "csgclaw-ui/internal/models/conversations.ts";
 import {
   activeParticipantWorkForRoom,
   createParticipantWorkState,

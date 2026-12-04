@@ -6,7 +6,7 @@ import type { CSSProperties } from "react";
 import { Field, TextInput } from "@/components/ui";
 import palette from "../figmaColors.json";
 import utility from "../figmaUtilityColors.json";
-import tokenSource from "@/shared/styles/tokens.css?raw";
+import tokenSource from "csgclaw-ui/business-tokens.css?raw";
 import styles from "./ColorFoundations.module.css";
 
 const familyNames: Record<string, string> = {

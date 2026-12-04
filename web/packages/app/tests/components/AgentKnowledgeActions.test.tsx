@@ -2,10 +2,10 @@ import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState, type PropsWithChildren } from "react";
 import { MemoryRouter } from "react-router-dom";
-import { AgentDetailPane } from "@/components/business/AgentDetails";
-import { agentToDraft, type AgentLike, type JSONRecord } from "@/models/agents";
-import type { MCPServer } from "@/models/mcp";
-import { createTranslator } from "@/shared/i18n";
+import { AgentDetailPane } from "csgclaw-ui/business/AgentDetails";
+import { agentToDraft, type AgentLike, type JSONRecord } from "csgclaw-ui/internal/models/agents.ts";
+import type { MCPServer } from "csgclaw-ui/internal/models/mcp.ts";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import { createQueryWrapper } from "../helpers/queryClient";
 
 const worker: AgentLike = { id: "worker-1", name: "Worker", role: "worker", runtime_kind: "codex" };

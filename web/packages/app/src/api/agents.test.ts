@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createBotRequest, deleteAgentLikeRequest } from "./agents";
+import { createBotRequest, deleteAgentLikeRequest } from "csgclaw-ui/internal/api/agents.ts";
 
 afterEach(() => {
   vi.unstubAllGlobals();

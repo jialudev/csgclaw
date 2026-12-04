@@ -2,8 +2,8 @@ import { render, screen, within, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import { UiLab } from "../UiLab";
-import { UI_LAB_LOCALE_STORAGE_KEY, LOCALE_STORAGE_KEY } from "@/shared/storage/keys";
-import { labMessages, labMessageKeys } from "@/shared/i18n/uiLab";
+import { UI_LAB_LOCALE_STORAGE_KEY, LOCALE_STORAGE_KEY } from "csgclaw-ui/internal/shared/storage/keys.ts";
+import { labMessages, labMessageKeys } from "csgclaw-ui/internal/shared/i18n/uiLab.ts";
 import { createLabText } from "./translation";
 
 describe("UI Lab localization", () => {

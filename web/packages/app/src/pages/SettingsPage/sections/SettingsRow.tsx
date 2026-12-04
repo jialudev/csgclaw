@@ -1,4 +1,4 @@
-import { classNames } from "@/shared/lib/classNames";
+import { classNames } from "csgclaw-ui/internal/shared/lib/classNames.ts";
 import type { ReactNode, Ref } from "react";
 import styles from "../SettingsPage.module.css";
 

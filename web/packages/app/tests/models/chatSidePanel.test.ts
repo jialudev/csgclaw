@@ -7,7 +7,7 @@ import {
   openChatSideTab,
   restoreChatSideState,
   serializeChatSideState,
-} from "@/models/chatSidePanel";
+} from "csgclaw-ui/internal/models/chatSidePanel.ts";
 import {
   composerFileReferences,
   normalizeTextMentions,
@@ -15,8 +15,8 @@ import {
   renderComposerSegments,
   serializeComposerSegments,
   type ComposerSegment,
-} from "@/models/composer";
-import { normalizeBrowserURL } from "@/models/fileReferences";
+} from "csgclaw-ui/internal/models/composer.ts";
+import { normalizeBrowserURL } from "csgclaw-ui/internal/models/fileReferences.ts";
 
 const reference = {
   source: "workspace" as const,

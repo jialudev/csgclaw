@@ -1,5 +1,5 @@
 import JSZip from "jszip";
-import { prepareDocxData } from "@/components/business/DocumentPreviewPanel/docxData";
+import { prepareDocxData } from "csgclaw-ui/internal/business/DocumentPreviewPanel/docxData.ts";
 
 function utf16(text: string, littleEndian: boolean, bom: boolean): Uint8Array<ArrayBuffer> {
   const data = new Uint8Array((text.length + Number(bom)) * 2);

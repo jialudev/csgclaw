@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { WorkspacePaneTypes } from "@/models/routing";
+import { WorkspacePaneTypes } from "csgclaw-ui/internal/models/routing.ts";
 import {
   agentSelectionAfterDelete,
   feishuRegistrationFinalizeNotice,

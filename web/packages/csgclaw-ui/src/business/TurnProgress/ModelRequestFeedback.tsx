@@ -1,0 +1,177 @@
+import { useEffect, useState, type ReactNode } from "react";
+import type { TranslateFn } from "../../models/conversations.js";
+import {
+  latestModelRetries,
+  turnProgressFailed,
+  type ModelRequestStatus,
+  type ModelRetry,
+  type TurnProgress,
+} from "../../models/turnProgress.js";
+import styles from "./TurnProgress.module.css";
+
+const causes: Record<string, string> = {
+  connection: "modelRequestConnection",
+  rate_limit: "modelRequestRateLimit",
+  timeout: "modelRequestTimeout",
+  rejected: "modelRequestRejected",
+  stream_interrupted: "modelRequestInterrupted",
+  server: "modelRequestServerError",
+};
+const sources: Record<string, string> = {
+  client: "modelRequestSourceClient",
+  gateway: "modelRequestSourceGateway",
+  upstream: "modelRequestSourceUpstream",
+  model: "modelRequestSourceModel",
+};
+
+const rateLimitSources: Record<string, string> = {
+  gateway: "modelRequestRateLimitGateway",
+  upstream: "modelRequestRateLimitUpstream",
+  unknown: "modelRequestRateLimitUnknown",
+};
+
+const gatewayRateLimitCodes: Record<string, string> = {
+  capacity_exceeded: "modelRequestRateLimitCapacity",
+  queue_full: "modelRequestRateLimitQueueFull",
+  user_g_rate_limit_exceeded: "modelRequestRateLimitUserGlobal",
+  user_rate_limit_exceeded: "modelRequestRateLimitUserModel",
+  token_plan_quota_exceeded: "modelRequestRateLimitTokenPlanQuota",
+};
+
+const retryOutcomes = {
+  recovered: "modelRequestRetryRecovered",
+  failed: "modelRequestRetryFailed",
+  stopped: "modelRequestRetryStopped",
+};
+
+function requestReason(
+  status: Pick<ModelRequestStatus, "category" | "source" | "code" | "http_status">,
+  t: TranslateFn,
+) {
+  const gatewayRateLimit =
+    status.category === "rate_limit" && status.source === "gateway" && status.code
+      ? gatewayRateLimitCodes[status.code]
+      : undefined;
+  const rateLimit =
+    status.category === "rate_limit" ? (gatewayRateLimit ?? rateLimitSources[status.source]) : undefined;
+  const reason = rateLimit
+    ? t(rateLimit)
+    : `${t(sources[status.source] ?? "modelRequestSourceGateway")} · ${t(
+        causes[status.category] ?? "modelRequestServerError",
+      )}`;
+  return status.http_status && status.http_status >= 400 ? `${reason} (${status.http_status})` : reason;
+}
+
+function retryOutcome(retry: ModelRetry, t: TranslateFn) {
+  const values = { attempt: retry.attempt, total: retry.max_attempts };
+  if (retry.outcome === "failed" && retry.failure) {
+    // The failed attempt can fail for a different reason than the one that scheduled it.
+    const reason = requestReason(retry.failure, t);
+    if (reason !== requestReason(retry, t)) return t("modelRequestRetryFailedWithReason", { ...values, reason });
+  }
+  return t((retry.outcome && retryOutcomes[retry.outcome]) || "modelRequestRetryRecorded", values);
+}
+
+export function ModelRetryHistory({
+  retries,
+  current,
+  t,
+}: {
+  retries?: ModelRetry[];
+  current?: ModelRequestStatus;
+  t: TranslateFn;
+}) {
+  const groups = latestModelRetries(retries ?? []);
+  const matched = current ? groups.findIndex((retry) => retry.request_id === current.request_id) : -1;
+  const last = groups.at(-1);
+  const currentIndex =
+    current && matched < 0 && last && !last.request_id && last.attempt === current.attempt
+      ? groups.length - 1
+      : matched;
+  if (!groups.length && !current) return null;
+  return (
+    <section className={styles.modelRetryHistory} aria-label={t("modelRequestRetryHistory")}>
+      <ol>
+        {groups.map((retry, index) => (
+          <li key={retry.request_id ?? index}>
+            {current && index === currentIndex ? (
+              <ModelRetryStatus status={current} t={t} />
+            ) : (
+              <>
+                {requestReason(retry, t)} · {retryOutcome(retry, t)}
+              </>
+            )}
+          </li>
+        ))}
+        {current && currentIndex < 0 ? (
+          <li key={current.request_id}>
+            <ModelRetryStatus status={current} t={t} />
+          </li>
+        ) : null}
+      </ol>
+    </section>
+  );
+}
+
+export function ModelRetryStatus({
+  status,
+  controls,
+  t,
+}: {
+  status: ModelRequestStatus;
+  controls?: ReactNode;
+  t: TranslateFn;
+}) {
+  const retryAt = Date.parse(status.retry_at ?? "");
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    if (!Number.isFinite(retryAt)) return;
+    const timer = window.setInterval(() => setNow(Date.now()), 250);
+    return () => window.clearInterval(timer);
+  }, [retryAt]);
+  const seconds = Number.isFinite(retryAt) ? Math.max(0, Math.ceil((retryAt - Math.max(now, Date.now())) / 1000)) : 0;
+  return (
+    <div className={styles.modelRetryStatus}>
+      <span role="status">
+        {requestReason(status, t)} ·{" "}
+        {t(seconds ? "modelRequestRetryWaiting" : "modelRequestRetrying", {
+          attempt: status.attempt ?? "?",
+          total: status.max_attempts ?? "?",
+          seconds,
+        })}
+      </span>
+      {controls}
+    </div>
+  );
+}
+
+export function TurnFailure({ progress, t }: { progress: TurnProgress; t: TranslateFn }) {
+  if (!turnProgressFailed(progress)) return null;
+  const status = progress.model_request;
+  const wait = status?.retry_after_seconds;
+  const limit = status?.retry_wait_limit_seconds;
+  const directFeedback =
+    status?.state === "failed" &&
+    (status.code === "unsupported_encrypted_reasoning_input" ||
+      status.code === "unsupported_web_search_history" ||
+      status.code === "auto_routing_too_many_tools");
+  if (directFeedback) {
+    const requestId = status.gateway_request_id || status.request_id;
+    return (
+      <p className={styles.modelRequestFailed} role="status">
+        {t(`errors.${status.code}`)}
+        {requestId ? ` ${t("modelRequestId", { id: requestId })}` : null}
+      </p>
+    );
+  }
+  return (
+    <p className={styles.modelRequestFailed} role="status">
+      {status?.state === "failed"
+        ? `${t("modelRequestFailed")} · ${requestReason(status, t)}`
+        : progress.error || t("progressStatus_failed")}
+      {status?.state === "failed" && wait && limit
+        ? ` · ${t("modelRequestRetryWaitLimit", { seconds: wait, limit })}`
+        : null}
+    </p>
+  );
+}

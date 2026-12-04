@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef } from "react";
-import { apiErrorCode } from "@/api/client";
-import { probeConversation } from "@/api/im";
-import type { IMConversation } from "@/models/conversations";
-import { fetchWorkspaceBootstrapData } from "./workspaceQueries";
+import { apiErrorCode } from "csgclaw-ui/internal/api/client.ts";
+import { probeConversation } from "csgclaw-ui/internal/api/im.ts";
+import type { IMConversation } from "csgclaw-ui/internal/models/conversations.ts";
+import { fetchWorkspaceBootstrapData } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
 
 const RECOVERY_RETRY_DELAY_MS = 500;
 

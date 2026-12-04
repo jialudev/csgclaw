@@ -1,15 +1,15 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
-import { Conversation, useConversationDraftEditorSync } from "@/components/business/ConversationPane";
-import chatPanelStyles from "@/components/business/ConversationPane/ChatPanel.module.css";
+import { Conversation, useConversationDraftEditorSync } from "csgclaw-ui/business/ConversationPane";
+import chatPanelStyles from "csgclaw-ui/internal/business/ConversationPane/ChatPanel.module.css";
 import {
   isComposerKeyboardEventComposing,
   parseComposerSegments,
   segmentsToPlainText,
   type ComposerSegment,
-} from "@/models/composer";
-import { buildUsersById, type IMConversation, type IMMessage } from "@/models/conversations";
-import { createTranslator } from "@/shared/i18n";
-import type { ResolvedThemeMode } from "@/shared/theme/theme";
+} from "csgclaw-ui/internal/models/composer.ts";
+import { buildUsersById, type IMConversation, type IMMessage } from "csgclaw-ui/internal/models/conversations.ts";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
+import type { ResolvedThemeMode } from "csgclaw-ui/internal/shared/theme/theme.ts";
 import { useLabTranslation } from "../LabLocale";
 import styles from "./MessagingDemo.module.css";
 

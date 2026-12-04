@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
-import { CLOUD_ATTACHMENT_CONSENT_STORAGE_KEY, CLOUD_SEND_CONSENT_STORAGE_KEY } from "@/shared/storage/keys";
+import {
+  CLOUD_ATTACHMENT_CONSENT_STORAGE_KEY,
+  CLOUD_SEND_CONSENT_STORAGE_KEY,
+} from "csgclaw-ui/internal/shared/storage/keys.ts";
 
 export function useCloudSendConsent(scope: string) {
   const [pending, setPending] = useState<{ scope: string; storageKey: string; send: () => void } | null>(null);

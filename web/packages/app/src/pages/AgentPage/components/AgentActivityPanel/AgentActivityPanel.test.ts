@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { IMConversation, IMMessage } from "@/models/conversations";
-import { CSGCLAW_AGENT_ACTIVITY_TYPE, AgentActivityMsgTypes } from "@/shared/constants/messages";
+import type { IMConversation, IMMessage } from "csgclaw-ui/internal/models/conversations.ts";
+import { CSGCLAW_AGENT_ACTIVITY_TYPE, AgentActivityMsgTypes } from "csgclaw-ui/internal/shared/constants/messages.ts";
 import { activityEntriesFromRooms } from "./AgentActivityPanel";
 
 const room: IMConversation = {

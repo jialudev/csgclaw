@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
-import type { AuthStatus } from "@/models/auth";
-import { emptyAuthStatus } from "@/models/auth";
+import type { AuthStatus } from "csgclaw-ui/internal/models/auth.ts";
+import { emptyAuthStatus } from "csgclaw-ui/internal/models/auth.ts";
 import {
   isOpenCSGAuthenticationError,
   isOpenCSGRuntimeAuthenticationError,

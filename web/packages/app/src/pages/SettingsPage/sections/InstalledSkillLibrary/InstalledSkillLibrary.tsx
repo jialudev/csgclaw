@@ -1,9 +1,9 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { CloudDownload, LoaderCircle, RefreshCw } from "lucide-react";
 import { InlineError, Button, Select } from "@/components/ui";
-import { ResourceList, ResourceListCard } from "@/components/business/ResourceListCard";
-import { ResourceFeaturedIcon, SkillFeaturedIcon } from "@/components/business/HubDetailPane";
-import { acknowledgeDiscoveredSkills, rescanDiscoveredSkills } from "@/api/skills";
+import { ResourceList, ResourceListCard } from "csgclaw-ui/business/ResourceListCard";
+import { ResourceFeaturedIcon, SkillFeaturedIcon } from "csgclaw-ui/business/HubDetailPane";
+import { acknowledgeDiscoveredSkills, rescanDiscoveredSkills } from "csgclaw-ui/internal/api/skills.ts";
 import {
   matchesSkillQuery,
   skillLibrarySource,
@@ -11,10 +11,10 @@ import {
   skillSourceFilters,
   skillVersionLabel,
   skillLibraryVersion,
-} from "@/models/skillLibrary";
-import type { SkillSummary } from "@/models/skillhub";
-import type { SkillUpdateInfo } from "@/models/skillUpdates";
-import type { TranslateFn } from "@/models/conversations";
+} from "csgclaw-ui/internal/models/skillLibrary.ts";
+import type { SkillSummary } from "csgclaw-ui/internal/models/skillhub.ts";
+import type { SkillUpdateInfo } from "csgclaw-ui/internal/models/skillUpdates.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 import styles from "./InstalledSkillLibrary.module.css";
 
 export function InstalledSkillLibrary({

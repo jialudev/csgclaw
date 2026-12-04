@@ -1,14 +1,18 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { fetchTaskConversations } from "@/api/taskConversations";
-import { fetchArchivedAgents } from "@/api/agents";
+import { fetchTaskConversations } from "csgclaw-ui/internal/api/taskConversations.ts";
+import { fetchArchivedAgents } from "csgclaw-ui/internal/api/agents.ts";
 import { WorkspaceControllerProvider, type WorkspaceController } from "@/hooks/workspace";
 import { ArchivedSection } from "@/pages/SettingsPage/sections/ArchivedSection";
-import { createTranslator } from "@/shared/i18n";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import { createQueryWrapper } from "../helpers/queryClient";
 
-vi.mock("@/api/taskConversations", () => ({ fetchTaskConversations: vi.fn() }));
-vi.mock("@/api/agents", () => ({ fetchArchivedAgents: vi.fn(), restoreAgent: vi.fn(), deleteArchivedAgent: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/taskConversations.ts", () => ({ fetchTaskConversations: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/agents.ts", () => ({
+  fetchArchivedAgents: vi.fn(),
+  restoreAgent: vi.fn(),
+  deleteArchivedAgent: vi.fn(),
+}));
 const t = createTranslator("zh");
 
 beforeEach(() => {

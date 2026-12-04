@@ -1,19 +1,19 @@
-import profileFormLayoutStyles from "@/components/business/ProfileControls/ProfileFormLayout.module.css";
+import profileFormLayoutStyles from "csgclaw-ui/internal/business/ProfileControls/ProfileFormLayout.module.css";
 import agentActivityPanelStyles from "./AgentActivityPanel.module.css";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowDownNarrowWide, ArrowUpNarrowWide, ChevronRight, Clock, Filter, RefreshCw } from "lucide-react";
-import { fetchMessagesRequest } from "@/api/im";
-import { errorMessage } from "@/api/client";
-import { MessageContent } from "@/components/business/MessageContent";
-import { resolveAgentChannelUserID, type AgentLike } from "@/models/agents";
+import { fetchMessagesRequest } from "csgclaw-ui/internal/api/im.ts";
+import { errorMessage } from "csgclaw-ui/internal/api/client.ts";
+import { MessageContent } from "csgclaw-ui/business/MessageContent";
+import { resolveAgentChannelUserID, type AgentLike } from "csgclaw-ui/internal/models/agents.ts";
 import {
   localIdentitiesMatch,
   type IMConversation,
   type IMMessage,
   type LocaleCode,
   type TranslateFn,
-} from "@/models/conversations";
+} from "csgclaw-ui/internal/models/conversations.ts";
 import {
   agentActivityMessageToolMergeKey,
   agentActivityToolMergeKeys,
@@ -24,9 +24,9 @@ import {
   statusLabel,
   type AgentActivityPayload,
   type AgentActivityTool,
-} from "@/models/agentActivity";
-import { AgentActivityKinds, AgentActivityMsgTypes } from "@/shared/constants/messages";
-import { subscribeIMEvents } from "@/shared/realtime/imEvents";
+} from "csgclaw-ui/internal/models/agentActivity.ts";
+import { AgentActivityKinds, AgentActivityMsgTypes } from "csgclaw-ui/internal/shared/constants/messages.ts";
+import { subscribeIMEvents } from "csgclaw-ui/internal/shared/realtime/imEvents.ts";
 import {
   InlineError,
   Button,
@@ -38,7 +38,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui";
-import { classNames } from "@/shared/lib/classNames";
+import { classNames } from "csgclaw-ui/internal/shared/lib/classNames.ts";
 
 type AgentActivityPanelProps = {
   item: AgentLike;

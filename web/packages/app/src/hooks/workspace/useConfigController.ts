@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { fetchServerConfig, fetchServerRestartStatus, restartServer, updateServerConfig } from "@/api/config";
-import { errorMessage } from "@/api/client";
+import { errorMessage } from "csgclaw-ui/internal/api/client.ts";
 import type { ConfigSettingsDraft } from "@/models/configSettings";
 import { configDraftToUpdatePayload, configSettingsToDraft, normalizeConfigSettings } from "@/models/configSettings";
-import { getDesktopBridge } from "@/shared/platform/desktopBridge";
+import { getDesktopBridge } from "csgclaw-ui/internal/shared/platform/desktopBridge.ts";
 import type { ConfigController, UseConfigControllerArgs } from "./types";
 
 export type ConfigPhase = "idle" | "loading" | "saving" | "restarting" | "manual_restart" | "done" | "error";

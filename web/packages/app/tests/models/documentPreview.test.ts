@@ -3,7 +3,7 @@ import {
   copyPreviewBuffer,
   documentPreviewKind,
   formatPreviewText,
-} from "@/components/business/DocumentPreviewPanel";
+} from "csgclaw-ui/business/DocumentPreviewPanel";
 
 describe("document preview helpers", () => {
   it.each([

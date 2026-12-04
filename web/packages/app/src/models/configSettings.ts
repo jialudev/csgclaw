@@ -1,5 +1,5 @@
-import { MANAGER_AGENT_ROLE, WORKER_AGENT_ROLE } from "@/shared/constants/agents";
-import type { HubTemplate } from "@/models/hubWorkspace";
+import { MANAGER_AGENT_ROLE, WORKER_AGENT_ROLE } from "csgclaw-ui/internal/shared/constants/agents.ts";
+import type { HubTemplate } from "csgclaw-ui/internal/models/hubWorkspace.ts";
 
 export type ConfigSettings = {
   path: string;

@@ -1,12 +1,12 @@
 import { CloudRuntimeProfile, cloudRuntimeProfileSections, type CloudProfileSection } from "./CloudRuntimeProfile";
-import { RecommendationBadge } from "@/components/business/RecommendationBadge";
-import { EntityAvatar, EntityPane } from "@/components/business/EntityDetail";
-import { AgentProfileHeader } from "@/components/business/AgentDetails";
+import { RecommendationBadge } from "csgclaw-ui/business/RecommendationBadge";
+import { EntityAvatar, EntityPane } from "csgclaw-ui/business/EntityDetail";
+import { AgentProfileHeader } from "csgclaw-ui/business/AgentDetails";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useQueries, useQuery } from "@tanstack/react-query";
-import { fetchCloudAgentTemplate, fetchCloudProfile, fetchRelayCatalog } from "@/api/relay";
+import { fetchCloudAgentTemplate, fetchCloudProfile, fetchRelayCatalog } from "csgclaw-ui/internal/api/relay.ts";
 import { Check, Cloud, MoreHorizontal, Plus, Search, Sparkles } from "lucide-react";
-import { AgentAvatarContent } from "@/components/business/AgentAvatar";
+import { AgentAvatarContent } from "csgclaw-ui/business/AgentAvatar";
 import {
   StatusBadge,
   Button,
@@ -24,8 +24,8 @@ import {
   EmptyState,
   TextInput,
 } from "@/components/ui";
-import { filterCloudAgents, type CloudAgent } from "@/models/cloudAgents";
-import type { TranslateFn } from "@/models/conversations";
+import { filterCloudAgents, type CloudAgent } from "csgclaw-ui/internal/models/cloudAgents.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 import styles from "./AgentPlaza.module.css";
 
 export function AgentPlazaLayout({ t, children }: { t: TranslateFn; children: ReactNode }) {

@@ -11,7 +11,7 @@ import {
   InlineError,
 } from "@/components/ui";
 import type { CreationDraftSaveResult } from "@/hooks/workspace/creationDrafts";
-import type { TranslateFn } from "@/models/conversations";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 import { useRef } from "react";
 
 type CreationExitDialogProps = {

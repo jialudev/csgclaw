@@ -1,6 +1,6 @@
 import JSZip from "jszip";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchDiagnosticArchive, fetchDiagnosticBundle } from "@/api/diagnostics";
+import { fetchDiagnosticArchive, fetchDiagnosticBundle } from "csgclaw-ui/internal/api/diagnostics.ts";
 
 afterEach(() => vi.unstubAllGlobals());
 

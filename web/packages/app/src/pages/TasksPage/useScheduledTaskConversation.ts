@@ -1,14 +1,18 @@
 import { useRef, useState } from "react";
 import { useWorkspaceControllerContext } from "@/hooks/workspace";
-import type { IMConversation } from "@/models/conversations";
-import { effectiveConversationProfile } from "@/models/taskConfiguration";
-import { normalizeAuthProviderName, providerNeedsAuth, resolveAgentChannelUserID } from "@/models/agents";
-import { modelProviderConfigUsesOpenCSG } from "@/models/modelProviders";
-import { taskConversationTitle } from "@/models/taskConversations";
-import { sendMessageRequest } from "@/api/im";
-import { errorMessage } from "@/api/client";
-import { localizeAPIError } from "@/shared/i18n";
-import { createUUID } from "@/shared/lib/uuid";
+import type { IMConversation } from "csgclaw-ui/internal/models/conversations.ts";
+import { effectiveConversationProfile } from "csgclaw-ui/internal/models/taskConfiguration.ts";
+import {
+  normalizeAuthProviderName,
+  providerNeedsAuth,
+  resolveAgentChannelUserID,
+} from "csgclaw-ui/internal/models/agents.ts";
+import { modelProviderConfigUsesOpenCSG } from "csgclaw-ui/internal/models/modelProviders.ts";
+import { taskConversationTitle } from "csgclaw-ui/internal/models/taskConversations.ts";
+import { sendMessageRequest } from "csgclaw-ui/internal/api/im.ts";
+import { errorMessage } from "csgclaw-ui/internal/api/client.ts";
+import { localizeAPIError } from "csgclaw-ui/internal/shared/i18n/index.ts";
+import { createUUID } from "csgclaw-ui/internal/shared/lib/uuid.ts";
 
 export function useScheduledTaskConversation() {
   const controller = useWorkspaceControllerContext();

@@ -1,12 +1,15 @@
 import type { ReactNode } from "react";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fetchAgentRuntimes, installAgentRuntime } from "@/api/agentRuntimes";
-import { useAgentRuntimes } from "@/components/business/AgentRuntimeSection/useAgentRuntimes";
-import { workspaceQueryKeys } from "@/hooks/workspace/workspaceQueries";
-import type { TranslateFn } from "@/models/conversations";
+import { fetchAgentRuntimes, installAgentRuntime } from "csgclaw-ui/internal/api/agentRuntimes.ts";
+import { useAgentRuntimes } from "csgclaw-ui/internal/business/AgentRuntimeSection/useAgentRuntimes.ts";
+import { workspaceQueryKeys } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 
-vi.mock("@/api/agentRuntimes", () => ({ fetchAgentRuntimes: vi.fn(), installAgentRuntime: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/agentRuntimes.ts", () => ({
+  fetchAgentRuntimes: vi.fn(),
+  installAgentRuntime: vi.fn(),
+}));
 
 const t: TranslateFn = (key) => {
   if (key === "computerRuntimesLoadFailed") {

@@ -8,7 +8,7 @@ import {
   isDeletableHubTemplate,
   isVisibleInHubTemplateList,
   isHubTemplateMemoryEnabled,
-} from "@/models/hubWorkspace";
+} from "csgclaw-ui/internal/models/hubWorkspace.ts";
 
 describe("hub workspace helpers", () => {
   it("formats hub dates in the UTC+8 timezone", () => {

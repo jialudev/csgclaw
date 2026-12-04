@@ -1,20 +1,20 @@
-import { useWorkspaceSkillsQuery } from "@/hooks/workspace/workspaceQueries";
+import { useWorkspaceSkillsQuery } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
 import { InstalledSkillLibrary } from "./InstalledSkillLibrary";
 import { useEffect, useMemo, useState } from "react";
 import { Plus } from "lucide-react";
-import { useSkillUpdatesQuery } from "@/hooks/workspace/useSkillUpdates";
+import { useSkillUpdatesQuery } from "csgclaw-ui/internal/hooks/workspace/useSkillUpdates.ts";
 import { InlineError, Button } from "@/components/ui";
 import { useWorkspaceControllerContext } from "@/hooks/workspace";
-import { isAuthenticated } from "@/models/auth";
-import { hasSkillName, remoteSkillInstallName } from "@/models/skillhub";
-import { ResourceFilterTabs, ResourceSearchField } from "@/components/business/HubDetailPane";
-import { SkillUploadDialog } from "@/components/business/SkillUploadDialog";
+import { isAuthenticated } from "csgclaw-ui/internal/models/auth.ts";
+import { hasSkillName, remoteSkillInstallName } from "csgclaw-ui/internal/models/skillhub.ts";
+import { ResourceFilterTabs, ResourceSearchField } from "csgclaw-ui/business/HubDetailPane";
+import { SkillUploadDialog } from "csgclaw-ui/business/SkillUploadDialog";
 import { SkillDetailDialog } from "./SkillDetailDialog";
 import { SkillMarketPane } from "./SkillMarketPane";
 import { SettingsRow } from "./SettingsRow";
 import styles from "../SettingsPage.module.css";
 import type { SkillDetailTarget } from "./SkillDetailDialog";
-import type { SkillSummary } from "@/models/skillhub";
+import type { SkillSummary } from "csgclaw-ui/internal/models/skillhub.ts";
 
 type SkillTabID = "installed" | "market";
 

@@ -6,20 +6,18 @@ Chinese companion: `ui-components.zh.md`.
 
 ## Scope
 
-`csgclaw-ui` owns reusable controls and presentation components that work with React and the package theme alone, including dialogs, badges, and inline errors. App-owned icons and shared feature presentations belong in the app's `src/components/business`. Keep page-specific layout with the page. The app's UI entrypoint only re-exports the package. Keep integration tests for package components under `web/packages/app/tests/components`.
-
-Business-aware shared components belong in `src/components/business`. Page-private components belong under the owning page directory.
+`csgclaw-ui/src/components/` owns primitives and their theme. `csgclaw-ui/src/business/` owns reusable CSGClaw feature views. Keep route-specific layout with the page. The app's UI entrypoint re-exports the primitives. Keep integration tests in `app/tests/components` and `app/tests/business`.
 
 ## Component Layering
 
 Business features should prefer the project's existing component library instead of rebuilding primitive interactions or styles inside pages:
 
 1. Page and feature code compose `csgclaw-ui` and existing business components first.
-2. `src/components/business` may combine UI primitives with business labels, state, and actions, but should not reinvent base controls.
+2. `csgclaw-ui/src/business` may combine UI primitives with business labels, state, and actions, but should not reinvent base controls.
 3. Put reusable primitives in `csgclaw-ui` and use its namespaced theme tokens. Review business components for migration as described in the frontend development guide.
 4. Radix primitives are the interaction foundation for the component library, not the default direct dependency for business pages.
 
-If a page needs a new highly customized UI, start with a page-private component. Move it to `src/components/business` when it has actual cross-page reuse. Promote portable UI to `csgclaw-ui` once its props and theme contract are stable. Update this guide or the styling/component rules in `docs/tech/web/development.md` when extracting the pattern.
+If a page needs a new highly customized UI, start with a page-private component. Move it to `csgclaw-ui/src/business` when it has actual cross-page reuse. Put generic controls in `csgclaw-ui/src/components` once their props and theme contract are stable. Update this guide or the styling/component rules in `docs/tech/web/development.md` when extracting the pattern.
 
 ## Package Shape
 
@@ -31,12 +29,12 @@ If a page needs a new highly customized UI, start with a page-private component.
 
 ## Styling
 
-- Prefer tokens from `src/shared/styles/tokens.css` for color, radius, shadow, focus rings, and shared layer values.
+- Prefer tokens from `csgclaw-ui/src/businessTokens.css` for color, radius, shadow, focus rings, and shared layer values.
 - Keep component-owned styles beside the component in CSS Modules, including animation names. UI modules do not use `:global`, per-component theme selectors or `!important`. The publishable package owns its namespaced theme tokens in `src/theme.css` and exposes its compiled CSS as `csgclaw-ui/styles.css`.
 - Tailwind CSS utility classes are fine for small layout details, but stable component styling should use component-owned class names.
 - Do not use raw global color, shadow, or z-index values in UI components when a token exists.
 - Keep UI primitives visually neutral enough for reuse across pages. Business-specific layout and copy should stay outside `src/components/ui`.
-- Keep semantic theme roles in `shared/styles/tokens.css`; light/dark changes update these roles rather than repeating primitive selectors. Tailwind remains suitable for small layout details.
+- Keep semantic theme roles in `csgclaw-ui/src/businessTokens.css`; light/dark changes update these roles rather than repeating primitive selectors. Tailwind remains suitable for small layout details.
 - Existing root/content layout class hooks are retained only where business consumers still use them. They are compatibility surfaces, not permission to override primitive colors, fonts or states. New integrations use props and caller-owned wrappers.
 - Combobox shares the selection presentation module inside the UI library; business consumers import component entrypoints rather than private stylesheets.
 
@@ -100,7 +98,7 @@ Empty business values remain `""`; a hidden native select preserves `name`/`requ
 
 Content portals to the document body to escape scroll-container clipping. Inside a Dialog it uses a nested modal focus scope; Escape leaves the parent dialog open and Tab returns to its next field. `contentProps.portalContainer` remains an escape hatch for a suitable unclipped host. Keep collision detection enabled and verify long lists and narrow viewports in UI Lab.
 
-Provider metadata, authentication guards, model discovery and retained unavailable models belong to `components/business/AgentModelFields`. Its `ModelPicker` wraps the generic Combobox; creation and detail views share the same provider/model field rules.
+Provider metadata, authentication guards, model discovery and retained unavailable models belong to `csgclaw-ui/src/business/AgentModelFields`. Its `ModelPicker` wraps the generic Combobox; creation and detail views share the same provider/model field rules.
 
 ## Fields And Reusable Layouts
 
@@ -114,13 +112,13 @@ PanelHeader composes content and an optional actions slot, EmptyState displays a
 Use `size="sm"` for compact segmented controls in toolbars or preview headers.
 Use `variant="text"` when a compact switch should have no surrounding border or selected fill; its selected text uses the accent color.
 
-Semantic tokens own menu surfaces, hover/selected states, tooltip colors and dialog backdrops. Add a theme role in `shared/styles/tokens.css` when a primitive needs a new color relationship. Component CSS consumes the role without repeating light/dark branches.
+Semantic tokens own menu surfaces, hover/selected states, tooltip colors and dialog backdrops. Add a theme role in `csgclaw-ui/src/businessTokens.css` when a primitive needs a new color relationship. Component CSS consumes the role without repeating light/dark branches.
 
 The standalone `ui-lab.html` entry demonstrates these production components without application data, including integration with the real legacy workspace stylesheet entrypoints. Start it with `corepack pnpm ui:lab` from `web/packages/app`; it is a development fixture and is excluded from production build inputs.
 
 ## Slider
 
-`Slider` wraps Radix's single-thumb slider with shared theme tokens, optional step marks, a translated accessible label and value text. Use `onValueChange` for live previews and `onValueCommit` for persistence after pointer release or keyboard changes. `neutral` represents an automatic value outside the numeric scale. Reasoning-specific levels, descriptions and default actions live in `components/business/ReasoningEffortPicker`, shared by the start panel and conversation toolbar.
+`Slider` wraps Radix's single-thumb slider with shared theme tokens, optional step marks, a translated accessible label and value text. Use `onValueChange` for live previews and `onValueCommit` for persistence after pointer release or keyboard changes. `neutral` represents an automatic value outside the numeric scale. Reasoning-specific levels, descriptions and default actions live in `csgclaw-ui/src/business/ReasoningEffortPicker`, shared by the start panel and conversation toolbar.
 
 ## Dropdown Menu
 

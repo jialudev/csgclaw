@@ -1,7 +1,7 @@
 import { Bot, Check, Copy, MessageSquareText, Plus, RotateCcw, Send, ShieldCheck, Square } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button, Field, Combobox, TextArea, TextInput } from "@/components/ui";
-import { createTranslator, detectInitialLocale } from "@/shared/i18n";
+import { createTranslator, detectInitialLocale } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import { useSessionDemo } from "@/pages/SessionDemoPage/useSessionDemo";
 import styles from "./SessionDemoPage.module.css";
 

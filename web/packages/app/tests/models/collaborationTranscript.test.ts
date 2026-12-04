@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { collaborationTranscript, usesCollaborationTranscript } from "@/models/collaborationTranscript";
-import { expandProgressMessage, type TurnProgress } from "@/models/turnProgress";
-import { type IMMessage } from "@/models/conversations";
+import {
+  collaborationTranscript,
+  usesCollaborationTranscript,
+} from "csgclaw-ui/internal/models/collaborationTranscript.ts";
+import { expandProgressMessage, type TurnProgress } from "csgclaw-ui/internal/models/turnProgress.ts";
+import { type IMMessage } from "csgclaw-ui/internal/models/conversations.ts";
 
 function turn(id: string, content: string, status = "succeeded", ended = "2026-11-11T12:11:00Z"): IMMessage {
   return {

@@ -2,12 +2,12 @@ import {
   ACTION_REBUILD_MANAGER,
   CSGCLAW_ACTION_CARD_TYPE,
   CSGCLAW_NOTIFY_CARD_TYPE,
-} from "@/shared/constants/messages";
+} from "csgclaw-ui/internal/shared/constants/messages.ts";
 import {
   extractTopLevelJSONObject,
   parseStructuredMessage,
   tryParseJSON,
-} from "@/components/business/MessageContent/structuredMessages";
+} from "csgclaw-ui/internal/business/MessageContent/structuredMessages.ts";
 
 describe("structured message helpers", () => {
   it("parses fenced action-card JSON and keeps only supported actions", () => {

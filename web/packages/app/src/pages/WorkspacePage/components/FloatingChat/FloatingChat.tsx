@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import { Bot, MessageCircle, Minus } from "lucide-react";
-import { AgentAvatarContent } from "@/components/business/AgentAvatar";
-import type { ConversationPaneProps } from "@/components/business/ConversationPane";
+import { AgentAvatarContent } from "csgclaw-ui/business/AgentAvatar";
+import type { ConversationPaneProps } from "csgclaw-ui/business/ConversationPane";
 import { IconButton, Tooltip } from "@/components/ui";
-import type { LocaleCode, ThreadView, TranslateFn } from "@/models/conversations";
-import { placeCaretAtEnd, renderComposerSegments } from "@/models/composer";
-import { classNames } from "@/shared/lib/classNames";
+import type { LocaleCode, ThreadView, TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import { placeCaretAtEnd, renderComposerSegments } from "csgclaw-ui/internal/models/composer.ts";
+import { classNames } from "csgclaw-ui/internal/shared/lib/classNames.ts";
 import { FloatingChatGuide } from "./FloatingChatGuide";
 import { FloatingChatPanel } from "./FloatingChatPanel";
 import styles from "./FloatingChat.module.css";

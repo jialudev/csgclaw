@@ -7,7 +7,7 @@ import {
   isNewConversationSlashCommand,
   parseSlashCommand,
   renderSlashCommandPreviewText,
-} from "@/models/slashCommands";
+} from "csgclaw-ui/internal/models/slashCommands.ts";
 
 describe("slash command parser", () => {
   it("rejects duplicate slash command attributes", () => {

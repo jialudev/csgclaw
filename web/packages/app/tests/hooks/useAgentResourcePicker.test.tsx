@@ -1,10 +1,13 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { useAgentResourcePicker, type AgentResourcePickerKind } from "@/hooks/workspace/useAgentResourcePicker";
-import { workspaceQueryKeys } from "@/hooks/workspace/workspaceQueries";
-import { createTranslator } from "@/shared/i18n";
-import type { SkillSummary } from "@/models/skillhub";
-import type { AgentSkillSummary } from "@/api/agents";
+import {
+  useAgentResourcePicker,
+  type AgentResourcePickerKind,
+} from "csgclaw-ui/internal/hooks/workspace/useAgentResourcePicker.ts";
+import { workspaceQueryKeys } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
+import type { SkillSummary } from "csgclaw-ui/internal/models/skillhub.ts";
+import type { AgentSkillSummary } from "csgclaw-ui/internal/api/agents.ts";
 import { createQueryWrapper } from "../helpers/queryClient";
 
 const t = createTranslator("en");

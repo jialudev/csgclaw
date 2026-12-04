@@ -5,8 +5,8 @@ import {
   upsertConversationInData,
   type IMData,
   type IMServerEvent,
-} from "@/models/conversations";
-import type { ContextUsage } from "@/models/modelMetadata";
+} from "csgclaw-ui/internal/models/conversations.ts";
+import type { ContextUsage } from "csgclaw-ui/internal/models/modelMetadata.ts";
 const usage: ContextUsage = {
   session_id: "s",
   model_id: "m",

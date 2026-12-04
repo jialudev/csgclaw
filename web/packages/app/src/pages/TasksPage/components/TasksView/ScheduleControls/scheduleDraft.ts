@@ -1,4 +1,4 @@
-import type { TranslateFn } from "@/models/conversations";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 import {
   computeNextRunAt,
   emptyScheduleDetail,

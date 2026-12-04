@@ -3,11 +3,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { OnboardingGuide } from "./OnboardingGuide";
 import { openOnboardingGuide } from "@/shared/lib/onboardingGuide";
 import { GUIDE_ACKNOWLEDGED_KEY, GUIDE_REVISION } from "./onboardingGuidePersistence";
-import { THEME_STORAGE_KEY } from "@/shared/storage/keys";
+import { THEME_STORAGE_KEY } from "csgclaw-ui/internal/shared/storage/keys.ts";
 
 const state = vi.hoisted(() => ({ locale: "en", ready: true, version: "dev" as string | undefined, desktop: false }));
 const desktopBridge = vi.hoisted(() => ({ setWindowChromeAppearance: vi.fn().mockResolvedValue(undefined) }));
-vi.mock("@/shared/platform/desktopBridge", () => ({
+vi.mock("csgclaw-ui/internal/shared/platform/desktopBridge.ts", () => ({
   getDesktopBridge: () => (state.desktop ? desktopBridge : null),
 }));
 vi.mock("@/hooks/workspace", () => ({

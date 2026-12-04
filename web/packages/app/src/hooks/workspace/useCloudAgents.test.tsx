@@ -1,16 +1,16 @@
-import { emptyAuthStatus } from "@/models/auth";
+import { emptyAuthStatus } from "csgclaw-ui/internal/models/auth.ts";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
-import { fetchRelayCatalog } from "@/api/relay";
+import { fetchRelayCatalog } from "csgclaw-ui/internal/api/relay.ts";
 import { fetchCloudFavorites, updateCloudFavorite } from "@/api/cloudFavorites";
-import { CLOUD_AGENTS_STORAGE_KEY } from "@/shared/storage/keys";
-import { RELAY_PUBLICATIONS_CHANGED_EVENT } from "@/shared/constants/relay";
-import type { CloudAgent } from "@/models/cloudAgents";
+import { CLOUD_AGENTS_STORAGE_KEY } from "csgclaw-ui/internal/shared/storage/keys.ts";
+import { RELAY_PUBLICATIONS_CHANGED_EVENT } from "csgclaw-ui/internal/shared/constants/relay.ts";
+import type { CloudAgent } from "csgclaw-ui/internal/models/cloudAgents.ts";
 import { useCloudAgents } from "./useCloudAgents";
 import { createQueryWrapper } from "../../../tests/helpers/queryClient";
 
 vi.mock("@/api/cloudFavorites", () => ({ fetchCloudFavorites: vi.fn(), updateCloudFavorite: vi.fn() }));
-vi.mock("@/api/relay", () => ({ fetchRelayCatalog: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/relay.ts", () => ({ fetchRelayCatalog: vi.fn() }));
 const agent: CloudAgent = {
   id: "agt_0123456789abcdef01234567",
   relayURL: "https://community.test/api/v1/relay",

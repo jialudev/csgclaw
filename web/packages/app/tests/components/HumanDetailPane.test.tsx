@@ -1,8 +1,8 @@
 import testHumanDetailPaneStyles from "@/pages/HumanPage/components/HumanDetailPane/HumanDetailPane.module.css";
-import testAgentAvatarStyles from "@/components/business/AgentAvatar/AgentAvatar.module.css";
+import testAgentAvatarStyles from "csgclaw-ui/internal/business/AgentAvatar/AgentAvatar.module.css";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { HumanDetailPane } from "@/pages/HumanPage/components";
-import type { IMUser, TranslateFn } from "@/models/conversations";
+import type { IMUser, TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 
 const labels: Record<string, string> = {
   humanDetailTitle: "Human profile",

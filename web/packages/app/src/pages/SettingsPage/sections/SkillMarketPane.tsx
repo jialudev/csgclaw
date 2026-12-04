@@ -1,15 +1,15 @@
-import { RecommendationBadge } from "@/components/business/RecommendationBadge";
+import { RecommendationBadge } from "csgclaw-ui/business/RecommendationBadge";
 import { LoaderCircle, LogIn, Plus, RefreshCw } from "lucide-react";
 import { InlineError, Button, Tooltip } from "@/components/ui";
-import { ResourceList, ResourceListCard } from "@/components/business/ResourceListCard";
+import { ResourceList, ResourceListCard } from "csgclaw-ui/business/ResourceListCard";
 import { useWorkspaceControllerContext } from "@/hooks/workspace";
-import { hasSkillName, remoteSkillInstallName } from "@/models/skillhub";
-import { ResourceFeaturedIcon, ResourceSearchField, SkillFeaturedIcon } from "@/components/business/HubDetailPane";
+import { hasSkillName, remoteSkillInstallName } from "csgclaw-ui/internal/models/skillhub.ts";
+import { ResourceFeaturedIcon, ResourceSearchField, SkillFeaturedIcon } from "csgclaw-ui/business/HubDetailPane";
 import accountSectionStyles from "./AccountSection.module.css";
 import resourceSettingsStyles from "./ResourceSettings.module.css";
-import type { SkillSummary } from "@/models/skillhub";
-import type { TranslateFn } from "@/models/conversations";
-import { skillVersionLabel } from "@/models/skillLibrary";
+import type { SkillSummary } from "csgclaw-ui/internal/models/skillhub.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import { skillVersionLabel } from "csgclaw-ui/internal/models/skillLibrary.ts";
 
 type SkillsHub = NonNullable<ReturnType<typeof useWorkspaceControllerContext>["hubViewProps"]>["hub"];
 

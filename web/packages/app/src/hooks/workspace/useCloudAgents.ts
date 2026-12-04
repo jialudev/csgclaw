@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { fetchCloudFavorites, updateCloudFavorite } from "@/api/cloudFavorites";
-import type { RelayCatalogTarget } from "@/api/relay";
+import type { RelayCatalogTarget } from "csgclaw-ui/internal/api/relay.ts";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import type { AuthStatus } from "@/models/auth";
-import { useCloudAgentCatalog } from "./useCloudAgentCatalog";
-import { parseCloudAgents, sameCloudAgentReference, type CloudAgent } from "@/models/cloudAgents";
-import { CLOUD_AGENTS_STORAGE_KEY } from "@/shared/storage/keys";
+import type { AuthStatus } from "csgclaw-ui/internal/models/auth.ts";
+import { useCloudAgentCatalog } from "csgclaw-ui/internal/hooks/workspace/useCloudAgentCatalog.ts";
+import { parseCloudAgents, sameCloudAgentReference, type CloudAgent } from "csgclaw-ui/internal/models/cloudAgents.ts";
+import { CLOUD_AGENTS_STORAGE_KEY } from "csgclaw-ui/internal/shared/storage/keys.ts";
 
 const MEMBERSHIP_CHANGED_EVENT = "csgclaw-cloud-membership-changed";
 

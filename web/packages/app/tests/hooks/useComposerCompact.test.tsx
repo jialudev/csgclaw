@@ -1,6 +1,6 @@
 import { act, render } from "@testing-library/react";
 import { useRef } from "react";
-import { useComposerCompact } from "@/shared/layout/useComposerCompact";
+import { useComposerCompact } from "csgclaw-ui/internal/shared/layout/useComposerCompact.ts";
 
 let resize: () => void;
 function Harness({ width, label = "model", ready = true }: { width: number; label?: string; ready?: boolean }) {

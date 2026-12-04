@@ -1,8 +1,8 @@
 import type { useWorkspaceHubController } from "../useWorkspaceHubController";
-import type { HubTemplate } from "@/models/hubWorkspace";
-import type { SkillSummary } from "@/models/skillhub";
-import type { MCPServer, MCPServerPayload } from "@/models/mcp";
-import type { RemoteKnowledgeBase } from "@/models/knowledgeBases";
+import type { HubTemplate } from "csgclaw-ui/internal/models/hubWorkspace.ts";
+import type { SkillSummary } from "csgclaw-ui/internal/models/skillhub.ts";
+import type { MCPServer, MCPServerPayload } from "csgclaw-ui/internal/models/mcp.ts";
+import type { RemoteKnowledgeBase } from "csgclaw-ui/internal/models/knowledgeBases.ts";
 
 export function bindWorkspaceHub({
   hub,

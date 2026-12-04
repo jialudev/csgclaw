@@ -1,10 +1,10 @@
 import type { Dispatch, SetStateAction } from "react";
 import { Field, TextInput, TextArea, Combobox } from "@/components/ui";
-import { classNames } from "@/shared/lib/classNames";
+import { classNames } from "csgclaw-ui/internal/shared/lib/classNames.ts";
 import { TASK_TITLE_MAX_LENGTH } from "./taskDialogTypes";
 import taskFormStyles from "./TaskForm.module.css";
 import type { SelectOption } from "@/components/ui";
-import type { TranslateFn } from "@/models/conversations";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 import type { ScheduledTaskFormDraft, ScheduledTaskFormFieldErrors } from "./taskDialogTypes";
 import { ScheduleControls } from "./ScheduleControls";
 

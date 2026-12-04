@@ -1,6 +1,10 @@
-import { agentNameLookup, displayTaskAssignmentTargetName, taskActiveWorker } from "@/models/taskBoard";
-import { normalizeTaskList } from "@/models/tasks";
-import { buildUsersById } from "@/models/conversations";
+import {
+  agentNameLookup,
+  displayTaskAssignmentTargetName,
+  taskActiveWorker,
+} from "csgclaw-ui/internal/models/taskBoard.ts";
+import { normalizeTaskList } from "csgclaw-ui/internal/models/tasks.ts";
+import { buildUsersById } from "csgclaw-ui/internal/models/conversations.ts";
 
 describe("taskBoard", () => {
   it("使用智能体及房间成员的名称并保留任务返回的名称", () => {

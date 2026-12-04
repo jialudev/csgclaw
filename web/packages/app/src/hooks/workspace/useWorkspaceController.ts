@@ -1,5 +1,5 @@
-import { hasPendingCloudTask } from "@/models/cloudTasks";
-import { pathForNewAgentTask, pathForNewTeamTask } from "@/models/routing";
+import { hasPendingCloudTask } from "csgclaw-ui/internal/models/cloudTasks.ts";
+import { pathForNewAgentTask, pathForNewTeamTask } from "csgclaw-ui/internal/models/routing.ts";
 import { bindAgentViews } from "./bindings/agent";
 import {
   initialsForIdentity,
@@ -11,16 +11,16 @@ import { bindWorkspaceHub, saveMCPServerAndSelect } from "./bindings/hub";
 import { useMissingConversationRoute } from "./useMissingConversationRoute";
 import { useModelProviderCreation } from "./useModelProviderCreation";
 import type { WorkspaceController } from "./workspaceControllerContract";
-import type { TaskConfiguration } from "@/models/taskConfiguration";
-import { openWorkspaceDialog, settingsDialogSearch } from "@/models/workspaceDialogs";
-import { useTaskEntry } from "./useTaskEntry";
+import type { TaskConfiguration } from "csgclaw-ui/internal/models/taskConfiguration.ts";
+import { openWorkspaceDialog, settingsDialogSearch } from "csgclaw-ui/internal/models/workspaceDialogs.ts";
+import { useTaskEntry } from "csgclaw-ui/internal/hooks/workspace/useTaskEntry.ts";
 import { useCloudAgents } from "./useCloudAgents";
-import { useCloudAgentAvatarMetadata } from "./useCloudAgentAvatarMetadata";
+import { useCloudAgentAvatarMetadata } from "csgclaw-ui/internal/hooks/workspace/useCloudAgentAvatarMetadata.ts";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { errorMessage } from "@/api/client";
+import { errorMessage } from "csgclaw-ui/internal/api/client.ts";
 import { patchCsgclawUserRequest } from "@/api/participants";
-import { createTranslator } from "@/shared/i18n";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import {
   resolveConversationUser,
   upsertUserInData,
@@ -29,11 +29,16 @@ import {
   mergeRoomMetadataUpdateInData,
   appendMessageToData,
   removeConversationFromData,
-} from "@/models/conversations";
-import { isAgentRunning, resolveAgentAvatarFallback } from "@/models/agents";
-import { MANAGER_AGENT_NAME } from "@/shared/constants/agents";
-import { agentTemplatesSearch, WorkspacePaneTypes, WorkspaceTabs, paneFromLocation } from "@/models/routing";
-import { MODEL_PROVIDER_IDS, modelProviderCatalogForOpenCSGState } from "@/models/modelProviders";
+} from "csgclaw-ui/internal/models/conversations.ts";
+import { isAgentRunning, resolveAgentAvatarFallback } from "csgclaw-ui/internal/models/agents.ts";
+import { MANAGER_AGENT_NAME } from "csgclaw-ui/internal/shared/constants/agents.ts";
+import {
+  agentTemplatesSearch,
+  WorkspacePaneTypes,
+  WorkspaceTabs,
+  paneFromLocation,
+} from "csgclaw-ui/internal/models/routing.ts";
+import { MODEL_PROVIDER_IDS, modelProviderCatalogForOpenCSGState } from "csgclaw-ui/internal/models/modelProviders.ts";
 import { useWorkspaceUiStore } from "./workspaceUiStore";
 import { useWorkspaceData } from "./useWorkspaceData";
 import { useWorkspaceNavigation } from "./useWorkspaceNavigation";
@@ -50,13 +55,13 @@ import { useTaskController } from "./useTaskController";
 import { useWorkspaceRealtime } from "./useWorkspaceRealtime";
 import { useParticipantWorkStatus } from "./useParticipantWorkStatus";
 import { useAgentTurnNotifications } from "./useAgentTurnNotifications";
-import type { CreateTeamPayload } from "@/api/tasks";
-import type { AgentLike } from "@/models/agents";
-import type { HubTemplate } from "@/models/hubWorkspace";
-import type { MCPServer, MCPServerPayload } from "@/models/mcp";
-import type { RemoteKnowledgeBase } from "@/models/knowledgeBases";
-import type { ModelProvider } from "@/models/modelProviders";
-import type { SkillSummary } from "@/models/skillhub";
+import type { CreateTeamPayload } from "csgclaw-ui/internal/api/tasks.ts";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
+import type { HubTemplate } from "csgclaw-ui/internal/models/hubWorkspace.ts";
+import type { MCPServer, MCPServerPayload } from "csgclaw-ui/internal/models/mcp.ts";
+import type { RemoteKnowledgeBase } from "csgclaw-ui/internal/models/knowledgeBases.ts";
+import type { ModelProvider } from "csgclaw-ui/internal/models/modelProviders.ts";
+import type { SkillSummary } from "csgclaw-ui/internal/models/skillhub.ts";
 import { TurnNotificationModes } from "@/models/turnNotifications";
 import type { TurnNotificationMode } from "@/models/turnNotifications";
 

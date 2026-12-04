@@ -1,8 +1,8 @@
 import canvasStyles from "./LabPreviewCanvas.module.css";
 import resetStyles from "./LabOptions.module.css";
 import { LabComponentHeading } from "./LabComponentHeading";
-import profileFormLayoutStyles from "@/components/business/ProfileControls/ProfileFormLayout.module.css";
-import messageLayoutStyles from "@/components/business/ConversationPane/MessageLayout.module.css";
+import profileFormLayoutStyles from "csgclaw-ui/internal/business/ProfileControls/ProfileFormLayout.module.css";
+import messageLayoutStyles from "csgclaw-ui/internal/business/ConversationPane/MessageLayout.module.css";
 import { DropdownPreview } from "./DropdownFoundations/DropdownPreview";
 import { UiLabCatalog } from "./UiLabCatalog";
 import { labCatalogId, labGroups, type LabSectionId } from "./UiLabNavigation/navigation";
@@ -41,18 +41,18 @@ import {
   TextInput,
   TooltipProvider,
 } from "@/components/ui";
-import { ModelPicker } from "@/components/business/AgentModelFields";
-import { CloudPrivacyDialog } from "@/components/business/CloudPrivacyDialog";
-import { AgentAvatarContent } from "@/components/business/AgentAvatar";
-import { cloudAgentAvatar } from "@/models/cloudAgents";
-import { CLOUD_AGENT_AVATARS } from "@/shared/avatar";
-import { ReasoningEffortPicker } from "@/components/business/ReasoningEffortPicker";
-import { FieldHelpTooltip } from "@/components/business/ProfileControls";
-import { ConversationSection } from "@/components/business/ConversationWorkspace/ConversationSection";
-import { ConversationMessageActions } from "@/components/business/ConversationPane/ConversationMessageActions";
-import "@/components/business/ConversationPane/ConversationThreads.css";
-import { createTranslator } from "@/shared/i18n";
-import type { ResolvedThemeMode } from "@/shared/theme/theme";
+import { ModelPicker } from "csgclaw-ui/business/AgentModelFields";
+import { CloudPrivacyDialog } from "csgclaw-ui/business/CloudPrivacyDialog";
+import { AgentAvatarContent } from "csgclaw-ui/business/AgentAvatar";
+import { cloudAgentAvatar } from "csgclaw-ui/internal/models/cloudAgents.ts";
+import { CLOUD_AGENT_AVATARS } from "csgclaw-ui/internal/shared/avatar.ts";
+import { ReasoningEffortPicker } from "csgclaw-ui/business/ReasoningEffortPicker";
+import { FieldHelpTooltip } from "csgclaw-ui/business/ProfileControls";
+import { ConversationSection } from "csgclaw-ui/business/ConversationWorkspace";
+import { ConversationMessageActions } from "csgclaw-ui/business/ConversationPane";
+import "csgclaw-ui/internal/business/ConversationPane/ConversationThreads.css";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
+import type { ResolvedThemeMode } from "csgclaw-ui/internal/shared/theme/theme.ts";
 import styles from "./UiLab.module.css";
 import { ColorFoundations } from "./ColorFoundations";
 import { TypographyFoundations } from "./TypographyFoundations";
@@ -69,7 +69,7 @@ import { QuestionCardPreview } from "./QuestionCardPreview";
 import { MediaGenerationPreview } from "./MediaGenerationPreview";
 import { ProgressFoundations } from "./ProgressFoundations";
 import { UiLabNavigation, sectionFromHash } from "./UiLabNavigation";
-import "@/pages/WorkspacePage/components/WorkspaceModals/WorkspaceModals.css";
+import "csgclaw-ui/internal/businessStyles/workspace/WorkspaceModals.css";
 
 const options = Array.from({ length: 180 }, (_, index) => ({
   value: `model-${index + 1}`,

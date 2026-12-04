@@ -15,7 +15,7 @@ vi.mock("@/hooks/workspace", () => ({
     },
   }),
 }));
-vi.mock("@/hooks/workspace/useWorkspaceDialogs", () => ({
+vi.mock("csgclaw-ui/internal/hooks/workspace/useWorkspaceDialogs.ts", () => ({
   useWorkspaceDialogs: () => ({ current: "profile", close }),
 }));
 afterEach(() => vi.clearAllMocks());

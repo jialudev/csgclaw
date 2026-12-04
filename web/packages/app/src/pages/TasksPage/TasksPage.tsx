@@ -1,6 +1,6 @@
 import { useWorkspaceControllerContext } from "@/hooks/workspace";
 import { Navigate } from "react-router-dom";
-import { roomTaskPath } from "@/models/roomTasks";
+import { roomTaskPath } from "csgclaw-ui/internal/models/roomTasks.ts";
 import { useScheduledTaskConversation } from "./useScheduledTaskConversation";
 import { TasksView } from "./components";
 

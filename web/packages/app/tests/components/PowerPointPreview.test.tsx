@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import { vi } from "vitest";
-import PowerPointPreview from "@/components/business/DocumentPreviewPanel/PowerPointPreview";
+import PowerPointPreview from "csgclaw-ui/internal/business/DocumentPreviewPanel/PowerPointPreview.tsx";
 
 const renderer = vi.hoisted(() => ({
   preview: vi.fn<() => Promise<unknown>>(),
@@ -8,7 +8,7 @@ const renderer = vi.hoisted(() => ({
   slideCount: 0,
 }));
 vi.mock("pptx-preview", () => ({ init: () => renderer }));
-vi.mock("@/components/business/DocumentPreviewPanel/normalizePowerPoint", () => ({
+vi.mock("csgclaw-ui/internal/business/DocumentPreviewPanel/normalizePowerPoint.ts", () => ({
   normalizePowerPointPreview: async (data: ArrayBuffer) => data,
 }));
 const t = (key: string) => key;

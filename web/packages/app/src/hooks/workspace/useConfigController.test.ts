@@ -4,8 +4,8 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fetchServerConfig, restartServer, updateServerConfig } from "@/api/config";
 import type { ConfigSettings } from "@/models/configSettings";
-import type { TranslateFn } from "@/models/conversations";
-import type { DesktopBridge } from "@/shared/platform/desktopBridge";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import type { DesktopBridge } from "csgclaw-ui/internal/shared/platform/desktopBridge.ts";
 import { useConfigController } from "./useConfigController";
 
 vi.mock("@/api/config", () => ({

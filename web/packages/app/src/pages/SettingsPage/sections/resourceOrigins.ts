@@ -1,6 +1,6 @@
-import { mcpServerOrigin, type MCPServer } from "@/models/mcp";
-import { skillOriginKind, type SkillSummary } from "@/models/skillhub";
-import type { TranslateFn } from "@/models/conversations";
+import { mcpServerOrigin, type MCPServer } from "csgclaw-ui/internal/models/mcp.ts";
+import { skillOriginKind, type SkillSummary } from "csgclaw-ui/internal/models/skillhub.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 export function mcpOriginLabel(server: MCPServer, t: TranslateFn): string {
   const origin = mcpServerOrigin(server);
   if (origin === "builtin") {

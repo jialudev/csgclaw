@@ -1,6 +1,6 @@
 export * from "./WorkspaceControllerContext";
 export * from "./types";
-export * from "./useCLIProxyAuthStatuses";
+export * from "csgclaw-ui/internal/hooks/workspace/useCLIProxyAuthStatuses.ts";
 export * from "./useAgentController";
 export * from "./useAgentTurnNotifications";
 export * from "./useConversationController";
@@ -14,7 +14,7 @@ export * from "./useWorkspaceHubController";
 export * from "./useWorkspaceHubSelection";
 export * from "./useWorkspaceNavigation";
 export * from "./useWorkspaceShellController";
-export * from "./workspaceQueries";
+export * from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
 export * from "./workspaceUiStore";
 
-export * from "./useWorkspaceDialogs";
+export * from "csgclaw-ui/internal/hooks/workspace/useWorkspaceDialogs.ts";

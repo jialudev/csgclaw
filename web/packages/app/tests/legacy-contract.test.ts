@@ -13,8 +13,12 @@ function readTree(dir: string, pattern: RegExp): string {
     .join("\n");
 }
 
-const source: string = readTree(resolve(process.cwd(), "src"), /\.(js|jsx|ts|tsx)$/);
-const styles = readTree(resolve(process.cwd(), "src"), /\.css$/).replace(/:global\((\.[a-zA-Z][\w-]*)\)/g, "$1");
+const sourceRoots = ["src", "../csgclaw-ui/src"].map((directory) => resolve(process.cwd(), directory));
+const source = sourceRoots.map((directory) => readTree(directory, /\.(js|jsx|ts|tsx)$/)).join("\n");
+const styles = sourceRoots
+  .map((directory) => readTree(directory, /\.css$/))
+  .join("\n")
+  .replace(/:global\((\.[a-zA-Z][\w-]*)\)/g, "$1");
 
 function styleRule(selector: string): string {
   const pattern = new RegExp(`${selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*\\{([^}]*)\\}`);

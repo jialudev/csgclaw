@@ -1,47 +1,51 @@
-import { subscribeSidebarAutoCollapse } from "@/shared/layout/sidebarAutoCollapse";
-import testChatSidePanelStyles from "@/components/business/ChatSidePanel/ChatSidePanel.module.css";
+import { subscribeSidebarAutoCollapse } from "csgclaw-ui/internal/shared/layout/sidebarAutoCollapse.ts";
+import testChatSidePanelStyles from "csgclaw-ui/internal/business/ChatSidePanel/ChatSidePanel.module.css";
 import { useEffect, useRef } from "react";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { useFileMentions } from "@/components/business/ConversationPane/FileMentionPicker/useFileMentions";
-import { ChatSidePanel, useChatTools } from "@/components/business/ChatSidePanel";
-import { fetchMessagePageRequest } from "@/api/im";
-import { chatSidePanelKey } from "@/components/business/ChatSidePanel/useChatSidePanel";
-import { initialChatSideState, openChatSideTab, serializeChatSideState } from "@/models/chatSidePanel";
-import { createTranslator } from "@/shared/i18n";
-import { parseComposerSegments } from "@/models/composer";
+import { useFileMentions } from "csgclaw-ui/internal/business/ConversationPane/FileMentionPicker/useFileMentions.tsx";
+import { ChatSidePanel, useChatTools } from "csgclaw-ui/business/ChatSidePanel";
+import { fetchMessagePageRequest } from "csgclaw-ui/internal/api/im.ts";
+import { chatSidePanelKey } from "csgclaw-ui/internal/business/ChatSidePanel/useChatSidePanel.ts";
+import {
+  initialChatSideState,
+  openChatSideTab,
+  serializeChatSideState,
+} from "csgclaw-ui/internal/models/chatSidePanel.ts";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
+import { parseComposerSegments } from "csgclaw-ui/internal/models/composer.ts";
 import {
   fetchRoomFileMessages,
   fetchRoomFiles,
   fetchWorkspaceDirectory,
   fetchFileLocation,
   openFileLocation,
-} from "@/api/chatFiles";
-import type { IMConversation } from "@/models/conversations";
+} from "csgclaw-ui/internal/api/chatFiles.ts";
+import type { IMConversation } from "csgclaw-ui/internal/models/conversations.ts";
 import { createQueryWrapper } from "../helpers/queryClient";
-import { fetchBrowserSessions, closeBrowserSession } from "@/api/browser";
+import { fetchBrowserSessions, closeBrowserSession } from "csgclaw-ui/internal/api/browser.ts";
 
-vi.mock("@/api/im", async (original) => ({
-  ...(await original<typeof import("@/api/im")>()),
+vi.mock("csgclaw-ui/internal/api/im.ts", async (original) => ({
+  ...(await original<typeof import("csgclaw-ui/internal/api/im.ts")>()),
   fetchMessagePageRequest: vi.fn(),
 }));
 
-vi.mock("@/api/browser", async (original) => ({
-  ...(await original<typeof import("@/api/browser")>()),
+vi.mock("csgclaw-ui/internal/api/browser.ts", async (original) => ({
+  ...(await original<typeof import("csgclaw-ui/internal/api/browser.ts")>()),
   fetchBrowserSessions: vi.fn().mockResolvedValue([]),
   closeBrowserSession: vi.fn().mockResolvedValue(undefined),
   fetchBrowserFrame: vi.fn(() => new Promise(() => {})),
 }));
 
-vi.mock("@/api/chatFiles", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/api/chatFiles")>()),
+vi.mock("csgclaw-ui/internal/api/chatFiles.ts", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("csgclaw-ui/internal/api/chatFiles.ts")>()),
   fetchRoomFiles: vi.fn(),
   fetchRoomFileMessages: vi.fn(),
   fetchWorkspaceDirectory: vi.fn(),
   fetchFileLocation: vi.fn(),
   openFileLocation: vi.fn(),
 }));
-vi.mock("@/shared/realtime/imEvents", () => ({ subscribeIMEvents: vi.fn(() => () => {}) }));
+vi.mock("csgclaw-ui/internal/shared/realtime/imEvents.ts", () => ({ subscribeIMEvents: vi.fn(() => () => {}) }));
 const t = createTranslator("en");
 const agents = [{ id: "alice", name: "Alice", role: "worker" }];
 const usersById = new Map();

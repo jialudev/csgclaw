@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { WorkspaceFileTree } from "@/components/business/WorkspaceFileTree";
+import { WorkspaceFileTree } from "csgclaw-ui/business/WorkspaceFileTree";
 
 describe("WorkspaceFileTree lazy loading", () => {
   it("loads a directory when it is expanded and keeps it open when children arrive", async () => {

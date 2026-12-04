@@ -7,7 +7,7 @@ import {
   roomType,
   type IMMessage,
   type IMConversation,
-} from "./conversations";
+} from "csgclaw-ui/internal/models/conversations.ts";
 
 describe("indexVideoMessagesByTurn", () => {
   it("associates a persisted video task with its turn for timing", () => {

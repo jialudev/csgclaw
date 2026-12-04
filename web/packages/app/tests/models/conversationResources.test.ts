@@ -7,7 +7,7 @@ import {
   resourceMessageText,
   resourceSegment,
   type ResourceSnapshot,
-} from "@/models/conversationResources";
+} from "csgclaw-ui/internal/models/conversationResources.ts";
 import {
   areComposerSegmentsEqual,
   getComposerSlashQueryAtSelection,
@@ -16,8 +16,8 @@ import {
   parseComposerSegments,
   renderComposerSegments,
   serializeComposerSegments,
-} from "@/models/composer";
-import { normalizeSlashShorthandForPayload } from "@/models/slashCommands";
+} from "csgclaw-ui/internal/models/composer.ts";
+import { normalizeSlashShorthandForPayload } from "csgclaw-ui/internal/models/slashCommands.ts";
 
 const skill: ResourceSnapshot = { source: "skill", id: "review", type: "skill", name: "review" };
 const app: ResourceSnapshot = { source: "app", id: "installation-a", type: "connector", name: "GitLab" };

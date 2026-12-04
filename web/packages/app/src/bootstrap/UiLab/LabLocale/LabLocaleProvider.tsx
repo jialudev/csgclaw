@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import type { LocaleCode } from "@/models/conversations";
-import { UI_LAB_LOCALE_STORAGE_KEY } from "@/shared/storage/keys";
+import type { LocaleCode } from "csgclaw-ui/internal/models/conversations.ts";
+import { UI_LAB_LOCALE_STORAGE_KEY } from "csgclaw-ui/internal/shared/storage/keys.ts";
 import { LabLocaleContext } from "./context";
 import { createLabText } from "./translation";
 

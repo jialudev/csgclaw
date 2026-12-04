@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { collaborationTurns, collaborationTurnMatches } from "@/models/collaborationTurns";
-import { mergeConversationActivityMessages } from "@/components/business/ConversationActivityPanel/conversationActivity";
-import type { IMMessage } from "@/models/conversations";
+import { collaborationTurns, collaborationTurnMatches } from "csgclaw-ui/internal/models/collaborationTurns.ts";
+import { mergeConversationActivityMessages } from "csgclaw-ui/internal/business/ConversationActivityPanel/conversationActivity.ts";
+import type { IMMessage } from "csgclaw-ui/internal/models/conversations.ts";
 function execution(id: string, actor = "dev", source = "human", thread = "", revision = 1): IMMessage {
   return {
     id: `${actor}-${id}-${thread}`,

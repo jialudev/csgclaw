@@ -21,12 +21,12 @@ import {
   type MCPProbeResult,
   type MCPServer,
   type RemoteMCPServer,
-} from "@/models/mcp";
-import { JSONConfigEditor } from "@/components/business/HubDetailPane";
-import { parseMCPServerDocument } from "@/models/mcpServerDocument";
+} from "csgclaw-ui/internal/models/mcp.ts";
+import { JSONConfigEditor } from "csgclaw-ui/business/HubDetailPane";
+import { parseMCPServerDocument } from "csgclaw-ui/internal/models/mcpServerDocument.ts";
 import styles from "./MCPDetailDialog.module.css";
 import resourceSettingsStyles from "./ResourceSettings.module.css";
-import type { TranslateFn } from "@/models/conversations";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 
 export type MCPDetailTarget =
   /** Resolve installed servers by name to reflect refreshed configuration. */

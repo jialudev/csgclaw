@@ -2,8 +2,8 @@ import type { PropsWithChildren } from "react";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, useLocation } from "react-router-dom";
-import { AgentResourcePicker } from "@/components/business/AgentDetails/AgentResourcePicker";
-import { createTranslator } from "@/shared/i18n";
+import { AgentResourcePicker } from "csgclaw-ui/internal/business/AgentDetails/AgentResourcePicker/index.ts";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import { createQueryWrapper } from "../helpers/queryClient";
 
 function LocationProbe() {

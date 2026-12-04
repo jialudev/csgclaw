@@ -1,10 +1,10 @@
 import { useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useGlobalNotice } from "@/components/ui";
-import { setAgentResourceEnabled, type AgentResourceKind } from "@/api/agents";
-import { localizeAPIError } from "@/shared/i18n";
-import type { TranslateFn } from "@/models/conversations";
-import { workspaceQueryKeys } from "./workspaceQueries";
+import { setAgentResourceEnabled, type AgentResourceKind } from "csgclaw-ui/internal/api/agents.ts";
+import { localizeAPIError } from "csgclaw-ui/internal/shared/i18n/index.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import { workspaceQueryKeys } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
 
 export function useAgentResourceEnablement(agentID: string, t: TranslateFn, onChanged: (id: string) => Promise<void>) {
   const queryClient = useQueryClient();

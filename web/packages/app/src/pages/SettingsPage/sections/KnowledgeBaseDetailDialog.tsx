@@ -14,13 +14,13 @@ import {
   DialogTitle,
   Switch,
 } from "@/components/ui";
-import { fetchRemoteKnowledgeBaseMCPConfig } from "@/api/knowledgeBases";
+import { fetchRemoteKnowledgeBaseMCPConfig } from "csgclaw-ui/internal/api/knowledgeBases.ts";
 import { useWorkspaceControllerContext } from "@/hooks/workspace";
 import { MCPProbeCards } from "./MCPDetailDialog";
 import styles from "./MCPDetailDialog.module.css";
 import resourceSettingsStyles from "./ResourceSettings.module.css";
-import { knowledgeBaseMCPServer, type RemoteKnowledgeBase } from "@/models/knowledgeBases";
-import type { TranslateFn } from "@/models/conversations";
+import { knowledgeBaseMCPServer, type RemoteKnowledgeBase } from "csgclaw-ui/internal/models/knowledgeBases.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 
 export type KnowledgeBaseDetailTarget = {
   kb: RemoteKnowledgeBase;

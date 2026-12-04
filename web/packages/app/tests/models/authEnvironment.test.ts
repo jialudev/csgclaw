@@ -6,8 +6,8 @@ import {
   authEnvironmentLoginReady,
   authEnvironmentLoginPayload,
   normalizeAuthEnvironmentDraft,
-} from "@/models/authEnvironment";
-import { emptyAuthStatus } from "@/models/auth";
+} from "csgclaw-ui/internal/models/authEnvironment.ts";
+import { emptyAuthStatus } from "csgclaw-ui/internal/models/auth.ts";
 
 describe("auth environment model", () => {
   it.each([

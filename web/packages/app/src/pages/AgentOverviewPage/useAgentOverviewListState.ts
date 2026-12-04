@@ -1,6 +1,6 @@
 import { useEffect, useRef, type SetStateAction } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { paneFromLocation } from "@/models/routing";
+import { paneFromLocation } from "csgclaw-ui/internal/models/routing.ts";
 
 type ListState = { query: string; filter: string };
 

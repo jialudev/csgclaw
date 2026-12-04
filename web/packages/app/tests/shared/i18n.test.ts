@@ -1,11 +1,11 @@
-import { apiErrorFromText } from "@/api/client";
+import { apiErrorFromText } from "csgclaw-ui/internal/api/client.ts";
 import {
   createTranslator,
   localizeAPIError,
   localizeAPIErrorWithDiagnostics,
   localizeTemplateSourceTag,
-} from "@/shared/i18n";
-import { messages } from "@/shared/i18n/messages";
+} from "csgclaw-ui/internal/shared/i18n/index.ts";
+import { messages } from "csgclaw-ui/internal/shared/i18n/messages.ts";
 
 describe("i18n messages", () => {
   it("keeps the human profile subtitle concise", () => {

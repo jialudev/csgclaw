@@ -15,15 +15,18 @@ import {
   DialogRoot,
   DialogTitle,
 } from "@/components/ui";
-import { NotifierControls } from "@/components/business/ProfileControls/NotifierControls";
+import { NotifierControls } from "csgclaw-ui/business/ProfileControls";
 import {
   createNotificationSourceRequest,
   deleteNotificationSourceRequest,
   fetchNotificationParticipants,
   updateNotificationParticipantRequest,
-} from "@/api/agents";
-import { errorMessage } from "@/api/client";
-import { useWorkspaceBootstrapConfigQuery, workspaceQueryKeys } from "@/hooks/workspace/workspaceQueries";
+} from "csgclaw-ui/internal/api/agents.ts";
+import { errorMessage } from "csgclaw-ui/internal/api/client.ts";
+import {
+  useWorkspaceBootstrapConfigQuery,
+  workspaceQueryKeys,
+} from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
 import { useWorkspaceControllerContext } from "@/hooks/workspace";
 import {
   draftNotifierDetailsFromDraft,
@@ -31,8 +34,8 @@ import {
   normalizeNotifierDeliveryMode,
   resolvedNotifierWebhookOrigin,
   type AgentDraft,
-} from "@/models/agents";
-import type { ParticipantLike } from "@/api/agents";
+} from "csgclaw-ui/internal/models/agents.ts";
+import type { ParticipantLike } from "csgclaw-ui/internal/api/agents.ts";
 import { SettingsRow } from "./SettingsRow";
 import styles from "../SettingsPage.module.css";
 import externalMessagesSectionStyles from "./ExternalMessagesSection.module.css";

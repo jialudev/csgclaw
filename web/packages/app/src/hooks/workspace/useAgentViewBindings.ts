@@ -1,7 +1,7 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { useWorkspaceControllerContext } from "./useWorkspaceControllerContext";
-import { pathForNewAgentTask } from "@/models/routing";
-import type { AgentLike } from "@/models/agents";
+import { pathForNewAgentTask } from "csgclaw-ui/internal/models/routing.ts";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
 
 export function useAgentViewBindings() {
   const controller = useWorkspaceControllerContext();

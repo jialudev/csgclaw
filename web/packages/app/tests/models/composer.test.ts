@@ -22,7 +22,7 @@ import {
   serializeComposerSegments,
   splitTextSegmentByMentions,
   updateDrafts,
-} from "@/models/composer";
+} from "csgclaw-ui/internal/models/composer.ts";
 
 function createComposerRoot() {
   const root = document.createElement("div");

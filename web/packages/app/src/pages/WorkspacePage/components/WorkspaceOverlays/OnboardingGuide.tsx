@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui";
 import { useWorkspaceControllerContext } from "@/hooks/workspace";
 import { OPEN_ONBOARDING_GUIDE_EVENT } from "@/shared/lib/onboardingGuide";
-import { getDesktopBridge } from "@/shared/platform/desktopBridge";
+import { getDesktopBridge } from "csgclaw-ui/internal/shared/platform/desktopBridge.ts";
 import styles from "./OnboardingGuide.module.css";
 import { GUIDE_ACKNOWLEDGED_KEY, GUIDE_REVISION, hasAcknowledgedGuide } from "./onboardingGuidePersistence";
 

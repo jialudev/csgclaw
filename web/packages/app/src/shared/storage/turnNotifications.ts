@@ -3,7 +3,10 @@ import {
   normalizeTurnNotificationMode,
   type TurnNotificationMode,
 } from "@/models/turnNotifications";
-import { TURN_NOTIFICATION_MODE_STORAGE_KEY, TURN_NOTIFICATION_SOUND_STORAGE_KEY } from "./keys";
+import {
+  TURN_NOTIFICATION_MODE_STORAGE_KEY,
+  TURN_NOTIFICATION_SOUND_STORAGE_KEY,
+} from "csgclaw-ui/internal/shared/storage/keys.ts";
 
 export function readStoredTurnNotificationMode(): TurnNotificationMode {
   if (typeof window === "undefined") {

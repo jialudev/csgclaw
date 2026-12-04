@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { latestModelRetries, type ModelRetry } from "@/models/turnProgress";
+import { latestModelRetries, type ModelRetry } from "csgclaw-ui/internal/models/turnProgress.ts";
 
 function retry(attempt: number, request_id?: string): ModelRetry {
   return { request_id, attempt, max_attempts: 5, category: "rate_limit", source: "gateway", wait_ms: 3000 };

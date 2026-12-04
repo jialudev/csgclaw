@@ -1,23 +1,26 @@
-import { emptyConversationFilters } from "@/models/conversationAgentFilter";
+import { emptyConversationFilters } from "csgclaw-ui/internal/models/conversationAgentFilter.ts";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
-import { TaskConversationList } from "@/components/business/TaskConversationList";
-import { deleteRoomRequest } from "@/api/im";
-import { fetchTaskConversationFilters, fetchTaskConversations } from "@/api/taskConversations";
-import { fetchRelayCatalog, type RelayCatalogTarget } from "@/api/relay";
-import { CLOUD_AGENT_AVATARS } from "@/shared/avatar";
+import { TaskConversationList } from "csgclaw-ui/business/TaskConversationList";
+import { deleteRoomRequest } from "csgclaw-ui/internal/api/im.ts";
+import { fetchTaskConversationFilters, fetchTaskConversations } from "csgclaw-ui/internal/api/taskConversations.ts";
+import { fetchRelayCatalog, type RelayCatalogTarget } from "csgclaw-ui/internal/api/relay.ts";
+import { CLOUD_AGENT_AVATARS } from "csgclaw-ui/internal/shared/avatar.ts";
 import { cloudAgentFixture } from "../helpers/cloudAgentFixture";
-import { useArchiveConfirmation } from "@/hooks/workspace/useArchiveConfirmation";
-import { useTaskEntry, type TaskEntryController } from "@/hooks/workspace/useTaskEntry";
+import { useArchiveConfirmation } from "csgclaw-ui/internal/hooks/workspace/useArchiveConfirmation.ts";
+import { useTaskEntry, type TaskEntryController } from "csgclaw-ui/internal/hooks/workspace/useTaskEntry.ts";
 import { createQueryWrapper } from "../helpers/queryClient";
-import { cloudAgentCatalogKey } from "@/hooks/workspace/useCloudAgentCatalog";
-import type { CloudAgent } from "@/models/cloudAgents";
-import { createTranslator } from "@/shared/i18n";
+import { cloudAgentCatalogKey } from "csgclaw-ui/internal/hooks/workspace/useCloudAgentCatalog.ts";
+import type { CloudAgent } from "csgclaw-ui/internal/models/cloudAgents.ts";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 
-vi.mock("@/api/im", () => ({ deleteRoomRequest: vi.fn() }));
-vi.mock("@/api/taskConversations", () => ({ fetchTaskConversations: vi.fn(), fetchTaskConversationFilters: vi.fn() }));
-vi.mock("@/api/relay", () => ({ fetchRelayCatalog: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/im.ts", () => ({ deleteRoomRequest: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/taskConversations.ts", () => ({
+  fetchTaskConversations: vi.fn(),
+  fetchTaskConversationFilters: vi.fn(),
+}));
+vi.mock("csgclaw-ui/internal/api/relay.ts", () => ({ fetchRelayCatalog: vi.fn() }));
 const room = { id: "r1", title: "Review", members: ["user-admin", "manager"], is_direct: true, messages: [] };
 
 it("distinguishes the two collaboration modes in the compact task list", async () => {

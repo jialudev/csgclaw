@@ -1,4 +1,4 @@
-import { del, get, patch, post } from "@/api/client";
+import { del, get, patch, post } from "csgclaw-ui/internal/api/client.ts";
 import {
   normalizeScheduledTask,
   normalizeScheduledTaskList,

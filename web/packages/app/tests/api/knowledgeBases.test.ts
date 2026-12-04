@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchRemoteKnowledgeBaseMCPConfig, fetchRemoteKnowledgeBases } from "@/api/knowledgeBases";
+import {
+  fetchRemoteKnowledgeBaseMCPConfig,
+  fetchRemoteKnowledgeBases,
+} from "csgclaw-ui/internal/api/knowledgeBases.ts";
 
 describe("knowledge bases API", () => {
   afterEach(() => {

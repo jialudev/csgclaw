@@ -4,7 +4,7 @@ import { GlobalScrollbarController } from "@/bootstrap/GlobalScrollbarController
 import { GlobalNoticeProvider, TooltipProvider } from "@/components/ui";
 import { queryClient } from "@/bootstrap/queryClient";
 import { AppThemeSynchronizer } from "./AppThemeSynchronizer";
-import { TemplateInstructionsDraftProvider } from "@/components/business/HubDetailPane/TemplateInstructionsDraftProvider";
+import { TemplateInstructionsDraftProvider } from "csgclaw-ui/internal/business/HubDetailPane/TemplateInstructionsDraftProvider.tsx";
 
 export function AppProviders({ children }: { children: ReactNode }) {
   return (

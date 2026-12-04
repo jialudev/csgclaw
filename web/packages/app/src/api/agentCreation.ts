@@ -4,11 +4,11 @@ import {
   fetchAgentMCPServers,
   runAgentActionRequest,
   updateAgentRequest,
-} from "./agents";
-import { bindAgentApp } from "./apps";
-import { fetchRemoteKnowledgeBaseMCPConfig } from "./knowledgeBases";
+} from "csgclaw-ui/internal/api/agents.ts";
+import { bindAgentApp } from "csgclaw-ui/internal/api/apps.ts";
+import { fetchRemoteKnowledgeBaseMCPConfig } from "csgclaw-ui/internal/api/knowledgeBases.ts";
 import type { AgentCreationResources } from "@/models/agentCreation";
-import { agentRuntimeState, type AgentLike } from "@/models/agents";
+import { agentRuntimeState, type AgentLike } from "csgclaw-ui/internal/models/agents.ts";
 
 const createdAgentRecoveryActions = new Map([
   ["created", "start"],

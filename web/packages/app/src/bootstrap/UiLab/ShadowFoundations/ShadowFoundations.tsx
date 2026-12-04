@@ -5,7 +5,7 @@ import { useState } from "react";
 import type { CSSProperties } from "react";
 import { SegmentedControl } from "@/components/ui";
 import snapshot from "../figmaShadows.json";
-import tokenSource from "@/shared/styles/tokens.css?raw";
+import tokenSource from "csgclaw-ui/business-tokens.css?raw";
 import styles from "./ShadowFoundations.module.css";
 
 const groups = [...new Set(snapshot.styles.map((item) => item.group))];

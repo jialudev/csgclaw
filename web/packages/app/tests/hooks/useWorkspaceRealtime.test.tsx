@@ -3,13 +3,13 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { vi } from "vitest";
 import { useWorkspaceRealtime } from "@/hooks/workspace/useWorkspaceRealtime";
-import { workspaceQueryKeys } from "@/hooks/workspace/workspaceQueries";
-import { buildUsersById, type IMData, type IMServerEvent } from "@/models/conversations";
-import type { AgentLike } from "@/models/agents";
+import { workspaceQueryKeys } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
+import { buildUsersById, type IMData, type IMServerEvent } from "csgclaw-ui/internal/models/conversations.ts";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
 
 const subscribeIMEventsMock = vi.fn();
 
-vi.mock("@/shared/realtime/imEvents", () => ({
+vi.mock("csgclaw-ui/internal/shared/realtime/imEvents.ts", () => ({
   subscribeIMEvents: (handler: (payload: IMServerEvent) => void) => subscribeIMEventsMock(handler),
 }));
 

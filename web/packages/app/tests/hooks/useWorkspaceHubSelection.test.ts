@@ -3,7 +3,7 @@ import {
   resolveHubTemplateSelection,
   templateWorkspaceFilesStateNeedsReset,
 } from "@/hooks/workspace/useWorkspaceHubSelection";
-import { paneFromLocation } from "@/models/routing";
+import { paneFromLocation } from "csgclaw-ui/internal/models/routing.ts";
 
 const storedHubSelection = {
   selectedHubResourceType: "mcp" as const,

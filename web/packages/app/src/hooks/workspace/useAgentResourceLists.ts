@@ -1,6 +1,6 @@
-import { fetchAgentSkillBatch, fetchAgentMCPBatch } from "@/api/agentResources";
-import { useInfiniteAgentResources } from "./useInfiniteAgentResources";
-import { workspaceQueryKeys } from "./workspaceQueries";
+import { fetchAgentSkillBatch, fetchAgentMCPBatch } from "csgclaw-ui/internal/api/agentResources.ts";
+import { useInfiniteAgentResources } from "csgclaw-ui/internal/hooks/workspace/useInfiniteAgentResources.ts";
+import { workspaceQueryKeys } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
 
 export function useAgentResourceLists(agentID: string) {
   const skills = useInfiniteAgentResources(

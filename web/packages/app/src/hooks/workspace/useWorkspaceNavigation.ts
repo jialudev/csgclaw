@@ -1,13 +1,13 @@
 import { useCallback, useEffect } from "react";
-import { settingsDialogSearch, profileDialogSearch } from "@/models/workspaceDialogs";
+import { settingsDialogSearch, profileDialogSearch } from "csgclaw-ui/internal/models/workspaceDialogs.ts";
 import {
   DefaultWorkspacePaneIds,
   WorkspacePaneTypes,
   paneFromLocation,
   pathForPane,
   pathForAgentApps,
-} from "@/models/routing";
-import type { WorkspacePane } from "@/models/routing";
+} from "csgclaw-ui/internal/models/routing.ts";
+import type { WorkspacePane } from "csgclaw-ui/internal/models/routing.ts";
 import type { NavigatePaneOptions, UseWorkspaceNavigationArgs, WorkspaceNavigationController } from "./types";
 
 export function useWorkspaceNavigation({

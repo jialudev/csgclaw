@@ -1,4 +1,4 @@
-import type { AgentLike } from "@/models/agents";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
 import {
   boardColumnsForTask,
   boardColumnsForTasks,
@@ -21,7 +21,7 @@ import {
   taskChildren,
   taskExecutionRoomID,
   taskUsesExecutionRoom,
-} from "./tasks";
+} from "csgclaw-ui/internal/models/tasks.ts";
 
 describe("tasks model", () => {
   it("保留默认状态顺序并展示房间任务的额外状态", () => {

@@ -8,7 +8,7 @@ import {
   DialogRoot,
   DialogTitle,
 } from "@/components/ui";
-import type { TranslateFn } from "@/models/conversations";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 
 type AgentEditExitDialogProps = {
   open: boolean;

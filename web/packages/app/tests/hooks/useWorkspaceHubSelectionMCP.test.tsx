@@ -1,14 +1,14 @@
 import type { ReactNode } from "react";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fetchMCPServers } from "@/api/mcp";
+import { fetchMCPServers } from "csgclaw-ui/internal/api/mcp.ts";
 import { useWorkspaceHubSelection } from "@/hooks/workspace/useWorkspaceHubSelection";
 import { useWorkspaceUiStore } from "@/hooks/workspace/workspaceUiStore";
-import { paneFromLocation } from "@/models/routing";
+import { paneFromLocation } from "csgclaw-ui/internal/models/routing.ts";
 import { openCSGAuthGuardStub } from "../helpers/openCSGAuthGuard";
 
-vi.mock("@/api/mcp", async () => ({
-  ...(await vi.importActual<typeof import("@/api/mcp")>("@/api/mcp")),
+vi.mock("csgclaw-ui/internal/api/mcp.ts", async () => ({
+  ...(await vi.importActual<typeof import("csgclaw-ui/internal/api/mcp.ts")>("csgclaw-ui/internal/api/mcp.ts")),
   fetchMCPServers: vi.fn(),
 }));
 

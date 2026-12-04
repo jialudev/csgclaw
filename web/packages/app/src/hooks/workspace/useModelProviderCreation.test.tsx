@@ -1,10 +1,13 @@
 import { act, renderHook } from "@testing-library/react";
-import { checkModelProvider, createModelProvider } from "@/api/modelProviders";
-import { createTranslator } from "@/shared/i18n";
-import type { ModelProvider, ModelProviderCatalog } from "@/models/modelProviders";
+import { checkModelProvider, createModelProvider } from "csgclaw-ui/internal/api/modelProviders.ts";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
+import type { ModelProvider, ModelProviderCatalog } from "csgclaw-ui/internal/models/modelProviders.ts";
 import { useModelProviderCreation } from "./useModelProviderCreation";
 
-vi.mock("@/api/modelProviders", () => ({ createModelProvider: vi.fn(), checkModelProvider: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/modelProviders.ts", () => ({
+  createModelProvider: vi.fn(),
+  checkModelProvider: vi.fn(),
+}));
 
 const provider: ModelProvider = {
   id: "custom",

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { workingParticipantForProgress } from "./turnWorkingParticipant";
-import type { IMMessage } from "./conversations";
-import type { ConversationWorkingParticipant } from "@/components/business/ConversationPane/types";
+import { workingParticipantForProgress } from "csgclaw-ui/internal/models/turnWorkingParticipant.ts";
+import type { IMMessage } from "csgclaw-ui/internal/models/conversations.ts";
+import type { ConversationWorkingParticipant } from "csgclaw-ui/internal/business/ConversationPane/types.ts";
 const message: IMMessage = {
   id: "turn-final",
   sender_id: "user-manager",

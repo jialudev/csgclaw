@@ -1,11 +1,15 @@
 import { useRef, useState } from "react";
 import { Button, Checkbox, TextInput, Tooltip } from "@/components/ui";
-import { AppIcon, appStatus, connectorDisplayName } from "@/components/business/Apps";
-import { mcpManagedKnowledgeBaseSource, mcpServerDisplayName, mcpServersFromCatalogResponse } from "@/models/mcp";
-import { mergeRemoteKnowledgeBasePages } from "@/models/knowledgeBases";
+import { AppIcon, appStatus, connectorDisplayName } from "csgclaw-ui/business/Apps";
+import {
+  mcpManagedKnowledgeBaseSource,
+  mcpServerDisplayName,
+  mcpServersFromCatalogResponse,
+} from "csgclaw-ui/internal/models/mcp.ts";
+import { mergeRemoteKnowledgeBasePages } from "csgclaw-ui/internal/models/knowledgeBases.ts";
 import type { AgentCreationResources } from "@/models/agentCreation";
-import type { TranslateFn } from "@/models/conversations";
-import { localizeAPIError } from "@/shared/i18n";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import { localizeAPIError } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import type { useAgentCreationResourceQueries } from "./useAgentCreationResourceQueries";
 import styles from "./AgentCreateWizard.module.css";
 

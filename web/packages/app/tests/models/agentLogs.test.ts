@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { localizeAgentLogTimestamps } from "@/models/agentLogs";
+import { localizeAgentLogTimestamps } from "csgclaw-ui/internal/models/agentLogs.ts";
 
 const timestamp = "2026-10-19T03:36:00.123456Z";
 const localSeconds = new Intl.DateTimeFormat("sv-SE", {

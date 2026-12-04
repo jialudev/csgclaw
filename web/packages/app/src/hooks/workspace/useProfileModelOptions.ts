@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import type { Dispatch, SetStateAction } from "react";
-import { isNotifierRuntimeDraft, modelRequestKey } from "@/models/agents";
-import type { AgentDraft } from "@/models/agents";
-import { defaultModelIDForProvider } from "@/models/modelProviders";
-import { useWorkspaceAgentProfileModelsQuery, workspaceQueryKeys } from "./workspaceQueries";
+import { isNotifierRuntimeDraft, modelRequestKey } from "csgclaw-ui/internal/models/agents.ts";
+import type { AgentDraft } from "csgclaw-ui/internal/models/agents.ts";
+import { defaultModelIDForProvider } from "csgclaw-ui/internal/models/modelProviders.ts";
+import {
+  useWorkspaceAgentProfileModelsQuery,
+  workspaceQueryKeys,
+} from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
 
 export type UseProfileModelOptionsArgs = {
   draft: AgentDraft | null;

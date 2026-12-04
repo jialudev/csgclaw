@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { errorMessage } from "@/api/client";
-import { fetchHubWorkspace, fetchHubWorkspaceFile, updateHubWorkspaceFile } from "@/api/hub";
-import { hasSkillName, isOfficialSkill, isPersonalSkill } from "@/models/skillhub";
-import { mergeHubTemplateDetail, type HubWorkspaceFile } from "@/models/hubWorkspace";
+import { errorMessage } from "csgclaw-ui/internal/api/client.ts";
+import { fetchHubWorkspace, fetchHubWorkspaceFile, updateHubWorkspaceFile } from "csgclaw-ui/internal/api/hub.ts";
+import { hasSkillName, isOfficialSkill, isPersonalSkill } from "csgclaw-ui/internal/models/skillhub.ts";
+import { mergeHubTemplateDetail, type HubWorkspaceFile } from "csgclaw-ui/internal/models/hubWorkspace.ts";
 import { resolveHubListSelection } from "@/models/hubSelection";
-import { WorkspacePaneTypes } from "@/models/routing";
-import { flattenWorkspaceDirectoryListings } from "@/models/workspace";
-import type { WorkspaceDirectoryListings } from "@/models/workspace";
+import { WorkspacePaneTypes } from "csgclaw-ui/internal/models/routing.ts";
+import { flattenWorkspaceDirectoryListings } from "csgclaw-ui/internal/models/workspace.ts";
+import type { WorkspaceDirectoryListings } from "csgclaw-ui/internal/models/workspace.ts";
 import { useWorkspaceUiStore } from "./workspaceUiStore";
 import type { HubResourceType } from "./workspaceUiStore";
 import { useWorkspaceMCPSelection } from "./useWorkspaceMCPSelection";
@@ -21,9 +21,9 @@ import {
   useWorkspaceSkillFileQuery,
   useWorkspaceSkillsQuery,
   useWorkspaceSkillTreeQuery,
-} from "./workspaceQueries";
-import type { HubTemplate } from "@/models/hubWorkspace";
-import type { WorkspacePane } from "@/models/routing";
+} from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
+import type { HubTemplate } from "csgclaw-ui/internal/models/hubWorkspace.ts";
+import type { WorkspacePane } from "csgclaw-ui/internal/models/routing.ts";
 import type { UseWorkspaceHubSelectionArgs } from "./types";
 import { isOpenCSGAuthenticationError } from "./useOpenCSGAuthGuard";
 

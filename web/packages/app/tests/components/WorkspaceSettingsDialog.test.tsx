@@ -7,13 +7,13 @@ import {
   useWorkspaceControllerContext,
   type WorkspaceController,
 } from "@/hooks/workspace";
-import { useWorkspaceDialogs } from "@/hooks/workspace/useWorkspaceDialogs";
+import { useWorkspaceDialogs } from "csgclaw-ui/internal/hooks/workspace/useWorkspaceDialogs.ts";
 import { SettingsPage } from "@/pages/SettingsPage";
-import { WorkspaceFeedback } from "@/components/business/Feedback";
+import { WorkspaceFeedback } from "csgclaw-ui/business/Feedback";
 import { WorkspaceAccountFooter } from "@/pages/WorkspacePage/components/WorkspaceUserMenu";
-import { normalizeUpgradeStatus } from "@/models/upgradeStatus";
-import { emptyAuthStatus } from "@/models/auth";
-import { defaultAuthEnvironmentDraft } from "@/models/authEnvironment";
+import { normalizeUpgradeStatus } from "csgclaw-ui/internal/models/upgradeStatus.ts";
+import { emptyAuthStatus } from "csgclaw-ui/internal/models/auth.ts";
+import { defaultAuthEnvironmentDraft } from "csgclaw-ui/internal/models/authEnvironment.ts";
 
 function Harness() {
   const dialogs = useWorkspaceDialogs();

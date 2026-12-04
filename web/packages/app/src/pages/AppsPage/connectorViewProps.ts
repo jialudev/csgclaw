@@ -1,4 +1,4 @@
-import type { HubDetailPaneProps } from "@/components/business/HubDetailPane";
+import type { HubDetailPaneProps } from "csgclaw-ui/business/HubDetailPane";
 
 export function connectorViewProps(props: HubDetailPaneProps): HubDetailPaneProps {
   if (!props.hub) return props;

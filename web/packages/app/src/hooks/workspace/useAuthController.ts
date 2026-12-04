@@ -1,22 +1,30 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { beginAuthLogin, fetchAuthStatus, logoutAuth } from "@/api/auth";
-import { errorMessage } from "@/api/client";
-import { emptyAuthStatus, isAuthenticated, normalizeAuthStatus, normalizeLoginResponse } from "@/models/auth";
-import type { AuthStatus } from "@/models/auth";
+import { beginAuthLogin, fetchAuthStatus, logoutAuth } from "csgclaw-ui/internal/api/auth.ts";
+import { errorMessage } from "csgclaw-ui/internal/api/client.ts";
+import {
+  emptyAuthStatus,
+  isAuthenticated,
+  normalizeAuthStatus,
+  normalizeLoginResponse,
+} from "csgclaw-ui/internal/models/auth.ts";
+import type { AuthStatus } from "csgclaw-ui/internal/models/auth.ts";
 import {
   authEnvironmentDisplayLabel,
   authEnvironmentDraftFromStatus,
   authEnvironmentLoginPayload,
   defaultAuthEnvironmentDraft,
   resolveAuthEnvironmentDraft,
-} from "@/models/authEnvironment";
-import type { AuthEnvironmentDraft } from "@/models/authEnvironment";
-import type { TranslateFn } from "@/models/conversations";
-import { avatarFallbackText } from "@/shared/avatar";
-import { prepareOAuthNavigation } from "@/shared/platform/externalNavigation";
-import { readStoredAuthEnvironmentDraft, writeStoredAuthEnvironmentDraft } from "@/shared/storage/authEnvironment";
-import { workspaceQueryKeys } from "./workspaceQueries";
+} from "csgclaw-ui/internal/models/authEnvironment.ts";
+import type { AuthEnvironmentDraft } from "csgclaw-ui/internal/models/authEnvironment.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import { avatarFallbackText } from "csgclaw-ui/internal/shared/avatar.ts";
+import { prepareOAuthNavigation } from "csgclaw-ui/internal/shared/platform/externalNavigation.ts";
+import {
+  readStoredAuthEnvironmentDraft,
+  writeStoredAuthEnvironmentDraft,
+} from "csgclaw-ui/internal/shared/storage/authEnvironment.ts";
+import { workspaceQueryKeys } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
 
 const AUTH_LOGIN_PENDING_STORAGE_KEY = "csgclaw.auth.loginPending";
 const LOGIN_POLL_INTERVAL_MS = 2000;

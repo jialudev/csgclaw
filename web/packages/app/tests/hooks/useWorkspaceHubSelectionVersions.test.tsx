@@ -1,16 +1,21 @@
 import type { ReactNode } from "react";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fetchHubTemplate, fetchHubWorkspace, fetchHubWorkspaceFile, updateHubWorkspaceFile } from "@/api/hub";
+import {
+  fetchHubTemplate,
+  fetchHubWorkspace,
+  fetchHubWorkspaceFile,
+  updateHubWorkspaceFile,
+} from "csgclaw-ui/internal/api/hub.ts";
 import { useWorkspaceHubSelection } from "@/hooks/workspace/useWorkspaceHubSelection";
 import { useWorkspaceUiStore } from "@/hooks/workspace/workspaceUiStore";
-import { workspaceQueryKeys } from "@/hooks/workspace/workspaceQueries";
-import { paneFromLocation } from "@/models/routing";
-import type { HubTemplate, HubWorkspaceListing } from "@/models/hubWorkspace";
+import { workspaceQueryKeys } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
+import { paneFromLocation } from "csgclaw-ui/internal/models/routing.ts";
+import type { HubTemplate, HubWorkspaceListing } from "csgclaw-ui/internal/models/hubWorkspace.ts";
 import { openCSGAuthGuardStub } from "../helpers/openCSGAuthGuard";
 
-vi.mock("@/api/hub", async () => ({
-  ...(await vi.importActual<typeof import("@/api/hub")>("@/api/hub")),
+vi.mock("csgclaw-ui/internal/api/hub.ts", async () => ({
+  ...(await vi.importActual<typeof import("csgclaw-ui/internal/api/hub.ts")>("csgclaw-ui/internal/api/hub.ts")),
   fetchHubTemplate: vi.fn(),
   fetchHubWorkspace: vi.fn(),
   fetchHubWorkspaceFile: vi.fn(),

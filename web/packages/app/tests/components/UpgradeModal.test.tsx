@@ -3,7 +3,7 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { DialogRoot, DialogContent, DialogTitle, Button } from "@/components/ui";
 import { UpgradeModal } from "@/pages/WorkspacePage/components/WorkspaceModals/UpgradeModal";
-import type { UpgradeStatus } from "@/models/upgradeStatus";
+import type { UpgradeStatus } from "csgclaw-ui/internal/models/upgradeStatus.ts";
 
 const labels: Record<string, string> = {
   close: "Close",

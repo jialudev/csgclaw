@@ -1,14 +1,14 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { fetchAgentSkills, fetchAgentSkillsFile } from "@/api/agents";
-import { probeMCPServerRequest } from "@/api/mcp";
-import { AgentResourceDetails } from "@/components/business/AgentDetails/AgentResourceDetails/AgentResourceDetails";
-import type { MCPProbeResult, MCPServer } from "@/models/mcp";
-import { createTranslator } from "@/shared/i18n";
+import { fetchAgentSkills, fetchAgentSkillsFile } from "csgclaw-ui/internal/api/agents.ts";
+import { probeMCPServerRequest } from "csgclaw-ui/internal/api/mcp.ts";
+import { AgentResourceDetails } from "csgclaw-ui/internal/business/AgentDetails/AgentResourceDetails/AgentResourceDetails.tsx";
+import type { MCPProbeResult, MCPServer } from "csgclaw-ui/internal/models/mcp.ts";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import { createQueryWrapper } from "../helpers/queryClient";
 
-vi.mock("@/api/agents", () => ({ fetchAgentSkills: vi.fn(), fetchAgentSkillsFile: vi.fn() }));
-vi.mock("@/api/mcp", () => ({ probeMCPServerRequest: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/agents.ts", () => ({ fetchAgentSkills: vi.fn(), fetchAgentSkillsFile: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/mcp.ts", () => ({ probeMCPServerRequest: vi.fn() }));
 
 const t = createTranslator("zh");
 const props = {

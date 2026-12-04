@@ -19,8 +19,8 @@ import {
 import type { ConfigPhase } from "@/hooks/workspace/useConfigController";
 import type { ConfigSettingsDraft } from "@/models/configSettings";
 import { configTemplateOptions, configAdvertiseBaseURLPlaceholder } from "@/models/configSettings";
-import type { TranslateFn } from "@/models/conversations";
-import type { HubTemplate } from "@/models/hubWorkspace";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import type { HubTemplate } from "csgclaw-ui/internal/models/hubWorkspace.ts";
 
 type ConfigSettingsModalProps = {
   t: TranslateFn;

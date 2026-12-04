@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { taskConversationTitle, uniqueTaskConversations } from "@/models/taskConversations";
+import { taskConversationTitle, uniqueTaskConversations } from "csgclaw-ui/internal/models/taskConversations.ts";
 
 describe("task conversations", () => {
   it("generates titles without splitting emoji and falls back for empty tasks", () => {

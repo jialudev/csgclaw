@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
-import { useTemplateInstructionsEditor } from "@/components/business/HubDetailPane/useTemplateInstructionsEditor";
-import { replaceManagedAgentInstructions } from "@/models/templateInstructions";
+import { useTemplateInstructionsEditor } from "csgclaw-ui/internal/business/HubDetailPane/useTemplateInstructionsEditor.ts";
+import { replaceManagedAgentInstructions } from "csgclaw-ui/internal/models/templateInstructions.ts";
 
 const content = replaceManagedAgentInstructions("# Preface\n", "Original instructions");
 function setup() {

@@ -14,7 +14,7 @@ import {
   Wrench,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { WorkspaceRouteSegments } from "@/models/routing";
+import { WorkspaceRouteSegments } from "csgclaw-ui/internal/models/routing.ts";
 
 /** Valid section IDs shared by navigation and URL parsing. */
 export const SETTINGS_SECTION_IDS = [

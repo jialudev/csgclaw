@@ -1,12 +1,16 @@
 import { useRef, useState } from "react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { ConversationComposer } from "@/components/business/ConversationPane/ConversationComposer";
-import { ConversationThreadPanel } from "@/components/business/ConversationPane/ConversationThreadPanel";
-import { useConversationDraftEditorSync } from "@/components/business/ConversationPane/useConversationDraftEditorSync";
-import { MessageContent } from "@/components/business/MessageContent";
-import { parseComposerSegments, type ComposerSegment } from "@/models/composer";
-import { addResources, resourceMessageInput, type ResourceSnapshot } from "@/models/conversationResources";
+import { ConversationComposer } from "csgclaw-ui/internal/business/ConversationPane/ConversationComposer.tsx";
+import { ConversationThreadPanel } from "csgclaw-ui/internal/business/ConversationPane/ConversationThreadPanel.tsx";
+import { useConversationDraftEditorSync } from "csgclaw-ui/internal/business/ConversationPane/useConversationDraftEditorSync.ts";
+import { MessageContent } from "csgclaw-ui/business/MessageContent";
+import { parseComposerSegments, type ComposerSegment } from "csgclaw-ui/internal/models/composer.ts";
+import {
+  addResources,
+  resourceMessageInput,
+  type ResourceSnapshot,
+} from "csgclaw-ui/internal/models/conversationResources.ts";
 import { createQueryWrapper } from "../helpers/queryClient";
 
 const resources: ResourceSnapshot[] = [
@@ -126,7 +130,7 @@ describe.each([false, true])("resource tags in the composer (thread=%s)", (threa
     selection.removeAllRanges();
     selection.addRange(caret);
     setRemoveLabel("移除");
-    expect(within(editor).getByRole("button", { name: "移除 /Review" })).toBeInTheDocument();
+    expect(within(editor).getByRole("button", { name: "移除 /review" })).toBeInTheDocument();
     expect(editor.querySelector('[data-resource-type="skill"]')).toBe(token);
     expect(selection.anchorNode).toBe(text);
     expect(selection.anchorOffset).toBe(1);

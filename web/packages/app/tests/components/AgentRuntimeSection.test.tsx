@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { AgentRuntimeSection } from "@/components/business/AgentRuntimeSection";
+import { AgentRuntimeSection } from "csgclaw-ui/business/AgentRuntimeSection";
 import { ComputerDetailPane } from "@/pages/ComputerPage/components";
-import type { AgentRuntime } from "@/models/agentRuntimes";
-import type { TranslateFn } from "@/models/conversations";
+import type { AgentRuntime } from "csgclaw-ui/internal/models/agentRuntimes.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 
 const labels: Record<string, string> = {
   activeNow: "Active now",

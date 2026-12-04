@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { AuthStatus } from "@/models/auth";
-import { isAuthenticated } from "@/models/auth";
-import type { AuthEnvironmentDraft } from "@/models/authEnvironment";
+import type { AuthStatus } from "csgclaw-ui/internal/models/auth.ts";
+import { isAuthenticated } from "csgclaw-ui/internal/models/auth.ts";
+import type { AuthEnvironmentDraft } from "csgclaw-ui/internal/models/authEnvironment.ts";
 
 const OPENCSG_AUTH_ERROR_CODES = new Set(["authentication_error", "auth_required", "invalid_api_key", "unauthorized"]);
 

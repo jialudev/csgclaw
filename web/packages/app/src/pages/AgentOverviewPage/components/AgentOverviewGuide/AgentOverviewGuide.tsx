@@ -1,5 +1,5 @@
 import { ChevronRight, Layers3, UserRound } from "lucide-react";
-import type { TranslateFn } from "@/models/conversations";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 import styles from "./AgentOverviewGuide.module.css";
 
 export function AgentOverviewGuide({ templates = false, t }: { templates?: boolean; t: TranslateFn }) {

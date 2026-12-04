@@ -1,5 +1,5 @@
 import JSZip from "jszip";
-import { normalizePowerPointPreview } from "@/components/business/DocumentPreviewPanel/normalizePowerPoint";
+import { normalizePowerPointPreview } from "csgclaw-ui/internal/business/DocumentPreviewPanel/normalizePowerPoint.ts";
 
 const prefix =
   '<p:presentation xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">';

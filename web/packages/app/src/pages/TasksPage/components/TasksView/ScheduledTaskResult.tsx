@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
-import { CitationSources, renderMarkdownWithCitations } from "@/components/business/MessageContent";
-import type { TranslateFn } from "@/models/conversations";
-import { classNames } from "@/shared/lib/classNames";
+import { CitationSources, renderMarkdownWithCitations } from "csgclaw-ui/business/MessageContent";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import { classNames } from "csgclaw-ui/internal/shared/lib/classNames.ts";
 import styles from "./ScheduledTasks.module.css";
 
 export function ScheduledTaskResult({ result, t }: { result: string; t: TranslateFn }) {

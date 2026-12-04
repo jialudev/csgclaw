@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { messages } from "@/shared/i18n/messages";
-import { getDesktopBridge } from "@/shared/platform/desktopBridge";
-import { writeWorkspacePreference } from "@/shared/storage/workspacePreferences";
+import { messages } from "csgclaw-ui/internal/shared/i18n/messages.ts";
+import { getDesktopBridge } from "csgclaw-ui/internal/shared/platform/desktopBridge.ts";
+import { writeWorkspacePreference } from "csgclaw-ui/internal/shared/storage/workspacePreferences.ts";
 import {
   HUB_NEW_BADGE_SEEN_STORAGE_KEY,
   LOCALE_STORAGE_KEY,
   SIDEBAR_COLLAPSED_STORAGE_KEY,
   WORKSPACE_GROUPS_COLLAPSED_STORAGE_KEY,
-} from "@/shared/storage/keys";
-import { WorkspacePaneTypes, WorkspaceTabs, workspaceTabForPane } from "@/models/routing";
-import type { WorkspaceTab } from "@/models/routing";
+} from "csgclaw-ui/internal/shared/storage/keys.ts";
+import { WorkspacePaneTypes, WorkspaceTabs, workspaceTabForPane } from "csgclaw-ui/internal/models/routing.ts";
+import type { WorkspaceTab } from "csgclaw-ui/internal/models/routing.ts";
 import type { UseWorkspaceShellControllerArgs, WorkspaceShellController } from "./types";
 
 function readHubNewBadgeSeen(): boolean {

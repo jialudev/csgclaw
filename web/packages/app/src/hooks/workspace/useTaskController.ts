@@ -7,7 +7,7 @@ import {
   fetchTeams,
   planWorkspaceTask,
   startWorkspaceTask,
-} from "@/api/tasks";
+} from "csgclaw-ui/internal/api/tasks.ts";
 import {
   createScheduledTask,
   deleteScheduledTask,
@@ -18,13 +18,18 @@ import {
   type CreateScheduledTaskPayload,
   type UpdateScheduledTaskPayload,
 } from "@/api/scheduledTasks";
-import { WorkspacePaneTypes } from "@/models/routing";
-import { errorMessage, type ApiError } from "@/api/client";
-import { rootTaskForTask, type WorkspaceTask, rootTasks, shouldPollTransitionalTasks } from "@/models/tasks";
+import { WorkspacePaneTypes } from "csgclaw-ui/internal/models/routing.ts";
+import { errorMessage, type ApiError } from "csgclaw-ui/internal/api/client.ts";
+import {
+  rootTaskForTask,
+  type WorkspaceTask,
+  rootTasks,
+  shouldPollTransitionalTasks,
+} from "csgclaw-ui/internal/models/tasks.ts";
 import type { WorkspaceScheduledTask, WorkspaceScheduledTaskRun } from "@/models/scheduledTasks";
-import { workspaceQueryKeys } from "./workspaceQueries";
-import type { AgentLike } from "@/models/agents";
-import type { IMConversation, TranslateFn } from "@/models/conversations";
+import { workspaceQueryKeys } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
+import type { IMConversation, TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 import type { NavigatePaneOptions } from "./types";
 
 const TASKS_QUERY_KEY = ["workspace", "tasks"] as const;

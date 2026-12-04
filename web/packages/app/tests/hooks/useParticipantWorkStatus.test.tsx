@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { AgentLike } from "@/models/agents";
-import type { IMServerEvent } from "@/models/conversations";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
+import type { IMServerEvent } from "csgclaw-ui/internal/models/conversations.ts";
 import { useParticipantWorkStatus } from "@/hooks/workspace/useParticipantWorkStatus";
 
 const startedAt = Date.parse("2026-07-14T12:00:00Z");

@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Button } from "@/components/ui";
-import { agentToDraft, isAgentProfileDraftComplete, type AgentLike } from "@/models/agents";
-import type { TranslateFn } from "@/models/conversations";
-import { MANAGER_SETUP_DISMISSED_STORAGE_KEY } from "@/shared/storage/keys";
-import { writeWorkspacePreference } from "@/shared/storage/workspacePreferences";
+import { agentToDraft, isAgentProfileDraftComplete, type AgentLike } from "csgclaw-ui/internal/models/agents.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import { MANAGER_SETUP_DISMISSED_STORAGE_KEY } from "csgclaw-ui/internal/shared/storage/keys.ts";
+import { writeWorkspacePreference } from "csgclaw-ui/internal/shared/storage/workspacePreferences.ts";
 import styles from "./ManagerSetupNotice.module.css";
 
 function setupDismissed() {

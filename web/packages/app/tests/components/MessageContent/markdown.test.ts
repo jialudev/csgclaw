@@ -1,9 +1,9 @@
 import { createElement } from "react";
 import { render, screen } from "@testing-library/react";
-import { decorateMentionMarkup } from "@/components/business/MessageContent/messageMentionMarkup";
-import { escapeHTML, flattenMentionText } from "@/components/business/MessageContent/mentions";
-import mentionStyles from "@/components/business/MessageContent/MessageMention.module.css";
-import { renderMarkdown } from "@/components/business/MessageContent/markdown";
+import { decorateMentionMarkup } from "csgclaw-ui/internal/business/MessageContent/messageMentionMarkup.ts";
+import { escapeHTML, flattenMentionText } from "csgclaw-ui/internal/business/MessageContent/mentions.ts";
+import mentionStyles from "csgclaw-ui/internal/business/MessageContent/MessageMention.module.css";
+import { renderMarkdown } from "csgclaw-ui/internal/business/MessageContent/markdown.ts";
 
 describe("message markdown helpers", () => {
   it("escapes and decorates mention markup", () => {

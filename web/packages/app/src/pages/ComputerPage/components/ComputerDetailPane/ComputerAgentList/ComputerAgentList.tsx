@@ -1,5 +1,5 @@
-import { AgentAvatarContent } from "@/components/business/AgentAvatar";
-import { PlayIcon } from "@/components/business/Icons";
+import { AgentAvatarContent } from "csgclaw-ui/business/AgentAvatar";
+import { PlayIcon } from "csgclaw-ui/business/Icons";
 import { Button, IconButton, StatusDot } from "@/components/ui";
 import {
   agentModelID,
@@ -8,11 +8,11 @@ import {
   formatProviderLabel,
   isAgentIncomplete,
   isAgentRunning,
-} from "@/models/agents";
-import type { AgentLike } from "@/models/agents";
-import { providerNameForProviderID } from "@/models/modelProviders";
-import type { TranslateFn } from "@/models/conversations";
-import { avatarFallbackText } from "@/shared/avatar";
+} from "csgclaw-ui/internal/models/agents.ts";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
+import { providerNameForProviderID } from "csgclaw-ui/internal/models/modelProviders.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import { avatarFallbackText } from "csgclaw-ui/internal/shared/avatar.ts";
 import styles from "./ComputerAgentList.module.css";
 
 type ComputerAgentListProps = {

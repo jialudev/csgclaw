@@ -1,12 +1,12 @@
-import testConversationComposerStyles from "@/components/business/ConversationPane/ConversationComposer.module.css";
-import testConversationAttachmentsStyles from "@/components/business/ConversationPane/ConversationAttachments.module.css";
+import testConversationComposerStyles from "csgclaw-ui/internal/business/ConversationPane/ConversationComposer.module.css";
+import testConversationAttachmentsStyles from "csgclaw-ui/internal/business/ConversationPane/ConversationAttachments.module.css";
 import { createRef } from "react";
 import { createEvent, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { ConversationComposer } from "@/components/business/ConversationPane/ConversationComposer";
-import type { ConversationComposerProps } from "@/components/business/ConversationPane/ConversationComposer";
-import { createAttachmentDrafts } from "@/models/attachments";
-import type { TranslateFn } from "@/models/conversations";
+import { ConversationComposer } from "csgclaw-ui/internal/business/ConversationPane/ConversationComposer.tsx";
+import type { ConversationComposerProps } from "csgclaw-ui/internal/business/ConversationPane/ConversationComposer.tsx";
+import { createAttachmentDrafts } from "csgclaw-ui/internal/models/attachments.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 
 const t: TranslateFn = (key, params) => {
   const labels: Record<string, string> = {

@@ -1,6 +1,6 @@
 import { CircleHelp, UserPlus, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import type { TranslateFn } from "@/models/conversations";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 import styles from "./FloatingChat.module.css";
 
 const FLOATING_CHAT_SUGGESTIONS = [

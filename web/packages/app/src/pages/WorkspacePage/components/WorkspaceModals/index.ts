@@ -1,4 +1,4 @@
-import "./WorkspaceModals.css";
+import "csgclaw-ui/internal/businessStyles/workspace/WorkspaceModals.css";
 
 export * from "./AgentProfileModal";
 export * from "./CreateTeamModal";

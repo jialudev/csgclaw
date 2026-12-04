@@ -3,8 +3,8 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { DialogCloseButton, DialogContent, DialogRoot, DialogTitle } from "@/components/ui";
 import { ChevronLeft } from "lucide-react";
 import { useWorkspaceControllerContext, useWorkspaceDialogs } from "@/hooks/workspace";
-import { SETTINGS_HIGHLIGHT_PARAM, WorkspaceDialogNames } from "@/models/workspaceDialogs";
-import { classNames } from "@/shared/lib/classNames";
+import { SETTINGS_HIGHLIGHT_PARAM, WorkspaceDialogNames } from "csgclaw-ui/internal/models/workspaceDialogs.ts";
+import { classNames } from "csgclaw-ui/internal/shared/lib/classNames.ts";
 import {
   DEFAULT_SETTINGS_SECTION,
   SETTINGS_GROUPS,

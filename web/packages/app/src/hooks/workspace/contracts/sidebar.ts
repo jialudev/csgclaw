@@ -1,6 +1,6 @@
-import type { TaskEntryController } from "@/hooks/workspace/useTaskEntry";
-import type { AgentLike } from "@/models/agents";
-import type { CreateTeamPayload } from "@/api/tasks";
+import type { TaskEntryController } from "csgclaw-ui/internal/hooks/workspace/useTaskEntry.ts";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
+import type { CreateTeamPayload } from "csgclaw-ui/internal/api/tasks.ts";
 import type {
   IMConversation,
   IMMessage,
@@ -9,18 +9,18 @@ import type {
   ThreadView,
   TranslateFn,
   UsersById,
-} from "@/models/conversations";
-import type { AuthStatus } from "@/models/auth";
-import type { AuthEnvironmentDraft } from "@/models/authEnvironment";
-import type { HubTemplate } from "@/models/hubWorkspace";
-import type { MCPServer } from "@/models/mcp";
-import type { RemoteKnowledgeBase } from "@/models/knowledgeBases";
-import type { ModelProvider, ModelProviderCatalog } from "@/models/modelProviders";
-import type { SkillSummary } from "@/models/skillhub";
-import type { CollapsedWorkspaceGroups, WorkspacePane, WorkspaceTab } from "@/models/routing";
-import type { WorkspaceTask, WorkspaceTeam } from "@/models/tasks";
-import type { UpgradeChannel, UpgradePhase, UpgradeStatus } from "@/models/upgradeStatus";
-import type { ThemeMode } from "@/shared/theme/theme";
+} from "csgclaw-ui/internal/models/conversations.ts";
+import type { AuthStatus } from "csgclaw-ui/internal/models/auth.ts";
+import type { AuthEnvironmentDraft } from "csgclaw-ui/internal/models/authEnvironment.ts";
+import type { HubTemplate } from "csgclaw-ui/internal/models/hubWorkspace.ts";
+import type { MCPServer } from "csgclaw-ui/internal/models/mcp.ts";
+import type { RemoteKnowledgeBase } from "csgclaw-ui/internal/models/knowledgeBases.ts";
+import type { ModelProvider, ModelProviderCatalog } from "csgclaw-ui/internal/models/modelProviders.ts";
+import type { SkillSummary } from "csgclaw-ui/internal/models/skillhub.ts";
+import type { CollapsedWorkspaceGroups, WorkspacePane, WorkspaceTab } from "csgclaw-ui/internal/models/routing.ts";
+import type { WorkspaceTask, WorkspaceTeam } from "csgclaw-ui/internal/models/tasks.ts";
+import type { UpgradeChannel, UpgradePhase, UpgradeStatus } from "csgclaw-ui/internal/models/upgradeStatus.ts";
+import type { ThemeMode } from "csgclaw-ui/internal/shared/theme/theme.ts";
 import type { WorkspaceHubController } from "@/hooks/workspace/useWorkspaceHubController";
 import type { TurnNotificationMode } from "@/models/turnNotifications";
 import type { SystemNotificationPermission } from "../useAgentTurnNotifications";

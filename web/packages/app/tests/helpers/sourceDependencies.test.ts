@@ -23,8 +23,8 @@ const load = () => import("../../../pages/Example");`;
 
 test("does not interpret comments, strings, package imports or runtime expressions as local dependencies", () => {
   const source = `import { useState } from "react";
-// import { Client } from "@/api/client";
-const example = 'import("@/api/client")';
+// import { Client } from "csgclaw-ui/internal/api/client.ts";
+const example = 'import("csgclaw-ui/internal/api/client.ts")';
 const load = (name: string) => import(name);`;
   expect(dependenciesInSource("components/ui/Control.tsx", source)).toEqual([]);
 });

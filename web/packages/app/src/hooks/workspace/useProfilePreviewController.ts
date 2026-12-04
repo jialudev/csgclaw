@@ -1,7 +1,7 @@
 import { startTransition, useEffect, useRef, useState } from "react";
-import { agentMatchesUser, userDisplayName } from "@/models/conversations";
-import { WorkspacePaneTypes } from "@/models/routing";
-import type { IMUser } from "@/models/conversations";
+import { agentMatchesUser, userDisplayName } from "csgclaw-ui/internal/models/conversations.ts";
+import { WorkspacePaneTypes } from "csgclaw-ui/internal/models/routing.ts";
+import type { IMUser } from "csgclaw-ui/internal/models/conversations.ts";
 import type { ProfilePreviewAnchorRect, ProfilePreviewController, UseProfilePreviewControllerArgs } from "./types";
 
 type ProfilePreviewState = {

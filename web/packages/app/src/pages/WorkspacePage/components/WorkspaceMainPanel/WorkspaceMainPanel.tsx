@@ -1,4 +1,4 @@
-import chatPanelStyles from "@/components/business/ConversationPane/ChatPanel.module.css";
+import chatPanelStyles from "csgclaw-ui/internal/business/ConversationPane/ChatPanel.module.css";
 import styles from "./WorkspaceMainPanel.module.css";
 import { Outlet } from "react-router-dom";
 

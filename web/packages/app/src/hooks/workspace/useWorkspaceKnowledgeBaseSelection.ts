@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { fetchRemoteKnowledgeBaseMCPConfig } from "@/api/knowledgeBases";
+import { fetchRemoteKnowledgeBaseMCPConfig } from "csgclaw-ui/internal/api/knowledgeBases.ts";
 import { resolveHubListSelection } from "@/models/hubSelection";
-import { configuredKnowledgeBases, mergeRemoteKnowledgeBasePages } from "@/models/knowledgeBases";
-import type { RemoteKnowledgeBase } from "@/models/knowledgeBases";
-import { formatMCPServerDocument } from "@/models/mcp";
-import { localizeAPIError } from "@/shared/i18n";
-import { useWorkspaceKnowledgeBasesQuery } from "./workspaceQueries";
+import { configuredKnowledgeBases, mergeRemoteKnowledgeBasePages } from "csgclaw-ui/internal/models/knowledgeBases.ts";
+import type { RemoteKnowledgeBase } from "csgclaw-ui/internal/models/knowledgeBases.ts";
+import { formatMCPServerDocument } from "csgclaw-ui/internal/models/mcp.ts";
+import { localizeAPIError } from "csgclaw-ui/internal/shared/i18n/index.ts";
+import { useWorkspaceKnowledgeBasesQuery } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
 import { isOpenCSGAuthenticationError, type OpenCSGAuthGuard } from "./useOpenCSGAuthGuard";
 
 type KnowledgeBaseIDSetter = (value: string | ((current: string) => string)) => void;

@@ -1,8 +1,8 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
-import { fetchDescriptionAccess } from "@/api/descriptionAccess";
-import { useDescriptionAccess } from "./useDescriptionAccess";
+import { fetchDescriptionAccess } from "csgclaw-ui/internal/api/descriptionAccess.ts";
+import { useDescriptionAccess } from "csgclaw-ui/internal/hooks/useDescriptionAccess.ts";
 
-vi.mock("@/api/descriptionAccess", () => ({ fetchDescriptionAccess: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/descriptionAccess.ts", () => ({ fetchDescriptionAccess: vi.fn() }));
 
 it("allows a failed probe to be retried and distinguishes denial from an error", async () => {
   vi.mocked(fetchDescriptionAccess)

@@ -15,22 +15,28 @@ import {
   DialogRoot,
   DialogTitle,
 } from "@/components/ui";
-import { AgentAvatarContent } from "@/components/business/AgentAvatar";
+import { AgentAvatarContent } from "csgclaw-ui/business/AgentAvatar";
 import { ScheduledTaskStart } from "../ScheduledTaskStart";
-import type { CreateWorkspaceTaskPayload } from "@/api/tasks";
+import type { CreateWorkspaceTaskPayload } from "csgclaw-ui/internal/api/tasks.ts";
 import type { CreateScheduledTaskPayload, UpdateScheduledTaskPayload } from "@/api/scheduledTasks";
-import type { AgentLike } from "@/models/agents";
-import type { IMConversation, TranslateFn } from "@/models/conversations";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
+import type { IMConversation, TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 import {
   scheduledTaskScheduleSummary,
   scheduledTaskExecutors,
   type WorkspaceScheduledTask,
   type WorkspaceScheduledTaskRun,
 } from "@/models/scheduledTasks";
-import { displayTeam, formatTaskUpdatedAt, rootTaskForTask, taskChildren, taskExecutionRoomID } from "@/models/tasks";
-import type { WorkspaceTask, WorkspaceTeam, WorkspaceTeamEvent } from "@/models/tasks";
-import { agentNameLookup, displayAgentByID } from "@/models/taskBoard";
-import { classNames } from "@/shared/lib/classNames";
+import {
+  displayTeam,
+  formatTaskUpdatedAt,
+  rootTaskForTask,
+  taskChildren,
+  taskExecutionRoomID,
+} from "csgclaw-ui/internal/models/tasks.ts";
+import type { WorkspaceTask, WorkspaceTeam, WorkspaceTeamEvent } from "csgclaw-ui/internal/models/tasks.ts";
+import { agentNameLookup, displayAgentByID } from "csgclaw-ui/internal/models/taskBoard.ts";
+import { classNames } from "csgclaw-ui/internal/shared/lib/classNames.ts";
 import { ScheduledRunStatusBadge } from "./ScheduledRunStatusBadge";
 import { ScheduledTaskCreateDialog } from "./ScheduledTaskCreateDialog";
 import { compactRange } from "./ScheduleControls/calendarUtils";

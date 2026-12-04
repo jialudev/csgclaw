@@ -1,14 +1,14 @@
 import { act, renderHook } from "@testing-library/react";
-import { deleteRoomRequest, probeConversation } from "@/api/im";
-import { fetchTaskConversations } from "@/api/taskConversations";
-import { useTaskConversationPages } from "@/hooks/workspace/useTaskConversationPages";
-import { useTaskEntry } from "@/hooks/workspace/useTaskEntry";
-import { taskConversationPreview } from "@/models/taskConversations";
-import type { IMConversation } from "@/models/conversations";
+import { deleteRoomRequest, probeConversation } from "csgclaw-ui/internal/api/im.ts";
+import { fetchTaskConversations } from "csgclaw-ui/internal/api/taskConversations.ts";
+import { useTaskConversationPages } from "csgclaw-ui/internal/hooks/workspace/useTaskConversationPages.ts";
+import { useTaskEntry } from "csgclaw-ui/internal/hooks/workspace/useTaskEntry.ts";
+import { taskConversationPreview } from "csgclaw-ui/internal/models/taskConversations.ts";
+import type { IMConversation } from "csgclaw-ui/internal/models/conversations.ts";
 import { createQueryWrapper } from "../helpers/queryClient";
 
-vi.mock("@/api/im", () => ({ deleteRoomRequest: vi.fn(), probeConversation: vi.fn() }));
-vi.mock("@/api/taskConversations", () => ({ fetchTaskConversations: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/im.ts", () => ({ deleteRoomRequest: vi.fn(), probeConversation: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/taskConversations.ts", () => ({ fetchTaskConversations: vi.fn() }));
 
 it("finishes a slow history refresh while collaboration progress keeps arriving", async () => {
   vi.useFakeTimers();

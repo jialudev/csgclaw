@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui";
 import { useWorkspaceControllerContext, useWorkspaceDialogs } from "@/hooks/workspace";
-import { githubFeedbackIssueURL } from "@/models/feedback";
+import { githubFeedbackIssueURL } from "csgclaw-ui/internal/models/feedback.ts";
 import { SettingsRow } from "./SettingsRow";
 import styles from "../SettingsPage.module.css";
 import accountSectionStyles from "./AccountSection.module.css";

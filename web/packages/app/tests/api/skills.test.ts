@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Mock } from "vitest";
-import type { SkillUpdateInfo } from "@/models/skillUpdates";
+import type { SkillUpdateInfo } from "csgclaw-ui/internal/models/skillUpdates.ts";
 import {
   applySkillUpdates,
   fetchRemoteSkillsPage,
@@ -10,7 +10,7 @@ import {
   fetchSkillUpdates,
   installRemoteSkillRequest,
   previewSkillUpdate,
-} from "@/api/skills";
+} from "csgclaw-ui/internal/api/skills.ts";
 
 function mockFetch(handler: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>) {
   const fetchMock = vi.fn<typeof fetch>(handler);
