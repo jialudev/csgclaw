@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { roomTaskMessageAnchors } from "@/models/roomTasks";
-import type { IMMessage } from "@/models/conversations";
-import { normalizeTaskList } from "@/models/tasks";
+import { roomTaskMessageAnchors } from "csgclaw-ui/internal/models/roomTasks.ts";
+import type { IMMessage } from "csgclaw-ui/internal/models/conversations.ts";
+import { normalizeTaskList } from "csgclaw-ui/internal/models/tasks.ts";
 import {
   roomTaskExecutionEnded,
   roomTaskGroups,
   roomTaskParent,
   roomTaskState,
   roomTaskPath,
-} from "@/models/roomTasks";
+} from "csgclaw-ui/internal/models/roomTasks.ts";
 
 describe("room tasks", () => {
   it("only groups persisted tasks owned by this room, in stable plan order", () => {

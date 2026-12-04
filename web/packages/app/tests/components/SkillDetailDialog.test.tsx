@@ -2,13 +2,13 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
-import { fetchSkillFile, fetchSkillTree } from "@/api/skills";
+import { fetchSkillFile, fetchSkillTree } from "csgclaw-ui/internal/api/skills.ts";
 import { WorkspaceControllerProvider } from "@/hooks/workspace";
 import { SkillDetailDialog, type SkillDetailTarget } from "@/pages/SettingsPage/sections/SkillDetailDialog";
-import { createTranslator } from "@/shared/i18n";
-import type { SkillFile } from "@/models/skillhub";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
+import type { SkillFile } from "csgclaw-ui/internal/models/skillhub.ts";
 
-vi.mock("@/api/skills", () => ({ fetchSkillFile: vi.fn(), fetchSkillTree: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/skills.ts", () => ({ fetchSkillFile: vi.fn(), fetchSkillTree: vi.fn() }));
 const t = createTranslator("zh");
 const onSelectSkillInPlace = vi.fn();
 

@@ -7,7 +7,7 @@ import {
   inferUpgradeChannelFromVersion,
   isLocalBuildUpgradeStatus,
   upgradeErrorMessage,
-} from "@/models/upgradeStatus";
+} from "csgclaw-ui/internal/models/upgradeStatus.ts";
 import { SwitchVersionDialog } from "../components/SwitchVersionDialog";
 import { SettingsRow } from "./SettingsRow";
 import styles from "../SettingsPage.module.css";

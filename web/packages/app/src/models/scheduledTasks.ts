@@ -1,5 +1,5 @@
-import type { AgentLike } from "@/models/agents";
-import type { TranslateFn } from "@/models/conversations";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 
 export type ScheduledTaskRecurrence = "interval" | "once" | "daily" | "weekly" | "biweekly" | "monthly" | "yearly";
 

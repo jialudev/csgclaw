@@ -1,5 +1,5 @@
-import type { fetchTranscriptPage } from "@/api/im";
-import type { IMMessage } from "@/models/conversations";
+import type { fetchTranscriptPage } from "csgclaw-ui/internal/api/im.ts";
+import type { IMMessage } from "csgclaw-ui/internal/models/conversations.ts";
 
 type Page = NonNullable<Awaited<ReturnType<typeof fetchTranscriptPage>>>;
 type ReadPage = (before: string, etag: string) => Promise<Page | null>;

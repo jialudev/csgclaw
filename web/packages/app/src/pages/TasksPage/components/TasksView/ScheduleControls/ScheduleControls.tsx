@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { Select } from "@/components/ui";
-import { classNames } from "@/shared/lib/classNames";
-import type { TranslateFn } from "@/models/conversations";
+import { classNames } from "csgclaw-ui/internal/shared/lib/classNames.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 import {
   MAX_SCHEDULED_TASK_INTERVAL_MINUTES,
   SCHEDULED_TASK_INTERVAL_UNIT_MINUTES,

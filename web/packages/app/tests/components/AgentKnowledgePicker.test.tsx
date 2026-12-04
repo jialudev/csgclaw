@@ -2,10 +2,10 @@ import type { PropsWithChildren } from "react";
 import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
-import { AgentResourcePicker } from "@/components/business/AgentDetails/AgentResourcePicker";
-import { workspaceQueryKeys } from "@/hooks/workspace/workspaceQueries";
-import type { JSONRecord } from "@/models/agents";
-import { createTranslator } from "@/shared/i18n";
+import { AgentResourcePicker } from "csgclaw-ui/internal/business/AgentDetails/AgentResourcePicker/index.ts";
+import { workspaceQueryKeys } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
+import type { JSONRecord } from "csgclaw-ui/internal/models/agents.ts";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import { createQueryWrapper } from "../helpers/queryClient";
 
 function knowledgeConfig(id: string, name: string) {

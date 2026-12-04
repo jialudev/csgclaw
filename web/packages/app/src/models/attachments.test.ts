@@ -8,7 +8,7 @@ import {
   MAX_ATTACHMENTS_PER_MESSAGE,
   selectAttachmentFiles,
   splitAttachmentFilename,
-} from "@/models/attachments";
+} from "csgclaw-ui/internal/models/attachments.ts";
 
 describe("attachment drafts", () => {
   it("classifies image files and keeps stable display metadata", () => {

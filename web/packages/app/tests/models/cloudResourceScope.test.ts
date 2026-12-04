@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cloudResourceScope, parseCloudResourceScope } from "@/models/cloudResourceScope";
+import { cloudResourceScope, parseCloudResourceScope } from "csgclaw-ui/internal/models/cloudResourceScope.ts";
 
 describe("cloud resource scope", () => {
   it("separates the same remote agent across accounts and local agents", () => {

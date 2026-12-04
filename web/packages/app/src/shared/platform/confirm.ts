@@ -1,4 +1,4 @@
-import { getDesktopBridge } from "./desktopBridge";
+import { getDesktopBridge } from "csgclaw-ui/internal/shared/platform/desktopBridge.ts";
 
 export function confirmWithFocusRecovery(message: string): boolean {
   const confirmed = window.confirm(message);

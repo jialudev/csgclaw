@@ -3,8 +3,8 @@ import {
   conversationDirectory,
   conversationFilterOptions,
   conversationOwner,
-} from "@/models/conversationAgentFilter";
-import type { IMConversation } from "@/models/conversations";
+} from "csgclaw-ui/internal/models/conversationAgentFilter.ts";
+import type { IMConversation } from "csgclaw-ui/internal/models/conversations.ts";
 
 const direct: IMConversation = { id: "direct", members: ["admin", "worker"], is_direct: true, messages: [] };
 const cloud = {

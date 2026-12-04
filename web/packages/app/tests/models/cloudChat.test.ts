@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { emptyCloudChat, parseCloudChat, cloudResponseText } from "@/models/cloudChat";
+import { emptyCloudChat, parseCloudChat, cloudResponseText } from "csgclaw-ui/internal/models/cloudChat.ts";
 it("recovers valid local history and rejects malformed storage", () => {
   expect(parseCloudChat("invalid")).toEqual(emptyCloudChat());
   expect(

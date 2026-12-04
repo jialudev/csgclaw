@@ -1,15 +1,15 @@
-import testMessageContentStyles from "@/components/business/MessageContent/MessageContent.module.css";
+import testMessageContentStyles from "csgclaw-ui/internal/business/MessageContent/MessageContent.module.css";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { MessageContent } from "@/components/business/MessageContent";
-import type { MessageAttachment } from "@/models/attachments";
+import { MessageContent } from "csgclaw-ui/business/MessageContent";
+import type { MessageAttachment } from "csgclaw-ui/internal/models/attachments.ts";
 import {
   ACTION_REBUILD_MANAGER,
   AgentActivityMsgTypes,
   CSGCLAW_AGENT_ACTIVITY_TYPE,
   CSGCLAW_ACTION_CARD_TYPE,
   CSGCLAW_NOTIFY_CARD_TYPE,
-} from "@/shared/constants/messages";
+} from "csgclaw-ui/internal/shared/constants/messages.ts";
 
 const longMessageLabels: Record<string, string> = {
   messageLongCollapse: "收起",

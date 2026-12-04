@@ -4,11 +4,11 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { TooltipProvider } from "@/components/ui";
 import { WorkspaceControllerProvider, type WorkspaceController } from "@/hooks/workspace";
 import { KnowledgeBasesSection } from "@/pages/SettingsPage/sections/KnowledgeBasesSection";
-import { emptyAuthStatus } from "@/models/auth";
+import { emptyAuthStatus } from "csgclaw-ui/internal/models/auth.ts";
 import { createQueryWrapper } from "../helpers/queryClient";
 
 const fetchConfig = vi.hoisted(() => vi.fn());
-vi.mock("@/api/knowledgeBases", () => ({ fetchRemoteKnowledgeBaseMCPConfig: fetchConfig }));
+vi.mock("csgclaw-ui/internal/api/knowledgeBases.ts", () => ({ fetchRemoteKnowledgeBaseMCPConfig: fetchConfig }));
 
 function setup(connected = false) {
   const onCreateMCPInPlace = vi.fn().mockResolvedValue(true);

@@ -1,8 +1,8 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { AgentAvatarContent, AgentAvatarPicker } from "@/components/business/AgentAvatar";
-import { avatarFallbackText } from "@/shared/avatar";
-import { createTranslator } from "@/shared/i18n";
+import { AgentAvatarContent, AgentAvatarPicker } from "csgclaw-ui/business/AgentAvatar";
+import { avatarFallbackText } from "csgclaw-ui/internal/shared/avatar.ts";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 
 describe("AgentAvatar", () => {
   it("renders a fallback label when the avatar path is missing", () => {

@@ -1,4 +1,4 @@
-import { defaultTemplateName, isValidTemplateName } from "@/models/templateNaming";
+import { defaultTemplateName, isValidTemplateName } from "csgclaw-ui/internal/models/templateNaming.ts";
 
 describe("template naming", () => {
   it("appends a compact millisecond timestamp to the agent ID", () => {

@@ -1,8 +1,12 @@
 import { Lexer, type Token, type Tokens } from "marked";
-import { formatMessagePreviewText, isDirectConversation, normalizeComparable } from "@/models/conversations";
-import type { IMMessage, IMServerEvent, TranslateFn } from "@/models/conversations";
-import { activityDeliveryKind } from "@/models/agentActivity";
-import { parseTurnProgress } from "@/models/turnProgress";
+import {
+  formatMessagePreviewText,
+  isDirectConversation,
+  normalizeComparable,
+} from "csgclaw-ui/internal/models/conversations.ts";
+import type { IMMessage, IMServerEvent, TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import { activityDeliveryKind } from "csgclaw-ui/internal/models/agentActivity.ts";
+import { parseTurnProgress } from "csgclaw-ui/internal/models/turnProgress.ts";
 
 export const TurnNotificationModes = {
   off: "off",

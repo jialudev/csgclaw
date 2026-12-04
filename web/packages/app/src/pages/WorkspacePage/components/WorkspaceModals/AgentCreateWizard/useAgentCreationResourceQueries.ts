@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
-import { fetchAppResources } from "@/api/apps";
+import { fetchAppResources } from "csgclaw-ui/internal/api/apps.ts";
 import {
   useWorkspaceKnowledgeBasesQuery,
   useWorkspaceMCPServersQuery,
   useWorkspaceSkillsQuery,
-} from "@/hooks/workspace/workspaceQueries";
+} from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
 
 export function useAgentCreationResourceQueries(authenticated: boolean) {
   const skills = useWorkspaceSkillsQuery();

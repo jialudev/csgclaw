@@ -7,8 +7,8 @@ import {
   WorkspaceHumanRow,
   WorkspaceThreadRow,
 } from "@/pages/WorkspacePage/components/WorkspaceRows";
-import { avatarFallbackText } from "@/shared/avatar";
-import type { IMConversation, ThreadView, TranslateFn } from "@/models/conversations";
+import { avatarFallbackText } from "csgclaw-ui/internal/shared/avatar.ts";
+import type { IMConversation, ThreadView, TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 
 const t: TranslateFn = (key, params = {}) => {
   if (key === "threadReplies") {

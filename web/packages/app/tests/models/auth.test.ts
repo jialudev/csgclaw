@@ -1,4 +1,4 @@
-import { normalizeAuthStatus, normalizeLoginResponse } from "@/models/auth";
+import { normalizeAuthStatus, normalizeLoginResponse } from "csgclaw-ui/internal/models/auth.ts";
 
 describe("auth model", () => {
   it("normalizes authenticated status without preserving secrets", () => {

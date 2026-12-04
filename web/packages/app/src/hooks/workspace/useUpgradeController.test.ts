@@ -2,13 +2,13 @@
 
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { applyUpgradeRequest, setUpgradeChannelRequest } from "@/api/upgrade";
-import type { TranslateFn } from "@/models/conversations";
-import type { UpgradeStatus } from "@/models/upgradeStatus";
-import { createTranslator } from "@/shared/i18n";
+import { applyUpgradeRequest, setUpgradeChannelRequest } from "csgclaw-ui/internal/api/upgrade.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import type { UpgradeStatus } from "csgclaw-ui/internal/models/upgradeStatus.ts";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import { scheduleUpgradePageReload, UPGRADE_PAGE_RELOAD_DELAY_MS, useUpgradeController } from "./useUpgradeController";
 
-vi.mock("@/api/upgrade", () => ({
+vi.mock("csgclaw-ui/internal/api/upgrade.ts", () => ({
   applyUpgradeRequest: vi.fn(),
   setUpgradeChannelRequest: vi.fn(),
 }));

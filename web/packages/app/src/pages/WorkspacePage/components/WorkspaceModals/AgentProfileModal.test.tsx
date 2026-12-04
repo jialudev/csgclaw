@@ -2,14 +2,14 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { AgentProfileModal } from "./AgentProfileModal";
-import { normalizeModelProviderCatalog } from "@/models/modelProviders";
-import { agentToDraft, type AgentDraft } from "@/models/agents";
-import * as directoryPicker from "@/components/business/ProfileControls/runtimeOptionDirectoryPicker";
+import { normalizeModelProviderCatalog } from "csgclaw-ui/internal/models/modelProviders.ts";
+import { agentToDraft, type AgentDraft } from "csgclaw-ui/internal/models/agents.ts";
+import * as directoryPicker from "csgclaw-ui/internal/business/ProfileControls/runtimeOptionDirectoryPicker.ts";
 import { createQueryWrapper } from "../../../../../tests/helpers/queryClient";
 
-vi.mock("@/api/skills", () => ({ fetchSkills: vi.fn().mockResolvedValue([]) }));
-vi.mock("@/api/mcp", () => ({ fetchMCPServers: vi.fn().mockResolvedValue({}) }));
-vi.mock("@/api/apps", () => ({ fetchAppResources: vi.fn().mockResolvedValue([]) }));
+vi.mock("csgclaw-ui/internal/api/skills.ts", () => ({ fetchSkills: vi.fn().mockResolvedValue([]) }));
+vi.mock("csgclaw-ui/internal/api/mcp.ts", () => ({ fetchMCPServers: vi.fn().mockResolvedValue({}) }));
+vi.mock("csgclaw-ui/internal/api/apps.ts", () => ({ fetchAppResources: vi.fn().mockResolvedValue([]) }));
 
 const labels: Record<string, string> = {
   agentDescription: "Description",

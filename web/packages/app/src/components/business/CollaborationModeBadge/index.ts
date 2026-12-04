@@ -1,1 +1,0 @@
-export { CollaborationModeBadge } from "./CollaborationModeBadge";

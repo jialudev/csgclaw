@@ -9,11 +9,11 @@ import {
   slashPickerQueryForDraft,
   useConversationController,
 } from "@/hooks/workspace/useConversationController";
-import type { IMData, LocaleCode, TranslateFn } from "@/models/conversations";
-import { WorkspacePaneTypes } from "@/models/routing";
+import type { IMData, LocaleCode, TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import { WorkspacePaneTypes } from "csgclaw-ui/internal/models/routing.ts";
 import { openCSGAuthGuardStub } from "../helpers/openCSGAuthGuard";
 
-vi.mock("@/shared/realtime/imEvents", () => ({
+vi.mock("csgclaw-ui/internal/shared/realtime/imEvents.ts", () => ({
   subscribeIMEvents: () => () => {},
 }));
 

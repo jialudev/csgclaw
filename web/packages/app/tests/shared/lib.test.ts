@@ -1,5 +1,5 @@
-import { classNames } from "@/shared/lib/classNames";
-import { toggleSelection } from "@/shared/lib/collections";
+import { classNames } from "csgclaw-ui/internal/shared/lib/classNames.ts";
+import { toggleSelection } from "csgclaw-ui/internal/shared/lib/collections.ts";
 
 describe("shared library helpers", () => {
   it("joins truthy CSS class names", () => {

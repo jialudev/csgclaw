@@ -5,8 +5,8 @@ import { WorkspaceControllerProvider } from "@/hooks/workspace";
 import { MCPDetailDialog } from "@/pages/SettingsPage/sections/MCPDetailDialog";
 import { MCPMarketPane } from "@/pages/SettingsPage/sections/MCPMarketPane";
 import { KnowledgeBaseDetailDialog } from "@/pages/SettingsPage/sections/KnowledgeBaseDetailDialog";
-import { mcpServersFromMap, type MCPProbeResult } from "@/models/mcp";
-import { createTranslator } from "@/shared/i18n";
+import { mcpServersFromMap, type MCPProbeResult } from "csgclaw-ui/internal/models/mcp.ts";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 
 const t = createTranslator("zh");
 const servers = mcpServersFromMap({

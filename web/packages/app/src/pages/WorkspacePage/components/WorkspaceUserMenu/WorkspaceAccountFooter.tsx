@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useWorkspaceDialogs } from "@/hooks/workspace";
 import type { WorkspaceSidebarProps } from "@/hooks/workspace/contracts/sidebar";
-import { latestSidebarUpdateVersion } from "@/models/upgradeStatus";
+import { latestSidebarUpdateVersion } from "csgclaw-ui/internal/models/upgradeStatus.ts";
 import { SidebarUpgradeButton } from "../SidebarUpgradeButton";
 import { WorkspaceUserMenu } from "./WorkspaceUserMenu";
 import styles from "./WorkspaceUserMenu.module.css";

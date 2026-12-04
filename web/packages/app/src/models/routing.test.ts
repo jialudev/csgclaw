@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { WorkspacePaneTypes, WorkspaceTabs, paneFromLocation, pathForPane, workspaceTabForPane } from "./routing";
+import {
+  WorkspacePaneTypes,
+  WorkspaceTabs,
+  paneFromLocation,
+  pathForPane,
+  workspaceTabForPane,
+} from "csgclaw-ui/internal/models/routing.ts";
 
 describe("workspace section routes", () => {
   it("supports the notification section without requiring a notification bot id", () => {

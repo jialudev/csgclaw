@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isToolCallMessage, type IMMessage } from "@/models/conversations";
+import { isToolCallMessage, type IMMessage } from "csgclaw-ui/internal/models/conversations.ts";
 import {
   conversationPendingQuestionCount,
   parseAgentActivity,
@@ -8,7 +8,7 @@ import {
   pendingQuestionCount,
   questionOptions,
   threadPendingQuestionCount,
-} from "./agentActivity";
+} from "csgclaw-ui/internal/models/agentActivity.ts";
 
 describe("parsePlainAgentCommand", () => {
   it("does not treat CSGClaw CLI text as a command without structured metadata", () => {

@@ -1,13 +1,13 @@
-import { RecommendationBadge } from "@/components/business/RecommendationBadge";
+import { RecommendationBadge } from "csgclaw-ui/business/RecommendationBadge";
 import { LoaderCircle, LogIn, Plus, RefreshCw } from "lucide-react";
 import { InlineError, Button, Tooltip } from "@/components/ui";
-import { ResourceList, ResourceListCard } from "@/components/business/ResourceListCard";
-import { SidebarMcpIcon } from "@/components/business/Icons";
+import { ResourceList, ResourceListCard } from "csgclaw-ui/business/ResourceListCard";
+import { SidebarMcpIcon } from "csgclaw-ui/business/Icons";
 import { useWorkspaceControllerContext } from "@/hooks/workspace";
-import { ResourceFeaturedIcon, ResourceSearchField } from "@/components/business/HubDetailPane";
+import { ResourceFeaturedIcon, ResourceSearchField } from "csgclaw-ui/business/HubDetailPane";
 import accountSectionStyles from "./AccountSection.module.css";
 import resourceSettingsStyles from "./ResourceSettings.module.css";
-import { isRemoteMCPInstalled, type MCPServer } from "@/models/mcp";
+import { isRemoteMCPInstalled, type MCPServer } from "csgclaw-ui/internal/models/mcp.ts";
 
 type MCPHub = NonNullable<ReturnType<typeof useWorkspaceControllerContext>["hubViewProps"]>["hub"];
 

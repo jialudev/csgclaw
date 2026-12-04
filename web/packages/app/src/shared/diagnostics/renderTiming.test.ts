@@ -1,8 +1,13 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { reportDiagnosticTiming } from "@/api/diagnostics";
-import { observeDiagnosticRender, trackDiagnosticSubmission } from "./renderTiming";
-vi.mock("@/api/diagnostics", () => ({ reportDiagnosticTiming: vi.fn().mockResolvedValue(undefined) }));
+import { reportDiagnosticTiming } from "csgclaw-ui/internal/api/diagnostics.ts";
+import {
+  observeDiagnosticRender,
+  trackDiagnosticSubmission,
+} from "csgclaw-ui/internal/shared/diagnostics/renderTiming.ts";
+vi.mock("csgclaw-ui/internal/api/diagnostics.ts", () => ({
+  reportDiagnosticTiming: vi.fn().mockResolvedValue(undefined),
+}));
 afterEach(() => {
   window.dispatchEvent(new Event("pagehide"));
   vi.restoreAllMocks();

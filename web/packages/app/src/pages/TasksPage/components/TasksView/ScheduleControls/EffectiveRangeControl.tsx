@@ -1,8 +1,8 @@
 import { CalendarRange, Check, ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { PopoverContent, PopoverRoot, PopoverTrigger } from "@/components/ui";
-import type { TranslateFn } from "@/models/conversations";
-import { classNames } from "@/shared/lib/classNames";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import { classNames } from "csgclaw-ui/internal/shared/lib/classNames.ts";
 import { CalendarMonth } from "./CalendarMonth";
 import { compactRange, displayDate } from "./calendarUtils";
 import styles from "./ScheduleControls.module.css";

@@ -35,11 +35,17 @@ describe("shared UI and page ownership", () => {
     expect(report(violations)).toBe("");
   });
 
-  it("keeps shared business components and hooks independent of page-owned modules", () => {
-    const violations = dependencies.filter(
+  it("keeps primitives independent of business components and services", () => {
+    const violations = libraryDependencies.filter(
       ({ source, target }) =>
-        (source.startsWith("components/business/") || source.startsWith("hooks/")) && pageOwner(target),
+        (source.startsWith("components/") || source.startsWith("lib/")) &&
+        /^(business|api|hooks|models|shared)\//.test(target),
     );
+    expect(report(violations)).toBe("");
+  });
+
+  it("keeps shared hooks independent of page-owned modules", () => {
+    const violations = dependencies.filter(({ source, target }) => source.startsWith("hooks/") && pageOwner(target));
     expect(report(violations)).toBe("");
   });
 

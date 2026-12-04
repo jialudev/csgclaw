@@ -2,8 +2,8 @@
 
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { AgentLike } from "@/models/agents";
-import type { IMUser, TranslateFn } from "@/models/conversations";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
+import type { IMUser, TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 import { useProfilePreviewController } from "./useProfilePreviewController";
 
 const t: TranslateFn = (key) => key;

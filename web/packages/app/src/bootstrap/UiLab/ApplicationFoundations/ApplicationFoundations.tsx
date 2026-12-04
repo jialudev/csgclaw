@@ -14,7 +14,7 @@ import { EmptyDemo } from "./EmptyDemo";
 import { CodeDemo } from "./CodeDemo";
 import { UploadDemo } from "./UploadDemo";
 import { MessagingDemo } from "./MessagingDemo";
-import type { ResolvedThemeMode } from "@/shared/theme/theme";
+import type { ResolvedThemeMode } from "csgclaw-ui/internal/shared/theme/theme.ts";
 import { useLabTranslation } from "../LabLocale";
 import { AlertNotificationDemos } from "./AlertNotificationDemos";
 import inventory from "./figmaInventory.json";

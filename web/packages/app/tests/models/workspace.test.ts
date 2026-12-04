@@ -1,4 +1,8 @@
-import { firstWorkspaceFilePath, hasWorkspaceFilePath, workspaceAncestorDirs } from "@/models/workspace";
+import {
+  firstWorkspaceFilePath,
+  hasWorkspaceFilePath,
+  workspaceAncestorDirs,
+} from "csgclaw-ui/internal/models/workspace.ts";
 
 describe("workspace helpers", () => {
   it("derives ancestor directories from workspace paths", () => {

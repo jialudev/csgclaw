@@ -2,7 +2,7 @@
   "name": "csgclaw-ui",
   "version": "0.2.1",
   "type": "module",
-  "description": "CSGClaw React UI primitives, styles, and theme tokens.",
+  "description": "CSGClaw React components, business views, styles, and theme tokens.",
   "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://github.com/OpenCSGs/csgclaw",
   "keywords": [
@@ -14,7 +14,10 @@
   "files": [
     "dist",
     "src",
-    "NOTICE"
+    "NOTICE",
+    "assets",
+    "vite-assets.mjs",
+    "vite-assets.d.mts"
   ],
   "sideEffects": [
     "**/*.css"
@@ -34,28 +37,90 @@
     },
     "./testing/*": {
       "csgclaw-source": "./src/components/*"
+    },
+    "./business": {
+      "csgclaw-source": "./src/business/all.ts",
+      "types": "./dist/types/business/all.d.ts",
+      "default": "./dist/business/all.js"
+    },
+    "./business/*": {
+      "csgclaw-source": "./src/business/*/index.ts",
+      "types": "./dist/types/business/*/index.d.ts",
+      "default": "./dist/business/*.js"
+    },
+    "./business.css": {
+      "csgclaw-source": "./src/businessStyles.css",
+      "types": "./src/styles.css.d.ts",
+      "default": "./dist/business/business.css"
+    },
+    "./business-tokens.css": {
+      "types": "./src/styles.css.d.ts",
+      "csgclaw-source": "./src/businessTokens.css",
+      "default": "./src/businessTokens.css"
+    },
+    "./internal/*.ts": {
+      "csgclaw-source": "./src/*.ts"
+    },
+    "./internal/*.tsx": {
+      "csgclaw-source": "./src/*.tsx"
+    },
+    "./internal/*.css": {
+      "csgclaw-source": "./src/*.css"
+    },
+    "./vite": {
+      "types": "./vite-assets.d.mts",
+      "default": "./vite-assets.mjs"
     }
   },
   "scripts": {
-    "build": "vite build && tsc",
+    "build": "vite build && vite build --mode business && tsc",
     "typecheck": "tsc --noEmit --emitDeclarationOnly false",
     "prepack": "pnpm build"
   },
   "peerDependencies": {
+    "@tanstack/react-query": "~5.100.10",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "react-router-dom": "~7.15.1"
   },
   "dependencies": {
+    "@codemirror/commands": "^6.10.4",
+    "@codemirror/lang-html": "^6.4.12",
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/language": "^6.12.4",
+    "@codemirror/lint": "^6.9.7",
+    "@codemirror/state": "^6.7.1",
+    "@codemirror/view": "^6.43.6",
+    "@lezer/highlight": "^1.2.3",
+    "@shikijs/core": "~4.4.3",
+    "@shikijs/engine-javascript": "~4.4.3",
+    "@shikijs/langs": "~4.4.3",
+    "@shikijs/themes": "~4.4.3",
+    "dompurify": "~3.4.3",
+    "jschardet": "~3.1.4",
+    "jszip": "~3.10.1",
     "lucide-react": "~1.16.0",
-    "radix-ui": "~1.6.1"
+    "mammoth": "~1.12.2",
+    "marked": "~18.0.3",
+    "mermaid": "~11.15.0",
+    "pdfjs-dist": "5.4.296",
+    "pptx-preview": "1.0.7",
+    "qrcode.react": "4.2.0",
+    "radix-ui": "~1.6.1",
+    "react-pdf": "~10.5.0",
+    "xlsx": "0.18.5"
   },
   "devDependencies": {
-    "react": "~19.2.6",
-    "react-dom": "~19.2.6",
+    "@tailwindcss/vite": "~4.3.0",
+    "@tanstack/react-query": "~5.100.10",
+    "@types/node": "~24.12.4",
     "@types/react": "~19.2.14",
     "@types/react-dom": "~19.2.3",
-    "@types/node": "~24.12.4",
     "@vitejs/plugin-react": "~6.0.2",
+    "react": "~19.2.6",
+    "react-dom": "~19.2.6",
+    "react-router-dom": "~7.15.1",
+    "tailwindcss": "~4.3.0",
     "typescript": "~6.0.3",
     "vite": "~8.0.13"
   },
@@ -68,5 +133,13 @@
     "type": "git",
     "url": "git+https://github.com/OpenCSGs/csgclaw.git",
     "directory": "web/packages/csgclaw-ui"
+  },
+  "peerDependenciesMeta": {
+    "@tanstack/react-query": {
+      "optional": true
+    },
+    "react-router-dom": {
+      "optional": true
+    }
   }
 }

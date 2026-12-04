@@ -1,1 +1,0 @@
-export { TemplateProfilePanel } from "./TemplateProfilePanel";

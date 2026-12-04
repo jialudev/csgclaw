@@ -16,10 +16,10 @@ import {
   isLocalBuildVersion,
   upgradeErrorMessage,
   upgradeStatusLabel,
-} from "@/models/upgradeStatus";
-import type { UpgradePhase, UpgradeStatus } from "@/models/upgradeStatus";
-import type { TranslateFn } from "@/models/conversations";
-import { getDesktopBridge } from "@/shared/platform/desktopBridge";
+} from "csgclaw-ui/internal/models/upgradeStatus.ts";
+import type { UpgradePhase, UpgradeStatus } from "csgclaw-ui/internal/models/upgradeStatus.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import { getDesktopBridge } from "csgclaw-ui/internal/shared/platform/desktopBridge.ts";
 
 export type UpgradeModalProps = {
   appVersion?: string;

@@ -1,13 +1,13 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { createTranslator } from "@/shared/i18n";
-import { fetchCloudAgentTemplate, fetchRelayCatalog } from "@/api/relay";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
+import { fetchCloudAgentTemplate, fetchRelayCatalog } from "csgclaw-ui/internal/api/relay.ts";
 import { createQueryWrapper } from "../../../../../tests/helpers/queryClient";
 import { cloudAgentFixture } from "../../../../../tests/helpers/cloudAgentFixture";
 import { AgentPlaza, AgentPlazaMetadata, CloudAgentDetail } from "./AgentPlaza";
 
-vi.mock("@/api/relay", () => ({ fetchCloudAgentTemplate: vi.fn(), fetchRelayCatalog: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/relay.ts", () => ({ fetchCloudAgentTemplate: vi.fn(), fetchRelayCatalog: vi.fn() }));
 
 it("passes the authorized template repository to the shared profile renderer", async () => {
   vi.mocked(fetchCloudAgentTemplate).mockResolvedValue({ repo_path: "alice/writing-template" });

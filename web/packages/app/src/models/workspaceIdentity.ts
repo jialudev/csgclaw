@@ -1,8 +1,12 @@
-import { agentMatchesUser, isDirectConversation, resolveConversationUser } from "./conversations";
-import { resolveAgentChannelUserID } from "./agents";
-import { MANAGER_AGENT_ID, MANAGER_PARTICIPANT_ID } from "@/shared/constants/agents";
-import type { AgentLike } from "./agents";
-import type { IMConversation, IMData, IMUser } from "./conversations";
+import {
+  agentMatchesUser,
+  isDirectConversation,
+  resolveConversationUser,
+} from "csgclaw-ui/internal/models/conversations.ts";
+import { resolveAgentChannelUserID } from "csgclaw-ui/internal/models/agents.ts";
+import { MANAGER_AGENT_ID, MANAGER_PARTICIPANT_ID } from "csgclaw-ui/internal/shared/constants/agents.ts";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
+import type { IMConversation, IMData, IMUser } from "csgclaw-ui/internal/models/conversations.ts";
 
 function isBootstrapAdminUser(user: IMUser | null | undefined) {
   return user?.id === "u-admin" || String(user?.name ?? "").toLowerCase() === "admin";

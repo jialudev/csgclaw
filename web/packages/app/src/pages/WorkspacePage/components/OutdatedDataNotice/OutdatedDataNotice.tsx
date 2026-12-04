@@ -1,7 +1,10 @@
-import { dismissOutdatedDataNotice } from "@/api/app";
-import { useWorkspaceBootstrapConfigQuery, workspaceQueryKeys } from "@/hooks/workspace/workspaceQueries";
-import type { RuntimeBootstrapConfig } from "@/models/agents";
-import type { TranslateFn } from "@/models/conversations";
+import { dismissOutdatedDataNotice } from "csgclaw-ui/internal/api/app.ts";
+import {
+  useWorkspaceBootstrapConfigQuery,
+  workspaceQueryKeys,
+} from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
+import type { RuntimeBootstrapConfig } from "csgclaw-ui/internal/models/agents.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 import { useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, X } from "lucide-react";
 import { useState } from "react";

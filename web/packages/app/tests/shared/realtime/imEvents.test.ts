@@ -1,6 +1,9 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { runInNewContext } from "node:vm";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { resolveIMEventsEndpoint } from "@/shared/realtime/imEvents";
+import { resolveIMEventsEndpoint } from "csgclaw-ui/internal/shared/realtime/imEvents.ts";
 
 type SharedWorkerTestGlobal = typeof self & {
   onconnect?: (event: MessageEvent) => void;
@@ -27,7 +30,7 @@ describe("SSE SharedWorker", () => {
     vi.resetModules();
   });
 
-  it("waits for an absolute endpoint and reconnects after the last port closes", async () => {
+  it("waits for an absolute endpoint and reconnects after the last port closes", () => {
     const sources: EventSourceMock[] = [];
 
     class EventSourceMock {
@@ -47,8 +50,8 @@ describe("SSE SharedWorker", () => {
       }
     }
 
-    vi.stubGlobal("EventSource", EventSourceMock);
-    await import("@/shared/realtime/sseSharedWorker");
+    const script = readFileSync(resolve("../csgclaw-ui/assets/sse-shared-worker.js"), "utf8");
+    runInNewContext(script, { self: workerGlobal, EventSource: EventSourceMock, setTimeout, clearTimeout });
 
     const connect = workerGlobal.onconnect;
     expect(connect).toBeTypeOf("function");

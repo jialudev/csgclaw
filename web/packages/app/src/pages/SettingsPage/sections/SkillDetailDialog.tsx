@@ -15,17 +15,17 @@ import {
   Switch,
 } from "@/components/ui";
 import { useWorkspaceControllerContext } from "@/hooks/workspace";
-import { writeTextToClipboard } from "@/shared/lib/clipboard";
+import { writeTextToClipboard } from "csgclaw-ui/internal/shared/lib/clipboard.ts";
 import { SkillSourceDetails } from "./SkillSourceDetails";
-import { skillDirectory, skillLibraryVersion, skillVersionLabel } from "@/models/skillLibrary";
-import { isReadonlySkill, SKILL_SOURCE_MARKET } from "@/models/skillhub";
-import { SkillDetailFiles } from "@/components/business/SkillDetailFiles";
+import { skillDirectory, skillLibraryVersion, skillVersionLabel } from "csgclaw-ui/internal/models/skillLibrary.ts";
+import { isReadonlySkill, SKILL_SOURCE_MARKET } from "csgclaw-ui/internal/models/skillhub.ts";
+import { SkillDetailFiles } from "csgclaw-ui/business/SkillDetailFiles";
 import styles from "./SkillDetailDialog.module.css";
 import resourceSettingsStyles from "./ResourceSettings.module.css";
-import type { SkillSummary } from "@/models/skillhub";
-import type { TranslateFn } from "@/models/conversations";
-import type { SkillUpdateInfo, SkillUpdateMode } from "@/models/skillUpdates";
-import { VersionLine } from "@/components/business/SkillUpdateDialog";
+import type { SkillSummary } from "csgclaw-ui/internal/models/skillhub.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import type { SkillUpdateInfo, SkillUpdateMode } from "csgclaw-ui/internal/models/skillUpdates.ts";
+import { VersionLine } from "csgclaw-ui/business/SkillUpdateDialog";
 
 export type SkillDetailTarget = {
   skill: SkillSummary;

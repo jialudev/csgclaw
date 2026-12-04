@@ -1,4 +1,4 @@
-import { desktopUpdateStatus } from "@/shared/platform/updatePort";
+import { desktopUpdateStatus } from "csgclaw-ui/internal/shared/platform/updatePort.ts";
 
 describe("desktop update status", () => {
   it("shows the update action as soon as the native updater finds a release", () => {

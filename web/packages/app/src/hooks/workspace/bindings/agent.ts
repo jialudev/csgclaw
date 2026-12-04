@@ -1,4 +1,4 @@
-import type { IMConversation } from "@/models/conversations";
+import type { IMConversation } from "csgclaw-ui/internal/models/conversations.ts";
 import type { AgentDetailSidePanelProps } from "../types";
 import type { useAgentController } from "../useAgentController";
 

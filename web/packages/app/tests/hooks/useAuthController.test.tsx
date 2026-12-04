@@ -1,20 +1,25 @@
 import { type ReactNode } from "react";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { beginAuthLogin, fetchAuthStatus, logoutAuth } from "@/api/auth";
+import { beginAuthLogin, fetchAuthStatus, logoutAuth } from "csgclaw-ui/internal/api/auth.ts";
 import { useAuthController } from "@/hooks/workspace/useAuthController";
-import type { TranslateFn } from "@/models/conversations";
-import { authEnvironmentDraftFromPreset } from "@/models/authEnvironment";
-import { normalizeAuthStatus } from "@/models/auth";
-import { fetchHubTemplates } from "@/api/hub";
-import { fetchRelayCatalog } from "@/api/relay";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import { authEnvironmentDraftFromPreset } from "csgclaw-ui/internal/models/authEnvironment.ts";
+import { normalizeAuthStatus } from "csgclaw-ui/internal/models/auth.ts";
+import { fetchHubTemplates } from "csgclaw-ui/internal/api/hub.ts";
+import { fetchRelayCatalog } from "csgclaw-ui/internal/api/relay.ts";
 import { cloudAgentFixture } from "../helpers/cloudAgentFixture";
 import { createQueryWrapper } from "../helpers/queryClient";
-import { useWorkspaceHubTemplatesQuery, workspaceQueryKeys } from "@/hooks/workspace/workspaceQueries";
-import { useCloudAgentCatalog } from "@/hooks/workspace/useCloudAgentCatalog";
+import {
+  useWorkspaceHubTemplatesQuery,
+  workspaceQueryKeys,
+} from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
+import { useCloudAgentCatalog } from "csgclaw-ui/internal/hooks/workspace/useCloudAgentCatalog.ts";
 
-vi.mock("@/api/auth", async () => {
-  const actual = await vi.importActual<typeof import("@/api/auth")>("@/api/auth");
+vi.mock("csgclaw-ui/internal/api/auth.ts", async () => {
+  const actual = await vi.importActual<typeof import("csgclaw-ui/internal/api/auth.ts")>(
+    "csgclaw-ui/internal/api/auth.ts",
+  );
   return {
     ...actual,
     beginAuthLogin: vi.fn(),
@@ -23,11 +28,11 @@ vi.mock("@/api/auth", async () => {
   };
 });
 
-vi.mock("@/api/hub", async (original) => ({
-  ...(await original<typeof import("@/api/hub")>()),
+vi.mock("csgclaw-ui/internal/api/hub.ts", async (original) => ({
+  ...(await original<typeof import("csgclaw-ui/internal/api/hub.ts")>()),
   fetchHubTemplates: vi.fn(),
 }));
-vi.mock("@/api/relay", () => ({ fetchRelayCatalog: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/relay.ts", () => ({ fetchRelayCatalog: vi.fn() }));
 
 const loginPendingStorageKey = "csgclaw.auth.loginPending";
 

@@ -1,7 +1,6 @@
 import { InlineError, TextInput, Field, Button, Select } from "@/components/ui";
 import { useWorkspaceControllerContext } from "@/hooks/workspace";
-import { AgentRuntimeSection } from "@/components/business/AgentRuntimeSection";
-import { useAgentRuntimes } from "@/components/business/AgentRuntimeSection/useAgentRuntimes";
+import { AgentRuntimeSection, useAgentRuntimes } from "csgclaw-ui/business/AgentRuntimeSection";
 import { configTemplateOptions } from "@/models/configSettings";
 import { SettingsRow } from "./SettingsRow";
 import styles from "../SettingsPage.module.css";

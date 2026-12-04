@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { EnvKeyValueEditor } from "@/components/business/ProfileControls";
-import type { EnvKeyValueRow } from "@/components/business/ProfileControls";
+import { EnvKeyValueEditor } from "csgclaw-ui/business/ProfileControls";
+import type { EnvKeyValueRow } from "csgclaw-ui/business/ProfileControls";
 
 const labels: Record<string, string> = {
   profileEnv: "Environment variables",

@@ -1,8 +1,8 @@
 import { act, renderHook } from "@testing-library/react";
-import { buildUsersById, type IMServerEvent, type TranslateFn } from "@/models/conversations";
+import { buildUsersById, type IMServerEvent, type TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 import { buildTurnNotificationTag, TurnNotificationModes, type TurnNotificationMode } from "@/models/turnNotifications";
 import { useAgentTurnNotifications } from "@/hooks/workspace/useAgentTurnNotifications";
-import type { DesktopBridge } from "@/shared/platform/desktopBridge";
+import type { DesktopBridge } from "csgclaw-ui/internal/shared/platform/desktopBridge.ts";
 
 type NotificationRecord = {
   body: string;

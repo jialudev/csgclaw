@@ -1,8 +1,8 @@
-import { apiErrorCode, errorMessage } from "@/api/client";
+import { apiErrorCode, errorMessage } from "csgclaw-ui/internal/api/client.ts";
 import { useRef, useState } from "react";
-import { createModelProvider, type ModelProviderPayload } from "@/api/modelProviders";
-import type { ModelProvider, ModelProviderCatalog } from "@/models/modelProviders";
-import type { LocaleCode, TranslateFn } from "@/models/conversations";
+import { createModelProvider, type ModelProviderPayload } from "csgclaw-ui/internal/api/modelProviders.ts";
+import type { ModelProvider, ModelProviderCatalog } from "csgclaw-ui/internal/models/modelProviders.ts";
+import type { LocaleCode, TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 
 export type ModelProviderCreationOptions = {
   preset?: string;

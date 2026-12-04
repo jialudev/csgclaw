@@ -1,6 +1,10 @@
-import { composerFileReferences, serializeComposerSegments, type ComposerSegment } from "@/models/composer";
+import {
+  composerFileReferences,
+  serializeComposerSegments,
+  type ComposerSegment,
+} from "csgclaw-ui/internal/models/composer.ts";
 
-import { isComposerFileReference, type ComposerFileReference } from "@/models/fileReferences";
+import { isComposerFileReference, type ComposerFileReference } from "csgclaw-ui/internal/models/fileReferences.ts";
 
 export type TaskPromptMention = { start: number; end: number } & (
   | { userId: string; userName: string }

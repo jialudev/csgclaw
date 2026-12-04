@@ -1,7 +1,10 @@
-import { fetchAgentSkillBatch, fetchAgentMCPBatch } from "@/api/agentResources";
-import type { AgentMCPServersView } from "@/api/agents";
-import { mcpServersFromMap, mcpManagedKnowledgeBaseSource } from "@/models/mcp";
-vi.mock("@/api/agentResources", () => ({ fetchAgentSkillBatch: vi.fn(), fetchAgentMCPBatch: vi.fn() }));
+import { fetchAgentSkillBatch, fetchAgentMCPBatch } from "csgclaw-ui/internal/api/agentResources.ts";
+import type { AgentMCPServersView } from "csgclaw-ui/internal/api/agents.ts";
+import { mcpServersFromMap, mcpManagedKnowledgeBaseSource } from "csgclaw-ui/internal/models/mcp.ts";
+vi.mock("csgclaw-ui/internal/api/agentResources.ts", () => ({
+  fetchAgentSkillBatch: vi.fn(),
+  fetchAgentMCPBatch: vi.fn(),
+}));
 function setMCPView(view: AgentMCPServersView) {
   vi.mocked(fetchAgentMCPServers).mockResolvedValue(view);
   const items = mcpServersFromMap(view.servers);
@@ -43,30 +46,35 @@ import {
   setAgentResourceEnabled,
   startFeishuRegistrationRequest,
   updateAgentRequest,
-} from "@/api/agents";
-import { createUserRequest } from "@/api/im";
-import { publishAgentTemplateRequest, publishHubTemplateToCommunityRequest } from "@/api/hub";
-import { fetchAgentMCPServerSourceStatus } from "@/api/mcp";
+} from "csgclaw-ui/internal/api/agents.ts";
+import { createUserRequest } from "csgclaw-ui/internal/api/im.ts";
+import { publishAgentTemplateRequest, publishHubTemplateToCommunityRequest } from "csgclaw-ui/internal/api/hub.ts";
+import { fetchAgentMCPServerSourceStatus } from "csgclaw-ui/internal/api/mcp.ts";
 import { patchCsgclawUserRequest } from "@/api/participants";
-import { fetchSkills } from "@/api/skills";
+import { fetchSkills } from "csgclaw-ui/internal/api/skills.ts";
 import { openCSGAuthGuardStub } from "../../../tests/helpers/openCSGAuthGuard";
 import { useOpenCSGAuthGuard, type OpenCSGAuthGuard } from "@/hooks/workspace/useOpenCSGAuthGuard";
-import { emptyAuthStatus } from "@/models/auth";
-import { createTeamRequest, deleteTeamRequest, fetchTeams, updateTeamRequest } from "@/api/tasks";
+import { emptyAuthStatus } from "csgclaw-ui/internal/models/auth.ts";
+import { createTeamRequest, deleteTeamRequest, fetchTeams, updateTeamRequest } from "csgclaw-ui/internal/api/tasks.ts";
 import { useAgentController } from "./useAgentController";
 import { creationDraftKey } from "./creationDrafts";
 import type { UseAgentControllerArgs } from "@/hooks/workspace/types";
-import { WorkspacePaneTypes } from "@/models/routing";
-import type { WorkspacePane } from "@/models/routing";
-import type { AgentLike, AgentProfileLike, AgentTemplateLike, RuntimeBootstrapConfig } from "@/models/agents";
-import type { IMConversation, IMData, TranslateFn } from "@/models/conversations";
-import { normalizeModelProviderCatalog } from "@/models/modelProviders";
-import type { ModelProviderCatalog } from "@/models/modelProviders";
-import type { WorkspaceTeam } from "@/models/tasks";
-import type { ApiError } from "@/api/client";
-import { AGENT_AVATAR_OPTIONS } from "@/shared/avatarOptions";
-import { ACTION_REBUILD_MANAGER } from "@/shared/constants/messages";
-import { createTranslator } from "@/shared/i18n";
+import { WorkspacePaneTypes } from "csgclaw-ui/internal/models/routing.ts";
+import type { WorkspacePane } from "csgclaw-ui/internal/models/routing.ts";
+import type {
+  AgentLike,
+  AgentProfileLike,
+  AgentTemplateLike,
+  RuntimeBootstrapConfig,
+} from "csgclaw-ui/internal/models/agents.ts";
+import type { IMConversation, IMData, TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import { normalizeModelProviderCatalog } from "csgclaw-ui/internal/models/modelProviders.ts";
+import type { ModelProviderCatalog } from "csgclaw-ui/internal/models/modelProviders.ts";
+import type { WorkspaceTeam } from "csgclaw-ui/internal/models/tasks.ts";
+import type { ApiError } from "csgclaw-ui/internal/api/client.ts";
+import { AGENT_AVATAR_OPTIONS } from "csgclaw-ui/internal/shared/avatarOptions.ts";
+import { ACTION_REBUILD_MANAGER } from "csgclaw-ui/internal/shared/constants/messages.ts";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 
 const navigationBlockerMock = vi.hoisted(() => ({
   current: {
@@ -84,8 +92,10 @@ vi.mock("react-router-dom", async () => {
   };
 });
 
-vi.mock("@/api/tasks", async () => {
-  const actual = await vi.importActual<typeof import("@/api/tasks")>("@/api/tasks");
+vi.mock("csgclaw-ui/internal/api/tasks.ts", async () => {
+  const actual = await vi.importActual<typeof import("csgclaw-ui/internal/api/tasks.ts")>(
+    "csgclaw-ui/internal/api/tasks.ts",
+  );
   return {
     ...actual,
     createTeamRequest: vi.fn(),
@@ -95,8 +105,10 @@ vi.mock("@/api/tasks", async () => {
   };
 });
 
-vi.mock("@/api/agents", async () => {
-  const actual = await vi.importActual<typeof import("@/api/agents")>("@/api/agents");
+vi.mock("csgclaw-ui/internal/api/agents.ts", async () => {
+  const actual = await vi.importActual<typeof import("csgclaw-ui/internal/api/agents.ts")>(
+    "csgclaw-ui/internal/api/agents.ts",
+  );
   return {
     ...actual,
     batchAddAgentMCPServersRequest: vi.fn(),
@@ -136,24 +148,28 @@ vi.mock("@/api/participants", async () => {
   };
 });
 
-vi.mock("@/api/skills", async () => {
-  const actual = await vi.importActual<typeof import("@/api/skills")>("@/api/skills");
+vi.mock("csgclaw-ui/internal/api/skills.ts", async () => {
+  const actual = await vi.importActual<typeof import("csgclaw-ui/internal/api/skills.ts")>(
+    "csgclaw-ui/internal/api/skills.ts",
+  );
   return {
     ...actual,
     fetchSkills: vi.fn(),
   };
 });
 
-vi.mock("@/api/im", async () => {
-  const actual = await vi.importActual<typeof import("@/api/im")>("@/api/im");
+vi.mock("csgclaw-ui/internal/api/im.ts", async () => {
+  const actual = await vi.importActual<typeof import("csgclaw-ui/internal/api/im.ts")>("csgclaw-ui/internal/api/im.ts");
   return {
     ...actual,
     createUserRequest: vi.fn(),
   };
 });
 
-vi.mock("@/api/hub", async () => {
-  const actual = await vi.importActual<typeof import("@/api/hub")>("@/api/hub");
+vi.mock("csgclaw-ui/internal/api/hub.ts", async () => {
+  const actual = await vi.importActual<typeof import("csgclaw-ui/internal/api/hub.ts")>(
+    "csgclaw-ui/internal/api/hub.ts",
+  );
   return {
     ...actual,
     publishAgentTemplateRequest: vi.fn(),
@@ -161,8 +177,10 @@ vi.mock("@/api/hub", async () => {
   };
 });
 
-vi.mock("@/api/mcp", async () => {
-  const actual = await vi.importActual<typeof import("@/api/mcp")>("@/api/mcp");
+vi.mock("csgclaw-ui/internal/api/mcp.ts", async () => {
+  const actual = await vi.importActual<typeof import("csgclaw-ui/internal/api/mcp.ts")>(
+    "csgclaw-ui/internal/api/mcp.ts",
+  );
   return {
     ...actual,
     fetchAgentMCPServerSourceStatus: vi.fn(),

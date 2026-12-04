@@ -4,7 +4,7 @@ import {
   openWorkspaceDialog,
   profileDialogSearch,
   settingsDialogSearch,
-} from "@/models/workspaceDialogs";
+} from "csgclaw-ui/internal/models/workspaceDialogs.ts";
 
 describe("workspace dialog URLs", () => {
   it("preserves the underlying agent tab and task view while opening and closing Settings", () => {

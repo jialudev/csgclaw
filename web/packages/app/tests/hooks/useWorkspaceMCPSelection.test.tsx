@@ -1,13 +1,17 @@
 import type { ReactNode } from "react";
 import { act, renderHook } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createMCPServerRequest, installRemoteMCPServerRequest, updateMCPServerRequest } from "@/api/mcp";
+import {
+  createMCPServerRequest,
+  installRemoteMCPServerRequest,
+  updateMCPServerRequest,
+} from "csgclaw-ui/internal/api/mcp.ts";
 import { useWorkspaceMCPSelection } from "@/hooks/workspace/useWorkspaceMCPSelection";
-import { workspaceQueryKeys } from "@/hooks/workspace/workspaceQueries";
+import { workspaceQueryKeys } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
 import { openCSGAuthGuardStub } from "../helpers/openCSGAuthGuard";
 
-vi.mock("@/api/mcp", async () => ({
-  ...(await vi.importActual<typeof import("@/api/mcp")>("@/api/mcp")),
+vi.mock("csgclaw-ui/internal/api/mcp.ts", async () => ({
+  ...(await vi.importActual<typeof import("csgclaw-ui/internal/api/mcp.ts")>("csgclaw-ui/internal/api/mcp.ts")),
   createMCPServerRequest: vi.fn(),
   installRemoteMCPServerRequest: vi.fn(),
   updateMCPServerRequest: vi.fn(),

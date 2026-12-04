@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { TaskConversationList } from "@/components/business/TaskConversationList";
-import { useArchiveConfirmation } from "@/hooks/workspace/useArchiveConfirmation";
-import { useTaskConversationPages } from "@/hooks/workspace/useTaskConversationPages";
+import { TaskConversationList } from "csgclaw-ui/business/TaskConversationList";
+import { useArchiveConfirmation } from "csgclaw-ui/internal/hooks/workspace/useArchiveConfirmation.ts";
+import { useTaskConversationPages } from "csgclaw-ui/internal/hooks/workspace/useTaskConversationPages.ts";
 import { SegmentedControl, Switch } from "@/components/ui";
 import { useWorkspaceControllerContext } from "@/hooks/workspace";
 import { ArchivedAgents } from "./ArchivedAgents";

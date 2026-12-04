@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useRelayPublication } from "./useRelayPublication";
+import { useRelayPublication } from "csgclaw-ui/internal/hooks/workspace/useRelayPublication.ts";
 import { useAgentResourceLists } from "./useAgentResourceLists";
 import { useAgentResourceEnablement } from "./useAgentResourceEnablement";
 import { useBlocker } from "react-router-dom";
 import { confirmWithFocusRecovery } from "@/shared/platform/confirm";
-import { apiErrorBillingURL, apiErrorCode, errorMessage as apiErrorMessage } from "@/api/client";
-import { loginCLIProxyProviderRequest } from "@/api/cliproxy";
+import { apiErrorBillingURL, apiErrorCode, errorMessage as apiErrorMessage } from "csgclaw-ui/internal/api/client.ts";
+import { loginCLIProxyProviderRequest } from "csgclaw-ui/internal/api/cliproxy.ts";
 import {
   batchAddAgentMCPServersRequest,
   batchDeleteAgentMCPServersRequest,
@@ -32,28 +32,28 @@ import {
   setAgentResourceEnabled,
   startFeishuRegistrationRequest,
   updateAgentRequest,
-} from "@/api/agents";
-import { fetchAgentMCPServerSourceStatus, syncAgentMCPServerSource } from "@/api/mcp";
-import { installAgentRuntime, type AgentRuntimeInstallation } from "@/api/agentRuntimes";
+} from "csgclaw-ui/internal/api/agents.ts";
+import { fetchAgentMCPServerSourceStatus, syncAgentMCPServerSource } from "csgclaw-ui/internal/api/mcp.ts";
+import { installAgentRuntime, type AgentRuntimeInstallation } from "csgclaw-ui/internal/api/agentRuntimes.ts";
 import type {
   AgentSkillInstallOptions,
   AgentUpdatePayload,
   FeishuRegistration,
   FeishuRegistrationFinalizeResult,
   FetchAgentsOptions,
-} from "@/api/agents";
+} from "csgclaw-ui/internal/api/agents.ts";
 import { patchCsgclawUserRequest } from "@/api/participants";
 import {
   publishAgentTemplateRequest,
   publishHubTemplateToCommunityRequest,
   type AgentTemplatePublishTarget,
-} from "@/api/hub";
-import type { HubTemplate } from "@/models/hubWorkspace";
-import { createUserRequest, joinAgentToRoomRequest } from "@/api/im";
+} from "csgclaw-ui/internal/api/hub.ts";
+import type { HubTemplate } from "csgclaw-ui/internal/models/hubWorkspace.ts";
+import { createUserRequest, joinAgentToRoomRequest } from "csgclaw-ui/internal/api/im.ts";
 import { applyAgentCreationResources, reconcileCreatedAgentRuntime } from "@/api/agentCreation";
 import type { AgentCreationResources } from "@/models/agentCreation";
-import { createTeamRequest, deleteTeamRequest, fetchTeams, updateTeamRequest } from "@/api/tasks";
-import type { CreateTeamPayload } from "@/api/tasks";
+import { createTeamRequest, deleteTeamRequest, fetchTeams, updateTeamRequest } from "csgclaw-ui/internal/api/tasks.ts";
+import type { CreateTeamPayload } from "csgclaw-ui/internal/api/tasks.ts";
 import {
   BOT_CREATE_KIND_NOTIFICATION,
   BOT_CREATE_KIND_WORKER,
@@ -64,11 +64,14 @@ import {
   MANAGER_AGENT_ID,
   MANAGER_AGENT_ROLE,
   WORKER_AGENT_ROLE,
-} from "@/shared/constants/agents";
-import { ACTION_REBUILD_MANAGER } from "@/shared/constants/messages";
-import { selectUnusedAgentAvatar } from "@/shared/avatarOptions";
-import { AGENT_CREATION_WARNINGS_STORAGE_KEY, FEISHU_REGISTRATIONS_STORAGE_KEY } from "@/shared/storage/keys";
-import { localizeAPIError, localizeAPIErrorWithDiagnostics } from "@/shared/i18n";
+} from "csgclaw-ui/internal/shared/constants/agents.ts";
+import { ACTION_REBUILD_MANAGER } from "csgclaw-ui/internal/shared/constants/messages.ts";
+import { selectUnusedAgentAvatar } from "csgclaw-ui/internal/shared/avatarOptions.ts";
+import {
+  AGENT_CREATION_WARNINGS_STORAGE_KEY,
+  FEISHU_REGISTRATIONS_STORAGE_KEY,
+} from "csgclaw-ui/internal/shared/storage/keys.ts";
+import { localizeAPIError, localizeAPIErrorWithDiagnostics } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import { agentDraftWithAvailableModels } from "@/models/agentCreationModels";
 import {
   applyTemplateToDraft,
@@ -115,7 +118,7 @@ import {
   shouldWaitForManagerRuntimeAfterProfileSave,
   modelRequestKey,
   startAgentCreateProgress,
-} from "@/models/agents";
+} from "csgclaw-ui/internal/models/agents.ts";
 import type {
   AgentCreateProgressState,
   AgentDraft,
@@ -123,23 +126,27 @@ import type {
   AgentProfileLike,
   AgentTemplateLike,
   RuntimeBootstrapConfig,
-} from "@/models/agents";
-import { isDirectConversation, localIdentitiesMatch, upsertUserInData } from "@/models/conversations";
-import type { MCPServer, MCPServerSourceStatus } from "@/models/mcp";
-import { displayTeam, teamMemberIDs } from "@/models/tasks";
-import type { WorkspaceTeam } from "@/models/tasks";
+} from "csgclaw-ui/internal/models/agents.ts";
+import {
+  isDirectConversation,
+  localIdentitiesMatch,
+  upsertUserInData,
+} from "csgclaw-ui/internal/models/conversations.ts";
+import type { MCPServer, MCPServerSourceStatus } from "csgclaw-ui/internal/models/mcp.ts";
+import { displayTeam, teamMemberIDs } from "csgclaw-ui/internal/models/tasks.ts";
+import type { WorkspaceTeam } from "csgclaw-ui/internal/models/tasks.ts";
 import {
   modelProviderCatalogForAgentAvailability,
   modelProviderCatalogWithModels,
   modelProviderConfigUsesOpenCSG,
   modelProviderOptionsFromCatalog,
   type ModelProviderCatalog,
-} from "@/models/modelProviders";
-import { agentTemplatesSearch, WorkspacePaneTypes } from "@/models/routing";
-import { useCLIProxyAuthStatuses } from "./useCLIProxyAuthStatuses";
-import { workspaceQueryKeys } from "./workspaceQueries";
-import type { MessageAction, MessageActionFeedback, MessageLike } from "@/components/business/MessageContent/types";
-import type { IMConversation, IMUser } from "@/models/conversations";
+} from "csgclaw-ui/internal/models/modelProviders.ts";
+import { agentTemplatesSearch, WorkspacePaneTypes } from "csgclaw-ui/internal/models/routing.ts";
+import { useCLIProxyAuthStatuses } from "csgclaw-ui/internal/hooks/workspace/useCLIProxyAuthStatuses.ts";
+import { workspaceQueryKeys } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
+import type { MessageAction, MessageActionFeedback, MessageLike } from "csgclaw-ui/business/MessageContent";
+import type { IMConversation, IMUser } from "csgclaw-ui/internal/models/conversations.ts";
 import type { UseAgentControllerArgs } from "./types";
 import { useProfileModelOptions } from "./useProfileModelOptions";
 import { useGlobalNotice } from "@/components/ui";

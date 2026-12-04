@@ -1,29 +1,35 @@
-import testWorkingTurnStyles from "@/components/business/ConversationPane/WorkingTurn.module.css";
-import testConversationThreadsStyles from "@/components/business/ConversationPane/ConversationThreads.module.css";
-import testConversationAttachmentsStyles from "@/components/business/ConversationPane/ConversationAttachments.module.css";
-import testConversationMessageListStyles from "@/components/business/ConversationPane/ConversationMessageList.module.css";
-import testMentionPickerStyles from "@/components/business/ConversationPane/MentionPicker.module.css";
+import testWorkingTurnStyles from "csgclaw-ui/internal/business/ConversationPane/WorkingTurn.module.css";
+import testConversationThreadsStyles from "csgclaw-ui/internal/business/ConversationPane/ConversationThreads.module.css";
+import testConversationAttachmentsStyles from "csgclaw-ui/internal/business/ConversationPane/ConversationAttachments.module.css";
+import testConversationMessageListStyles from "csgclaw-ui/internal/business/ConversationPane/ConversationMessageList.module.css";
+import testMentionPickerStyles from "csgclaw-ui/internal/business/ConversationPane/MentionPicker.module.css";
 import { createQueryWrapper } from "../helpers/queryClient";
 import { createRef, useRef, useState } from "react";
 import { MemoryRouter } from "react-router-dom";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { ConversationPane } from "@/components/business/ConversationWorkspace/ConversationPane";
-import { AgentActivityMsgTypes, CSGCLAW_AGENT_ACTIVITY_TYPE } from "@/shared/constants/messages";
-import { CHAT_SIDE_PANEL_WIDTH_STORAGE_KEY } from "@/shared/storage/keys";
-import type { ConversationPaneProps } from "@/components/business/ConversationPane";
-import { fetchMessagePageRequest } from "@/api/im";
-import { agentToDraft } from "@/models/agents";
-import type { IMConversation, IMMessage, IMUser, ThreadView, TranslateFn } from "@/models/conversations";
+import { ConversationPane } from "csgclaw-ui/internal/business/ConversationWorkspace/ConversationPane/index.ts";
+import { AgentActivityMsgTypes, CSGCLAW_AGENT_ACTIVITY_TYPE } from "csgclaw-ui/internal/shared/constants/messages.ts";
+import { CHAT_SIDE_PANEL_WIDTH_STORAGE_KEY } from "csgclaw-ui/internal/shared/storage/keys.ts";
+import type { ConversationPaneProps } from "csgclaw-ui/business/ConversationPane";
+import { fetchMessagePageRequest } from "csgclaw-ui/internal/api/im.ts";
+import { agentToDraft } from "csgclaw-ui/internal/models/agents.ts";
+import type {
+  IMConversation,
+  IMMessage,
+  IMUser,
+  ThreadView,
+  TranslateFn,
+} from "csgclaw-ui/internal/models/conversations.ts";
 import {
   getCollapsedSelectionTextOffset,
   parseComposerSegments,
   segmentsToPlainText,
   type ComposerSegment,
-} from "@/models/composer";
+} from "csgclaw-ui/internal/models/composer.ts";
 
-vi.mock("@/api/im", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@/api/im")>();
+vi.mock("csgclaw-ui/internal/api/im.ts", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("csgclaw-ui/internal/api/im.ts")>();
   return {
     ...actual,
     fetchMessagesRequest: vi.fn(async () => []),
@@ -31,8 +37,8 @@ vi.mock("@/api/im", async (importOriginal) => {
   };
 });
 
-vi.mock("@/shared/realtime/imEvents", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/shared/realtime/imEvents")>()),
+vi.mock("csgclaw-ui/internal/shared/realtime/imEvents.ts", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("csgclaw-ui/internal/shared/realtime/imEvents.ts")>()),
   subscribeIMEvents: vi.fn(() => () => undefined),
 }));
 

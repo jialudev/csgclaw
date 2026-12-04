@@ -1,4 +1,4 @@
-import { AgentAvatarContent } from "@/components/business/AgentAvatar";
+import { AgentAvatarContent } from "csgclaw-ui/business/AgentAvatar";
 import type { AuthNotice } from "@/hooks/workspace/useAuthController";
 import { X } from "lucide-react";
 import { useEffect } from "react";

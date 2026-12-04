@@ -38,7 +38,7 @@ pnpm --dir web install --frozen-lockfile
 
 ## 范围
 
-- 前端源码放在 `web/packages/app/src`。
+- 应用源码放在 `web/packages/app/src`。
 - `web/static-dist` 是给 Go embed 使用的构建产物。
 - 新增模式或依赖前，优先沿用 `web/packages/app` 里已有的约定。
 
@@ -81,7 +81,6 @@ pnpm --dir web install --frozen-lockfile
 | `src/models/`                      | 可共享或可独立测试的纯数据整理、格式化、解析、路由和领域 helper。                       | React hooks、浏览器存储、fetch 调用或 UI 状态。           |
 | `src/hooks/`                       | 复用型 React hooks，用于组合共享应用数据或 controller 状态。                            | 只属于单个页面的 hooks；这类 hooks 放页面附近。           |
 | `src/components/ui/`               | `csgclaw-ui` 的统一转发入口。                                      | 组件实现和样式文件。                         |
-| `src/components/business/`         | 跨页面复用的业务组件，组合 UI 基础件和业务文案、状态、动作或 API 数据。                 | 只被单个页面使用的组件。                                  |
 | `src/pages/<PageName>/`            | 路由页面和该页面拥有的模块。                                                            | 没有真实复用前提前抽跨页面抽象。                          |
 | `src/pages/<PageName>/components/` | 页面私有组件。                                                                          | 从其它页面导入私有模块。                                  |
 | `src/shared/constants/`            | 小而明确的跨模块稳定契约常量，例如 API endpoint、agent 默认值、结构化消息 type 字符串。 | 单个万能 constants 文件、页面私有值或领域逻辑。           |
@@ -115,8 +114,8 @@ pnpm --dir web install --frozen-lockfile
 ## 共享组件
 
 - 通用 UI 实现在 `web/packages/csgclaw-ui/src/components/`。App 的 `src/components/ui/index.ts` 只转发组件库导出。
-- `src/components/business/` 暂放跨页面共用、仍依赖应用状态、业务规则、产品展示或静态资源的组件。应用图标放在 `src/components/business/Icons/`。页面专用组件放在所属页面。
-- 改动业务组件时顺带评估其通用部分。可以仅通过 props 和组件库主题 token 使用，且脱离应用 API、hook、路由、文案和资源后，将组件或可复用部分迁入 `csgclaw-ui`。应用专用的组合逻辑留在所属业务。
+- 跨页面共用的 CSGClaw 业务组件放在 `web/packages/csgclaw-ui/src/business/`。路由装配、工作区 controller 和页面专用逻辑留在应用。
+- 应用通过 props 或 `BusinessWorkspaceProvider` 提供宿主状态和动作。业务组件依赖的 API 模块和模型随包维护，组件包可独立于应用构建。
 - 新增按钮、表单、选择器、浮层或 tooltip 交互前，先查组件库和已有业务组件。
 - 如果共享组件不适合，优先在当前页面或 feature 附近实现页面私有组件，不要过早增加新的共享组件面。只有出现复用需求或交互契约稳定后，再提升为共享组件。
 - 新增或修改 UI 基础件、Radix wrapper、表单控件、浮层层级或组件库 export 时，遵循 `docs/tech/web/ui-components.md` 或 `docs/tech/web/ui-components.zh.md`。当你需要判断“应该用现有组件、直接用 Radix、还是抽一个新的本地组件”时，也先看该组件库规范。
@@ -150,7 +149,7 @@ src/pages/WorkspacePage/components/
 
 - 共享应用模块使用 `@/` alias。
 - 同一个 feature 或 page 包内部使用相对导入。
-- 共享组件从包入口导入，例如 `@/components/ui` 或 `@/components/business/ProfileControls`。
+- 共享组件从包入口导入，例如 `@/components/ui` 或 `csgclaw-ui/business/ProfileControls`。
 - 组件移动后不要新增旧路径兼容 re-export，直接更新调用方。
 - 不要从一个页面导入另一个页面的私有模块。确实复用时，先提升为共享代码。
 
@@ -167,7 +166,7 @@ src/pages/WorkspacePage/components/
 - CSS class 名应绑定组件或 feature 语义。迁移期间保留已有公开布局钩子，不通过它们覆盖其他控件的皮肤或状态。
 - 历史原生输入和禁用按钮选择器排除 `data-csg-control` 元素；组件自身管理 variant、focus、invalid、loading 和 disabled。
 - 不要把页面专属样式放进 `src/shared/styles/`。
-- 跨组件浮层必须使用 `src/shared/styles/tokens.css` 中的 z-index token；modal、popover、portal 和 tooltip 的层级模型见 `docs/tech/web/ui-components.md` 或 `docs/tech/web/ui-components.zh.md`。
+- 跨组件浮层必须使用 `web/packages/csgclaw-ui/src/businessTokens.css` 中的 z-index token；modal、popover、portal 和 tooltip 的层级模型见 `docs/tech/web/ui-components.md` 或 `docs/tech/web/ui-components.zh.md`。
 - 这些样式规则作为新增文件和新增组件工作的渐进式规范。已有文件没有遵循时，不需要只为样式规范做无功能改动；如果正在对单个文件做功能重构，可以把本次触及的样式顺手按该顺序优化。
 
 ## 状态与数据
@@ -193,7 +192,7 @@ src/pages/WorkspacePage/components/
 - 把 `src/api/` 当作传输边界。API 模块负责 endpoint path、请求 payload、响应类型、底层错误映射，以及与 OpenAPI/server 返回形态的兼容；不要在这里承载 React 状态、渲染决策或页面专属默认值。
 - 原始 API 响应进入大范围 UI 代码前，如果转换逻辑会复用、足够复杂或需要回归测试，先转换成前端应用使用的形态。纯转换 helper 放在 `src/models/<domain>.ts` 或聚焦的 model 模块里。
 - 路由页面或页面拥有的 hook 负责组合数据加载、mutation、loading/error/empty 状态和页面专属默认值。只要还没有其它页面复用，就把这层编排留在路由附近。
-- 共享组件应接收已经整理好的 props 或聚焦的 callback。组件可以展示业务状态，但不要直接 fetch；除非它是 `src/components/business/` 下有明确跨页面用途的 app-aware 组件。
+- 共享组件应接收已经整理好的 props 或聚焦的 callback。组件可以展示业务状态，但不要直接 fetch；除非它负责 `csgclaw-ui/src/business/` 下可复用的 CSGClaw 业务功能。
 - `csgclaw-ui` 的基础组件通过 props 接收数据，依赖限定在包内和声明的外部库。
 - 实时事件、轮询和共享订阅放在 `src/shared/realtime/`；如果只有一个页面消费，放在页面拥有的 hook 里。能复用 HTTP 数据的 model helper 时，实时 payload 也通过同一套 helper 归一化。
 - mutation 流程保持显式：在页面/controller 层调用 API，在一个明确位置更新本地或共享状态，并通过 props 暴露 loading、disabled 和 error 状态。只有回滚行为清晰时才使用 optimistic update。

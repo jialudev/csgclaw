@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ScheduledTaskRecurrence } from "@/models/scheduledTasks";
 import { RecurrencePicker } from "@/pages/TasksPage/components/TasksView/ScheduleControls/RecurrencePicker";
-import { createTranslator } from "@/shared/i18n";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 
 function TestPicker() {
   const [value, setValue] = useState<ScheduledTaskRecurrence>("daily");

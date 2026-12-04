@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import { useWorkspaceUiStore } from "@/hooks/workspace/workspaceUiStore";
-import { initializeMermaidTheme } from "@/components/business/MessageContent/mermaid";
-import { getDesktopBridge } from "@/shared/platform/desktopBridge";
-import { THEME_STORAGE_KEY } from "@/shared/storage/keys";
-import { parseThemeMode, resolveThemeMode } from "@/shared/theme/theme";
+import { initializeMermaidTheme } from "csgclaw-ui/internal/business/MessageContent/mermaid.ts";
+import { getDesktopBridge } from "csgclaw-ui/internal/shared/platform/desktopBridge.ts";
+import { THEME_STORAGE_KEY } from "csgclaw-ui/internal/shared/storage/keys.ts";
+import { parseThemeMode, resolveThemeMode } from "csgclaw-ui/internal/shared/theme/theme.ts";
 
 export function AppThemeSynchronizer() {
   const theme = useWorkspaceUiStore((state) => state.theme);

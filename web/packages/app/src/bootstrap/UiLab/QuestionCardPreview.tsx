@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { QuestionCard } from "@/components/ui";
-import { createTranslator } from "@/shared/i18n";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import { InteractiveExample } from "./ApplicationFoundations/InteractiveExample";
 import { useLabTranslation } from "./LabLocale";
 

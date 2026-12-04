@@ -1,15 +1,15 @@
-import testAgentChannelsStyles from "@/components/business/AgentDetails/AgentDetailPane/AgentChannels.module.css";
-import testAgentInstructionsStyles from "@/components/business/AgentDetails/AgentDetailPane/AgentInstructions.module.css";
-import testAgentDetailPaneStyles from "@/components/business/AgentDetails/AgentDetailPane/AgentDetailPane.module.css";
+import testAgentChannelsStyles from "csgclaw-ui/internal/business/AgentDetails/AgentDetailPane/AgentChannels.module.css";
+import testAgentInstructionsStyles from "csgclaw-ui/internal/business/AgentDetails/AgentDetailPane/AgentInstructions.module.css";
+import testAgentDetailPaneStyles from "csgclaw-ui/internal/business/AgentDetails/AgentDetailPane/AgentDetailPane.module.css";
 import { createQueryWrapper } from "../helpers/queryClient";
 import { act, render as baseRender, screen, within, type RenderOptions } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState, type ReactElement, type ReactNode } from "react";
 import { MemoryRouter } from "react-router-dom";
 import { AgentRow } from "@/pages/AgentPage/components";
-import { AgentDetailPane, AgentView, NotificationParticipantDetailPane } from "@/components/business/AgentDetails";
-import { agentToDraft, type AgentDraft } from "@/models/agents";
-import { createTranslator } from "@/shared/i18n";
+import { AgentDetailPane, AgentView, NotificationParticipantDetailPane } from "csgclaw-ui/business/AgentDetails";
+import { agentToDraft, type AgentDraft } from "csgclaw-ui/internal/models/agents.ts";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import buttonStyles from "csgclaw-ui/testing/Button/Button.module.css";
 
 function render(ui: ReactElement, options?: RenderOptions) {

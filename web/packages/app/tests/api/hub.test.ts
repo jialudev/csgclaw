@@ -8,7 +8,7 @@ import {
   fetchHubWorkspaceFile,
   publishAgentTemplateRequest,
   publishHubTemplateToCommunityRequest,
-} from "@/api/hub";
+} from "csgclaw-ui/internal/api/hub.ts";
 
 function mockFetch(): Mock<typeof fetch> {
   const fetchMock = vi.fn<typeof fetch>(async (_input, _init) => new Response("{}", { status: 200 }));

@@ -4,18 +4,18 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter, useLocation, useNavigate } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useConversationController } from "@/hooks/workspace/useConversationController";
-import { ConversationView } from "@/components/business/ConversationWorkspace";
-import { RoomTypes, type IMConversation, type IMData } from "@/models/conversations";
-import { paneFromLocation, pathForPane, WorkspacePaneTypes } from "@/models/routing";
-import { createTranslator } from "@/shared/i18n";
+import { ConversationView } from "csgclaw-ui/business/ConversationWorkspace";
+import { RoomTypes, type IMConversation, type IMData } from "csgclaw-ui/internal/models/conversations.ts";
+import { paneFromLocation, pathForPane, WorkspacePaneTypes } from "csgclaw-ui/internal/models/routing.ts";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import { createQueryWrapper } from "../helpers/queryClient";
 import { openCSGAuthGuardStub } from "../helpers/openCSGAuthGuard";
 
 afterEach(clearTestComposerDrafts);
 
-vi.mock("@/shared/realtime/imEvents", () => ({ subscribeIMEvents: vi.fn(() => () => {}) }));
-vi.mock("@/api/tasks", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/api/tasks")>()),
+vi.mock("csgclaw-ui/internal/shared/realtime/imEvents.ts", () => ({ subscribeIMEvents: vi.fn(() => () => {}) }));
+vi.mock("csgclaw-ui/internal/api/tasks.ts", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("csgclaw-ui/internal/api/tasks.ts")>()),
   fetchRoomTasks: vi.fn(async () => []),
   fetchRoomTaskEvents: vi.fn(async () => []),
 }));

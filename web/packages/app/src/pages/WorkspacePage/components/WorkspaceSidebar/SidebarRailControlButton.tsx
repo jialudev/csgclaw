@@ -1,6 +1,6 @@
 import { IconButton } from "@/components/ui";
-import { SidebarLayoutLeftIcon, SidebarLayoutRightIcon } from "@/components/business/Icons";
-import { classNames } from "@/shared/lib/classNames";
+import { SidebarLayoutLeftIcon, SidebarLayoutRightIcon } from "csgclaw-ui/business/Icons";
+import { classNames } from "csgclaw-ui/internal/shared/lib/classNames.ts";
 import styles from "./SidebarRailControlButton.module.css";
 
 type SidebarRailControlButtonProps = {

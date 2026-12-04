@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
-import { isThreadReply, type IMMessage } from "@/models/conversations";
-import { MESSAGE_LIST_NAVIGATE_EVENT } from "@/shared/constants/workspace";
+import { isThreadReply, type IMMessage } from "csgclaw-ui/internal/models/conversations.ts";
+import { MESSAGE_LIST_NAVIGATE_EVENT } from "csgclaw-ui/internal/shared/constants/workspace.ts";
 
 type SearchTarget = { roomID: string; message: IMMessage };
 

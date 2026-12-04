@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useSyncExternalStore } from "react";
-import { PINNED_ENTITIES_STORAGE_KEY } from "@/shared/storage/keys";
+import { PINNED_ENTITIES_STORAGE_KEY } from "csgclaw-ui/internal/shared/storage/keys.ts";
 
 export type PinKind = "agent" | "cloud" | "team" | "template";
 export type Pinnable = { kind: PinKind; id: string };

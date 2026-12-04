@@ -3,7 +3,7 @@ import { DesignOnly } from "../LabView";
 import { useLabTranslation } from "../LabLocale";
 import { useState } from "react";
 import { SegmentedControl } from "@/components/ui";
-import tokenSource from "@/shared/styles/tokens.css?raw";
+import tokenSource from "csgclaw-ui/business-tokens.css?raw";
 import snapshot from "../figmaLayout.json";
 import styles from "./LayoutFoundations.module.css";
 

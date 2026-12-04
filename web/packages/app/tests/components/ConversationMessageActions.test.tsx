@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { ConversationMessageActions } from "@/components/business/ConversationPane/ConversationMessageActions";
-import type { TranslateFn } from "@/models/conversations";
+import { ConversationMessageActions } from "csgclaw-ui/internal/business/ConversationPane/ConversationMessageActions.tsx";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 
 const t: TranslateFn = (key) =>
   ({

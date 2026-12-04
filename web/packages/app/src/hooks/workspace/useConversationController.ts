@@ -1,4 +1,4 @@
-import { CANONICAL_MANAGER_AGENT_ID } from "@/shared/constants/agents";
+import { CANONICAL_MANAGER_AGENT_ID } from "csgclaw-ui/internal/shared/constants/agents.ts";
 import { usePersistedComposerDraft } from "@/hooks/usePersistedComposerDraft";
 import {
   composerDraftKey,
@@ -6,18 +6,18 @@ import {
   getComposerDraft,
   subscribeToComposerDraft,
 } from "@/shared/storage/composerDrafts";
-import { cloudResourceScope } from "@/models/cloudResourceScope";
+import { cloudResourceScope } from "csgclaw-ui/internal/models/cloudResourceScope.ts";
 import { useCloudSendConsent } from "./useCloudSendConsent";
-import { withCloudAgentAvatars } from "@/models/cloudAgents";
+import { withCloudAgentAvatars } from "csgclaw-ui/internal/models/cloudAgents.ts";
 import { useConversationMessageSync } from "./useConversationMessageSync";
 import { useQueryClient } from "@tanstack/react-query";
-import { workspaceQueryKeys } from "./workspaceQueries";
+import { workspaceQueryKeys } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
 import {
   canonicalizeComposerCommand,
   isManagementSlashCommand,
   normalizeSlashShorthandForPayload,
-} from "@/models/slashCommands";
-export { normalizeSlashShorthandForPayload, slashSkillCommandText } from "@/models/slashCommands";
+} from "csgclaw-ui/internal/models/slashCommands.ts";
+export { normalizeSlashShorthandForPayload, slashSkillCommandText } from "csgclaw-ui/internal/models/slashCommands.ts";
 import {
   resourcesMatchAgent,
   addResources,
@@ -27,14 +27,14 @@ import {
   resourceSegment,
   type ResourceReference,
   type ResourceSnapshot,
-} from "@/models/conversationResources";
-import { effectiveConversationProfile } from "@/models/taskConfiguration";
-import { composerFileReferences } from "@/models/composer";
+} from "csgclaw-ui/internal/models/conversationResources.ts";
+import { effectiveConversationProfile } from "csgclaw-ui/internal/models/taskConfiguration.ts";
+import { composerFileReferences } from "csgclaw-ui/internal/models/composer.ts";
 import { useSlashSelection } from "./useSlashSelection";
 import { useSearchMessageNavigation } from "./useSearchMessageNavigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent as ReactKeyboardEvent } from "react";
-import { apiErrorCode, errorMessage } from "@/api/client";
+import { apiErrorCode, errorMessage } from "csgclaw-ui/internal/api/client.ts";
 import {
   clearRoomMessagesRequest,
   deleteRoomRequest,
@@ -42,7 +42,7 @@ import {
   inviteRoomUsersRequest,
   removeRoomUserRequest,
   sendMessageRequest,
-} from "@/api/im";
+} from "csgclaw-ui/internal/api/im.ts";
 import { useInfiniteAgentSkills } from "./useInfiniteAgentSkills";
 import {
   agentMatchesUser,
@@ -69,7 +69,7 @@ import {
   threadHasReplies,
   threadViewKey,
   upsertConversationInData,
-} from "@/models/conversations";
+} from "csgclaw-ui/internal/models/conversations.ts";
 import {
   areComposerSegmentsEqual,
   type ComposerSegment,
@@ -91,8 +91,8 @@ import {
   segmentsToPlainText,
   serializeComposerSegments,
   updateDrafts,
-} from "@/models/composer";
-import { WorkspacePaneTypes } from "@/models/routing";
+} from "csgclaw-ui/internal/models/composer.ts";
+import { WorkspacePaneTypes } from "csgclaw-ui/internal/models/routing.ts";
 import {
   agentOfflineReasonLabel,
   isAgentRestartNeeded,
@@ -107,7 +107,7 @@ import {
   providerNeedsAuth,
   type AgentLike,
   type AgentProfileLike,
-} from "@/models/agents";
+} from "csgclaw-ui/internal/models/agents.ts";
 import {
   attachmentSelectionError,
   createAttachmentDrafts,
@@ -117,23 +117,32 @@ import {
   mergeComposerAttachments,
   type ComposerAttachmentDraft,
   type AttachmentDraft,
-} from "@/models/attachments";
+} from "csgclaw-ui/internal/models/attachments.ts";
 import {
   builtinSlashCommandNames,
   suggestedSlashCommandNames,
   slashCommandLabel,
   parseSlashCommand,
   type SlashSkillOption,
-} from "@/models/slashCommands";
-import { localizeAPIError } from "@/shared/i18n";
-import type { IMConversation, IMMessage, IMServerEvent, IMUser, ThreadView } from "@/models/conversations";
-import type { SlashPickerCandidate } from "@/models/slashCommands";
+} from "csgclaw-ui/internal/models/slashCommands.ts";
+import { localizeAPIError } from "csgclaw-ui/internal/shared/i18n/index.ts";
+import type {
+  IMConversation,
+  IMMessage,
+  IMServerEvent,
+  IMUser,
+  ThreadView,
+} from "csgclaw-ui/internal/models/conversations.ts";
+import type { SlashPickerCandidate } from "csgclaw-ui/internal/models/slashCommands.ts";
 import { useAttachmentWarning } from "./useAttachmentWarning";
 import type { UseConversationControllerArgs } from "./types";
-import { messageListScrollKey, useMessageListAutoScroll } from "./useMessageListAutoScroll";
-import { handleSlashPickerNavigation } from "@/components/business/ConversationPane";
-import { useChatSidePanel } from "@/components/business/ChatSidePanel";
-import { modelProviderConfigUsesOpenCSG } from "@/models/modelProviders";
+import {
+  messageListScrollKey,
+  useMessageListAutoScroll,
+} from "csgclaw-ui/internal/hooks/workspace/useMessageListAutoScroll.ts";
+import { handleSlashPickerNavigation } from "csgclaw-ui/business/ConversationPane";
+import { useChatSidePanel } from "csgclaw-ui/business/ChatSidePanel";
+import { modelProviderConfigUsesOpenCSG } from "csgclaw-ui/internal/models/modelProviders.ts";
 import { isOpenCSGRuntimeAuthenticationError } from "./useOpenCSGAuthGuard";
 
 type ComposerMentionState = {

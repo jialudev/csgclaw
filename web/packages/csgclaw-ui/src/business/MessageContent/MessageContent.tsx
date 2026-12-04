@@ -1,0 +1,305 @@
+import messageContentStyles from "./MessageContent.module.css";
+import { ResourceTag } from "../ResourceTag/index.js";
+import { messageResources, resourceKey } from "../../models/conversationResources.js";
+import { ModelRetryStatus, StandaloneToolStep, TurnFailure, TurnProgress } from "../TurnProgress/index.js";
+import { createTranslator } from "../../shared/i18n/index.js";
+import { parseTurnProgress, progressActive } from "../../models/turnProgress.js";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ActionCard } from "./ActionCard.js";
+import { AgentActivityCard } from "./AgentActivityCard.js";
+import { LongMessageCollapse } from "./LongMessageCollapse.js";
+import { CitationSources } from "./CitationSources.js";
+import { renderMarkdownWithCitations } from "./markdown.js";
+import { SlashCommandCard } from "./SlashCommandCard.js";
+import { parseSlashCommand } from "./slashCommands.js";
+import { StructuredMessageCard } from "./StructuredMessageCard.js";
+import { parseStructuredMessage } from "./structuredMessages.js";
+import type { ActionCardPayload, MessageContentProps } from "./types.js";
+import { mentionMarkupPattern, escapeHTML } from "./mentions.js";
+import { renderMessageMention } from "./messageMentionMarkup.js";
+import {
+  hasAgentActivityMetadata,
+  parseAgentActivity,
+  parseDeliveryCommand,
+  parseMessageActivityCommand,
+} from "../../models/agentActivity.js";
+import { AgentActivityMsgTypes } from "../../shared/constants/messages.js";
+import { prepareMermaidBlocks, renderMermaidBlocks } from "./mermaid.js";
+import { useStreamingText } from "./useStreamingText.js";
+import "./MessageContent.css";
+
+export const MessageContent = memo(function MessageContent(props: MessageContentProps) {
+  const { t, onCitationSelect } = props;
+  const renderProgressText = useCallback(
+    (content: string, streaming: boolean) => (
+      <MessageBody content={content} streaming={streaming} t={t} onCitationSelect={onCitationSelect} />
+    ),
+    [t, onCitationSelect],
+  );
+  const progress = parseTurnProgress(props.message);
+  const streaming = progress?.status === "running" && !progress.private_output;
+  const hasAnswer = Boolean(props.content?.replace(/\u200b/g, "").trim());
+  if (progress && props.t && props.showTurnProgress !== false) {
+    return (
+      <TurnProgress
+        progress={progress}
+        videoMessages={props.videoMessages}
+        headerControls={props.progressControls?.header}
+        controls={props.progressControls?.footer}
+        t={props.t}
+        answer={hasAnswer ? <MessageBody {...props} diagnosticText streaming={streaming} /> : null}
+        renderText={renderProgressText}
+      />
+    );
+  }
+  const resources = messageResources(props.message?.metadata);
+  return (
+    <>
+      {progress && t && progressActive(progress) && progress.model_request?.state === "retrying" ? (
+        <ModelRetryStatus status={progress.model_request} controls={props.progressControls?.header} t={t} />
+      ) : null}
+      {progress && t ? <TurnFailure progress={progress} t={t} /> : null}
+      {resources.length ? (
+        <div className="flex flex-wrap gap-2" aria-label={t?.("composerAddResources")}>
+          {resources.map((resource) => (
+            <ResourceTag key={resourceKey(resource)} resource={resource} />
+          ))}
+        </div>
+      ) : null}
+      {!progress?.model_request || hasAnswer ? <MessageBody {...props} diagnosticText streaming={streaming} /> : null}
+    </>
+  );
+});
+
+function MessageBody({
+  allowLegacyToolFormat = false,
+  content,
+  diagnosticText = false,
+  message,
+  actionBusy,
+  actionFeedback,
+  enableLongMessageCollapse = false,
+  longMessageExpanded,
+  onAction,
+  onCitationSelect,
+  onLongMessageExpandedChange,
+  onQuestionSelect,
+  streaming = false,
+  t,
+}: MessageContentProps & { diagnosticText?: boolean; streaming?: boolean }) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [activeCitationID, setActiveCitationID] = useState<string | null>(null);
+  const blankTurnPlaceholder = isBlankTurnPlaceholder(content);
+  const activity = useMemo(
+    () => (blankTurnPlaceholder ? null : parseAgentActivity(message ?? content)),
+    [blankTurnPlaceholder, content, message],
+  );
+  const resolvedQuestion =
+    hasAgentActivityMetadata(message) &&
+    activity?.content.msgtype === AgentActivityMsgTypes.question &&
+    activity.content.question?.status !== "pending";
+  const slashCommand = useMemo(() => (activity ? null : parseSlashCommand(content)), [activity, content]);
+  const slashCommandText = useMemo(() => renderSlashCommandText(slashCommand), [slashCommand]);
+  const structured = useMemo(
+    () => (activity || slashCommandText ? null : parseStructuredMessage(content)),
+    [activity, content, slashCommandText],
+  );
+  const delivery = message?.metadata?.csgclaw;
+  const interrupted =
+    delivery &&
+    typeof delivery === "object" &&
+    "delivery_kind" in delivery &&
+    delivery.delivery_kind === "turn_stopped";
+  const fullContent = interrupted && t ? t("conversationInterrupted") : String(content ?? "");
+  const displayContent = useStreamingText(fullContent, streaming);
+  const collapseLongMessage = enableLongMessageCollapse && !streaming;
+  const rendered = useMemo(
+    () =>
+      renderMarkdownWithCitations(
+        displayContent,
+        (title) => {
+          const translated = t?.("citationLinkLabel", { title });
+          return translated && translated !== "citationLinkLabel" ? translated : `查看引用：${title}`;
+        },
+        message?.attachments,
+        message?.mentions,
+      ),
+    [displayContent, message?.attachments, message?.mentions, t],
+  );
+  const markup = useMemo(
+    () => ((activity && !resolvedQuestion) || slashCommandText || structured ? "" : rendered.html),
+    [activity, rendered.html, resolvedQuestion, slashCommandText, structured],
+  );
+  const markdownHTML = useMemo(() => ({ __html: markup }), [markup]);
+
+  useEffect(() => {
+    if (collapseLongMessage) {
+      return undefined;
+    }
+
+    const container = containerRef.current;
+    if (!container) {
+      return undefined;
+    }
+
+    const diagrams = prepareMermaidBlocks(container);
+    let cancelled = false;
+    renderMermaidBlocks(diagrams)?.catch((error) => {
+      if (!cancelled) {
+        console.warn("Failed to render Mermaid diagram", error);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [collapseLongMessage, markup]);
+
+  if (blankTurnPlaceholder) {
+    return (
+      <span className={messageContentStyles["message-loading-dots"]} role="status" aria-label="Waiting for response">
+        <span className={messageContentStyles["message-loading-dot"]} aria-hidden="true" />
+        <span className={messageContentStyles["message-loading-dot"]} aria-hidden="true" />
+        <span className={messageContentStyles["message-loading-dot"]} aria-hidden="true" />
+      </span>
+    );
+  }
+
+  if (activity && !resolvedQuestion) {
+    return <AgentActivityCard activity={activity} onQuestionSelect={onQuestionSelect} t={t} />;
+  }
+
+  const parseCommand = allowLegacyToolFormat ? parseMessageActivityCommand : parseDeliveryCommand;
+  const command = message && parseCommand({ content: fullContent, metadata: message.metadata });
+  if (command) {
+    return (
+      <StandaloneToolStep
+        tool={{
+          name: "exec",
+          actions: ["execute"],
+          status: command.output ? "completed" : "",
+          command: command.command,
+          output: command.output,
+        }}
+        t={t ?? createTranslator("en")}
+      />
+    );
+  }
+
+  if (slashCommandText) {
+    return <div className="message-content" dangerouslySetInnerHTML={{ __html: slashCommandText }} />;
+  }
+
+  if (slashCommand) {
+    return <SlashCommandCard command={slashCommand} />;
+  }
+
+  if (structured) {
+    if ("kind" in structured && structured.kind === "action_card") {
+      return (
+        <ActionCard
+          data={structured as ActionCardPayload}
+          message={message}
+          busyKey={actionBusy}
+          feedback={actionFeedback}
+          onAction={onAction}
+        />
+      );
+    }
+    return <StructuredMessageCard data={structured} />;
+  }
+
+  const markdownContent =
+    collapseLongMessage && t ? (
+      <LongMessageCollapse
+        expanded={longMessageExpanded}
+        html={markup}
+        onExpandedChange={onLongMessageExpandedChange}
+        t={t}
+      />
+    ) : (
+      <div
+        ref={rendered.cited.length ? undefined : containerRef}
+        data-diagnostic-response-text={diagnosticText || undefined}
+        data-streaming-text={streaming || undefined}
+        className="message-content"
+        dangerouslySetInnerHTML={markdownHTML}
+      />
+    );
+
+  if (!rendered.cited.length) return markdownContent;
+
+  return (
+    <div
+      ref={containerRef}
+      className="message-citation-shell"
+      onClick={(event) => {
+        const button = citationButton(event.target);
+        if (!button) return;
+        const activeID = button.dataset.citationId || "";
+        if (!rendered.byID.has(activeID)) return;
+        if (onCitationSelect) {
+          onCitationSelect({ activeID, anchor: button, cited: rendered.cited });
+        } else {
+          setActiveCitationID(activeID);
+        }
+      }}
+    >
+      {markdownContent}
+      {!onCitationSelect ? (
+        <CitationSources
+          activeID={activeCitationID}
+          cited={rendered.cited}
+          onActiveChange={setActiveCitationID}
+          t={t}
+        />
+      ) : null}
+    </div>
+  );
+}
+
+function citationButton(target: EventTarget | null): HTMLButtonElement | null {
+  return target instanceof Element ? target.closest<HTMLButtonElement>("button[data-citation-id]") : null;
+}
+
+function isBlankTurnPlaceholder(content: string | null | undefined): boolean {
+  return typeof content === "string" && content.includes("\u200b") && content.replace(/\u200b/g, "").trim() === "";
+}
+
+function renderSlashCommandText(command: ReturnType<typeof parseSlashCommand>): string {
+  if (!command) {
+    return "";
+  }
+
+  let prefix = "";
+  if (command.name === "use-skill") {
+    prefix = `<span class="message-slash-token">/${escapeHTML(command.arg)}</span>`;
+  } else if (command.name === "new" && (command.arg === "" || command.arg === "conversation")) {
+    prefix = '<span class="message-slash-token">/new</span>';
+  }
+  if (!prefix) {
+    return "";
+  }
+  const body = renderSlashCommandBodyMarkup(command.body);
+  return body ? `${prefix} ${body}` : prefix;
+}
+
+function renderSlashCommandBodyMarkup(body: string): string {
+  if (!body) {
+    return "";
+  }
+
+  let result = "";
+  let cursor = 0;
+  for (const match of body.matchAll(mentionMarkupPattern)) {
+    const index = match.index || 0;
+    result += escapeHTML(body.slice(cursor, index));
+    const userID = match[1] || "";
+    const userName = match[2] || "";
+    result += renderMessageMention(userID, userName);
+    cursor = index + match[0].length;
+  }
+
+  const safeBody = `${result}${escapeHTML(body.slice(cursor)).replace(/\n/g, "<br />")}`;
+  return `<span class="slash-command-body">${safeBody}</span>`;
+}

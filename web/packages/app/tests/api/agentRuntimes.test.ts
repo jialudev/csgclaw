@@ -1,7 +1,7 @@
-import { get, post } from "@/api/client";
-import { fetchAgentRuntimes, installAgentRuntime } from "@/api/agentRuntimes";
+import { get, post } from "csgclaw-ui/internal/api/client.ts";
+import { fetchAgentRuntimes, installAgentRuntime } from "csgclaw-ui/internal/api/agentRuntimes.ts";
 
-vi.mock("@/api/client", () => ({ get: vi.fn(), post: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/client.ts", () => ({ get: vi.fn(), post: vi.fn() }));
 
 describe("agent runtime installation API", () => {
   beforeEach(() => {

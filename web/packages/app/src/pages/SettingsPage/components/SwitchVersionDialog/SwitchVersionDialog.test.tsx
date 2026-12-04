@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { TooltipProvider } from "@/components/ui";
-import type { TranslateFn } from "@/models/conversations";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 import { SwitchVersionDialog } from "./SwitchVersionDialog";
 
 const t: TranslateFn = (key) => key;

@@ -1,11 +1,11 @@
 import { clearTestComposerDrafts } from "../helpers/composerDrafts";
 import { createQueryWrapper } from "../helpers/queryClient";
-import { workspaceQueryKeys } from "@/hooks/workspace/workspaceQueries";
+import { workspaceQueryKeys } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
 import { useState } from "react";
 import { act, render, renderHook, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { fetchConversationResourceBatch } from "@/api/agentResources";
-import type { AgentSkillSummary } from "@/api/agents";
+import { fetchConversationResourceBatch } from "csgclaw-ui/internal/api/agentResources.ts";
+import type { AgentSkillSummary } from "csgclaw-ui/internal/api/agents.ts";
 const batch = (items: AgentSkillSummary[]) => ({
   items: items.map((item) => ({
     ...item,
@@ -22,17 +22,17 @@ const batch = (items: AgentSkillSummary[]) => ({
   has_more: false,
 });
 import { useConversationController } from "@/hooks/workspace/useConversationController";
-import type { AgentLike } from "@/models/agents";
-import type { IMConversation, IMData, IMUser, TranslateFn } from "@/models/conversations";
-import { WorkspacePaneTypes } from "@/models/routing";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
+import type { IMConversation, IMData, IMUser, TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import { WorkspacePaneTypes } from "csgclaw-ui/internal/models/routing.ts";
 import { FloatingChat } from "@/pages/WorkspacePage/components/FloatingChat";
 import { openCSGAuthGuardStub } from "../helpers/openCSGAuthGuard";
 
 afterEach(clearTestComposerDrafts);
 
-vi.mock("@/api/agentResources", () => ({ fetchConversationResourceBatch: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/agentResources.ts", () => ({ fetchConversationResourceBatch: vi.fn() }));
 
-vi.mock("@/shared/realtime/imEvents", () => ({
+vi.mock("csgclaw-ui/internal/shared/realtime/imEvents.ts", () => ({
   subscribeIMEvents: () => () => {},
 }));
 

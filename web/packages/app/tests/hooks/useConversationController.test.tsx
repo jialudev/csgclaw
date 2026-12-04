@@ -1,18 +1,18 @@
 import { clearTestComposerDrafts } from "../helpers/composerDrafts";
 import { composerDraftKey } from "@/shared/storage/composerDrafts";
-import { createTranslator } from "@/shared/i18n";
-import { CLOUD_SEND_CONSENT_STORAGE_KEY } from "@/shared/storage/keys";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
+import { CLOUD_SEND_CONSENT_STORAGE_KEY } from "csgclaw-ui/internal/shared/storage/keys.ts";
 import { createQueryWrapper } from "../helpers/queryClient";
 import { cloudAgentFixture } from "../helpers/cloudAgentFixture";
 import { renderHook, act, waitFor } from "@testing-library/react";
 import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import { vi } from "vitest";
 import { useConversationController } from "@/hooks/workspace/useConversationController";
-import { WorkspacePaneTypes } from "@/models/routing";
+import { WorkspacePaneTypes } from "csgclaw-ui/internal/models/routing.ts";
 import { openCSGAuthGuardStub } from "../helpers/openCSGAuthGuard";
-import { MAX_ATTACHMENT_FILE_BYTES } from "@/models/attachments";
-import { renderComposerSegments, type ComposerSegment } from "@/models/composer";
-import { resourceSegment } from "@/models/conversationResources";
+import { MAX_ATTACHMENT_FILE_BYTES } from "csgclaw-ui/internal/models/attachments.ts";
+import { renderComposerSegments, type ComposerSegment } from "csgclaw-ui/internal/models/composer.ts";
+import { resourceSegment } from "csgclaw-ui/internal/models/conversationResources.ts";
 import {
   applyIMEvent,
   RoomTypes,
@@ -22,11 +22,11 @@ import {
   type IMUser,
   type ThreadView,
   type TranslateFn,
-} from "@/models/conversations";
-import type { AgentLike } from "@/models/agents";
-import type { AgentProfileLike } from "@/models/agents";
-import type { ConversationWorkingParticipant } from "@/components/business/ConversationPane";
-import type { SendMessageRequestOptions } from "@/api/im";
+} from "csgclaw-ui/internal/models/conversations.ts";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
+import type { AgentProfileLike } from "csgclaw-ui/internal/models/agents.ts";
+import type { ConversationWorkingParticipant } from "csgclaw-ui/business/ConversationPane";
+import type { SendMessageRequestOptions } from "csgclaw-ui/internal/api/im.ts";
 import type { OpenCSGAuthGuard } from "@/hooks/workspace/useOpenCSGAuthGuard";
 
 afterEach(clearTestComposerDrafts);
@@ -41,12 +41,12 @@ const apiMocks = vi.hoisted(() => ({
   sendMessageRequest: vi.fn(),
 }));
 
-vi.mock("@/shared/realtime/imEvents", () => ({
+vi.mock("csgclaw-ui/internal/shared/realtime/imEvents.ts", () => ({
   subscribeIMEvents: (handler: (payload: unknown) => void) => subscribeIMEventsMock(handler),
 }));
 
-vi.mock("@/api/im", async () => {
-  const actual = await vi.importActual<typeof import("@/api/im")>("@/api/im");
+vi.mock("csgclaw-ui/internal/api/im.ts", async () => {
+  const actual = await vi.importActual<typeof import("csgclaw-ui/internal/api/im.ts")>("csgclaw-ui/internal/api/im.ts");
   return {
     ...actual,
     deleteRoomRequest: apiMocks.deleteRoomRequest,

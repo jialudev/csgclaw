@@ -2,8 +2,8 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { agentToDraft, type AgentLike } from "@/models/agents";
-import { createTranslator } from "@/shared/i18n";
+import { agentToDraft, type AgentLike } from "csgclaw-ui/internal/models/agents.ts";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import { AgentPage } from "./AgentPage";
 
 const mocked = vi.hoisted(() => ({ controller: {} as Record<string, unknown> }));

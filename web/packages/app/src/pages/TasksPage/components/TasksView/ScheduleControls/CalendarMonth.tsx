@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
-import type { TranslateFn } from "@/models/conversations";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 import { SCHEDULED_TASK_WEEKDAY_ORDER } from "@/models/scheduledTasks";
 import { localDateISO, monthCells, monthLabel, parseISODate, shiftMonthView, weekdayShort } from "./calendarUtils";
 import type { MonthView } from "./calendarUtils";

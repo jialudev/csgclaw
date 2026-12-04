@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react";
 import { useSlashSelection } from "@/hooks/workspace/useSlashSelection";
-import type { SlashPickerCandidate } from "@/models/slashCommands";
+import type { SlashPickerCandidate } from "csgclaw-ui/internal/models/slashCommands.ts";
 
 it("keeps the default selection at the top when the first skill batch arrives", () => {
   const command: SlashPickerCandidate = { name: "创建智能体", type: "command" };

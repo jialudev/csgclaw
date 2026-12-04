@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normalizeReasoningEffort, reasoningSliderIndex } from "@/models/reasoning";
+import { normalizeReasoningEffort, reasoningSliderIndex } from "csgclaw-ui/internal/models/reasoning.ts";
 
 describe("reasoning profile contract", () => {
   it("uses none as the common disabled value and accepts the Codex alias", () => {
@@ -31,7 +31,7 @@ describe("reasoning profile contract", () => {
 });
 
 it("uses only advertised levels, preserving explicit empty capabilities", async () => {
-  const { reasoningSteps, normalizeReasoningEfforts } = await import("@/models/reasoning");
+  const { reasoningSteps, normalizeReasoningEfforts } = await import("csgclaw-ui/internal/models/reasoning.ts");
   const supported = ["none", "low", "medium", "high", "xhigh", "max"];
   expect(reasoningSteps(supported)).toEqual(supported);
   expect(reasoningSteps([])).toEqual([]);

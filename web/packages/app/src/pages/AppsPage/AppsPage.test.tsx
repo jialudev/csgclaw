@@ -2,10 +2,10 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { AppDefinition } from "@/api/apps";
-import type { HubDetailPaneProps } from "@/components/business/HubDetailPane";
+import type { AppDefinition } from "csgclaw-ui/internal/api/apps.ts";
+import type { HubDetailPaneProps } from "csgclaw-ui/business/HubDetailPane";
 import { HubPage } from "@/pages/HubPage";
-import { createTranslator } from "@/shared/i18n";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import { AppsPage } from "./AppsPage";
 
 vi.mock("@/hooks/workspace", () => ({

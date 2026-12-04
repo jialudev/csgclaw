@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Mock } from "vitest";
-import { clearRoomMessagesRequest, removeRoomUserRequest, sendMessageRequest } from "@/api/im";
+import { clearRoomMessagesRequest, removeRoomUserRequest, sendMessageRequest } from "csgclaw-ui/internal/api/im.ts";
 
 function mockFetch(): Mock<typeof fetch> {
   const fetchMock = vi.fn<typeof fetch>(

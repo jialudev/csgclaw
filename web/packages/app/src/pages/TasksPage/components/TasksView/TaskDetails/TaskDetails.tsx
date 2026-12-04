@@ -14,8 +14,8 @@ import {
   DialogRoot,
   DialogTitle,
 } from "@/components/ui";
-import { TaskStatusPill } from "@/components/business";
-import type { TranslateFn } from "@/models/conversations";
+import { TaskStatusPill } from "csgclaw-ui/business/TaskStatusPill";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 import {
   displayTaskAssignedAgent,
   displayTaskClaimedAgent,
@@ -24,17 +24,17 @@ import {
   normalizeTaskStatus,
   taskExecutionRoomID,
   taskStatusLabel,
-} from "@/models/tasks";
-import type { WorkspaceTask, WorkspaceTeam, WorkspaceTeamEvent } from "@/models/tasks";
+} from "csgclaw-ui/internal/models/tasks.ts";
+import type { WorkspaceTask, WorkspaceTeam, WorkspaceTeamEvent } from "csgclaw-ui/internal/models/tasks.ts";
 import {
   displayTaskClaimedAgentName,
   displayTaskWorkerName,
   displayTaskAssignmentTargetName,
   taskActiveWorker,
   type TaskActiveWorker,
-} from "@/models/taskBoard";
-import { classNames } from "@/shared/lib/classNames";
-import { writeTextToClipboard } from "@/shared/lib/clipboard";
+} from "csgclaw-ui/internal/models/taskBoard.ts";
+import { classNames } from "csgclaw-ui/internal/shared/lib/classNames.ts";
+import { writeTextToClipboard } from "csgclaw-ui/internal/shared/lib/clipboard.ts";
 import { ScheduledRunStatusBadge } from "../ScheduledRunStatusBadge";
 import scheduledTasksStyles from "../ScheduledTasks.module.css";
 import taskDetailsStyles from "./TaskDetails.module.css";

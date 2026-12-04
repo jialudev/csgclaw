@@ -1,4 +1,4 @@
-import { agenticHubCreateAgentURL, agenticHubTemplatesURL } from "@/models/agenticHub";
+import { agenticHubCreateAgentURL, agenticHubTemplatesURL } from "csgclaw-ui/internal/models/agenticHub.ts";
 
 describe("agenticHubCreateAgentURL", () => {
   it.each(["https://opencsg.com", "https://opencsg-stg.com", "https://custom.example:8443/login"])(

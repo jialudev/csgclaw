@@ -11,7 +11,7 @@ import {
   User,
   Settings as SettingsIcon,
 } from "lucide-react";
-import { AgentAvatarContent } from "@/components/business/AgentAvatar";
+import { AgentAvatarContent } from "csgclaw-ui/business/AgentAvatar";
 import {
   DropdownMenuContent,
   DropdownMenuItem,
@@ -23,11 +23,11 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
 } from "csgclaw-ui";
-import { avatarFallbackText } from "@/shared/avatar";
-import { classNames } from "@/shared/lib/classNames";
+import { avatarFallbackText } from "csgclaw-ui/internal/shared/avatar.ts";
+import { classNames } from "csgclaw-ui/internal/shared/lib/classNames.ts";
 import styles from "./WorkspaceUserMenu.module.css";
-import type { IMUser, LocaleCode, TranslateFn } from "@/models/conversations";
-import type { ThemeMode } from "@/shared/theme/theme";
+import type { IMUser, LocaleCode, TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import type { ThemeMode } from "csgclaw-ui/internal/shared/theme/theme.ts";
 
 export type WorkspaceUserMenuProps = {
   triggerRef?: RefObject<HTMLButtonElement | null>;

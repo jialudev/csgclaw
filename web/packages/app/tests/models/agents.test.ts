@@ -68,8 +68,8 @@ import {
   supportsMCPServers,
   shouldWaitForManagerRuntimeAfterProfileSave,
   workerSelectableTemplates,
-} from "@/models/agents";
-import { AGENT_AVATAR_OPTIONS, selectUnusedAgentAvatar } from "@/shared/avatarOptions";
+} from "csgclaw-ui/internal/models/agents.ts";
+import { AGENT_AVATAR_OPTIONS, selectUnusedAgentAvatar } from "csgclaw-ui/internal/shared/avatarOptions.ts";
 
 describe("agent model helpers", () => {
   it("keeps the saved Auto tier when editing reasoning and clears it for a physical model", () => {

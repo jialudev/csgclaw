@@ -1,11 +1,22 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
-import { checkModelProvider, fetchModelProviders, type ModelProviderCheckResult } from "@/api/modelProviders";
+import {
+  checkModelProvider,
+  fetchModelProviders,
+  type ModelProviderCheckResult,
+} from "csgclaw-ui/internal/api/modelProviders.ts";
 import { useWorkspaceModelProviderCatalog } from "@/hooks/workspace/useWorkspaceModelProviderCatalog";
-import { normalizeModelProviderCatalog, type ModelProvider, type ModelProviderCatalog } from "@/models/modelProviders";
+import {
+  normalizeModelProviderCatalog,
+  type ModelProvider,
+  type ModelProviderCatalog,
+} from "csgclaw-ui/internal/models/modelProviders.ts";
 
-vi.mock("@/api/modelProviders", () => ({ checkModelProvider: vi.fn(), fetchModelProviders: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/modelProviders.ts", () => ({
+  checkModelProvider: vi.fn(),
+  fetchModelProviders: vi.fn(),
+}));
 
 function pendingResponse<T>() {
   let resolve!: (value: T) => void;

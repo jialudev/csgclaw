@@ -1,5 +1,5 @@
-import { detectInitialTheme, parseThemeMode, resolveThemeMode } from "./theme";
-import { THEME_STORAGE_KEY } from "@/shared/storage/keys";
+import { detectInitialTheme, parseThemeMode, resolveThemeMode } from "csgclaw-ui/internal/shared/theme/theme.ts";
+import { THEME_STORAGE_KEY } from "csgclaw-ui/internal/shared/storage/keys.ts";
 
 afterEach(() => {
   vi.restoreAllMocks();

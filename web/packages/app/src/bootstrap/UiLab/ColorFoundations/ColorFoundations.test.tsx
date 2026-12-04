@@ -3,9 +3,9 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { ColorFoundations } from "./ColorFoundations";
 
-vi.mock("@/shared/styles/tokens.css?raw", async () => {
+vi.mock("csgclaw-ui/business-tokens.css?raw", async () => {
   const { readFileSync } = await import("node:fs");
-  return { default: readFileSync("src/shared/styles/tokens.css", "utf8") };
+  return { default: readFileSync("../csgclaw-ui/src/businessTokens.css", "utf8") };
 });
 
 describe("ColorFoundations", () => {

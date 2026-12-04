@@ -1,4 +1,4 @@
-import { createAttachmentDrafts } from "@/models/attachments";
+import { createAttachmentDrafts } from "csgclaw-ui/internal/models/attachments.ts";
 import {
   acknowledgeComposerDraftSaveFailure,
   composerDraftKey,

@@ -1,4 +1,4 @@
-import type { CloudAgent } from "@/models/cloudAgents";
+import type { CloudAgent } from "csgclaw-ui/internal/models/cloudAgents.ts";
 
 // Test fixture only; production discovery reads the server publication cache.
 export const cloudAgentFixture: readonly CloudAgent[] = [

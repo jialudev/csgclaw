@@ -2,16 +2,16 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import userEvent from "@testing-library/user-event";
 import type { SetStateAction } from "react";
 import { vi } from "vitest";
-import { createTranslator } from "@/shared/i18n";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import { TasksView } from "@/pages/TasksPage/components";
 import { CalendarMonth } from "@/pages/TasksPage/components/TasksView/ScheduleControls/CalendarMonth";
 import { ScheduledTaskFormFields } from "@/pages/TasksPage/components/TasksView/ScheduledTaskFormFields";
 import { TaskCreateDialog } from "@/pages/TasksPage/components/TasksView/TaskCreateDialog";
 import type { ScheduledTaskFormDraft, TaskCreateDraft } from "@/pages/TasksPage/components/TasksView/taskDialogTypes";
-import type { AgentLike } from "@/models/agents";
-import type { TranslateFn } from "@/models/conversations";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 import type { WorkspaceScheduledTask, WorkspaceScheduledTaskRun } from "@/models/scheduledTasks";
-import type { WorkspaceTask, WorkspaceTeam, WorkspaceTeamEvent } from "@/models/tasks";
+import type { WorkspaceTask, WorkspaceTeam, WorkspaceTeamEvent } from "csgclaw-ui/internal/models/tasks.ts";
 
 async function selectScheduleTime(trigger: string, hour: number, minute: number) {
   fireEvent.click(screen.getByRole("button", { name: trigger }));

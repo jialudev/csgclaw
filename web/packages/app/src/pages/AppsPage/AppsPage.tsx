@@ -1,4 +1,4 @@
-import { HubDetailPane } from "@/components/business/HubDetailPane";
+import { HubDetailPane } from "csgclaw-ui/business/HubDetailPane";
 import { useWorkspaceControllerContext } from "@/hooks/workspace";
 import { connectorViewProps } from "./connectorViewProps";
 

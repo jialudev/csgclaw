@@ -1,11 +1,11 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { vi, type Mock } from "vitest";
 import { WorkspaceTabPanels } from "@/pages/WorkspacePage/components/WorkspaceSidebar/WorkspaceTabPanels";
-import { WorkspacePaneTypes, WorkspaceTabs } from "@/models/routing";
-import { WORKSPACE_SECTION_ORDER_STORAGE_KEY } from "@/shared/storage/keys";
-import type { AgentLike } from "@/models/agents";
-import type { TranslateFn } from "@/models/conversations";
-import type { WorkspaceTask } from "@/models/tasks";
+import { WorkspacePaneTypes, WorkspaceTabs } from "csgclaw-ui/internal/models/routing.ts";
+import { WORKSPACE_SECTION_ORDER_STORAGE_KEY } from "csgclaw-ui/internal/shared/storage/keys.ts";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import type { WorkspaceTask } from "csgclaw-ui/internal/models/tasks.ts";
 import type { WorkspaceSidebarProps } from "@/hooks/workspace/contracts/sidebar";
 
 const labels: Record<string, string> = {

@@ -12,7 +12,7 @@ import {
   normalizeModelProviderCatalog,
   parseModelProviderModelsText,
   providerStatusTone,
-} from "@/models/modelProviders";
+} from "csgclaw-ui/internal/models/modelProviders.ts";
 
 it("preserves advertised reasoning levels and offers no guesses for unknown Codex models", () => {
   const catalog = normalizeModelProviderCatalog({

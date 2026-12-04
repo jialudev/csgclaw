@@ -1,4 +1,4 @@
-import { syntaxLanguageForFile } from "@/components/business/DocumentPreviewPanel";
+import { syntaxLanguageForFile } from "csgclaw-ui/business/DocumentPreviewPanel";
 
 describe("syntaxLanguageForFile", () => {
   it.each([

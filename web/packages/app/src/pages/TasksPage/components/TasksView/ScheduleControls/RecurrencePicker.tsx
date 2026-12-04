@@ -1,14 +1,14 @@
 import { Check, ChevronDown, ChevronRight } from "lucide-react";
 import { useRef, useState } from "react";
 import { PopoverContent, PopoverRoot, PopoverTrigger } from "@/components/ui";
-import type { TranslateFn } from "@/models/conversations";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 import {
   SCHEDULED_TASK_WEEKDAY_ORDER,
   scheduledTaskRecurrenceLabel,
   type ScheduledTaskRecurrence,
   weekdayLabel,
 } from "@/models/scheduledTasks";
-import { classNames } from "@/shared/lib/classNames";
+import { classNames } from "csgclaw-ui/internal/shared/lib/classNames.ts";
 import { handoffWheelToDialog, useWheelScroll } from "./useWheelScroll";
 import styles from "./ScheduleControls.module.css";
 

@@ -1,5 +1,5 @@
-import { get, readResponseText, resolveRequestPath, type ApiError } from "@/api/client";
-import type { AgentLike } from "@/models/agents";
+import { get, readResponseText, resolveRequestPath, type ApiError } from "csgclaw-ui/internal/api/client.ts";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
 
 export type SessionAgent = {
   id: string;

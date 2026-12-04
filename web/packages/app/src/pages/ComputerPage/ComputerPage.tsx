@@ -1,6 +1,6 @@
 import { useWorkspaceControllerContext } from "@/hooks/workspace";
 import { ComputerView } from "./components";
-import { useAgentRuntimes } from "@/components/business/AgentRuntimeSection/useAgentRuntimes";
+import { useAgentRuntimes } from "csgclaw-ui/business/AgentRuntimeSection";
 
 export function ComputerPage() {
   const controller = useWorkspaceControllerContext();

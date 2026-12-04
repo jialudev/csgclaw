@@ -3,8 +3,8 @@ import {
   isOfficialTemplate,
   templateInGroup,
   templateSourceLabelKey,
-} from "@/models/templateGroups";
-import type { HubTemplate } from "@/models/hubWorkspace";
+} from "csgclaw-ui/internal/models/templateGroups.ts";
+import type { HubTemplate } from "csgclaw-ui/internal/models/hubWorkspace.ts";
 
 const official: HubTemplate = { id: "agentichub/a", name: "a", namespace: "agentichub", source: { kind: "remote" } };
 const local: HubTemplate = { id: "local.a", name: "a", source: { kind: "local" } };

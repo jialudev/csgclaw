@@ -1,5 +1,9 @@
-import { diagnosticTimelineRows, diagnosticDefaultHiddenCategories, diagnosticHiddenCategory } from "./diagnostics";
-import { diagnosticLocalTime, diagnosticHiddenStats } from "./diagnostics";
+import {
+  diagnosticTimelineRows,
+  diagnosticDefaultHiddenCategories,
+  diagnosticHiddenCategory,
+} from "csgclaw-ui/internal/models/diagnostics.ts";
+import { diagnosticLocalTime, diagnosticHiddenStats } from "csgclaw-ui/internal/models/diagnostics.ts";
 import { describe, expect, it } from "vitest";
 import {
   selectDiagnostic,
@@ -11,8 +15,8 @@ import {
   diagnosticPhases,
   diagnosticReference,
   diagnosticFinal,
-} from "./diagnostics";
-import type { TurnDiagnostic } from "@/api/diagnostics";
+} from "csgclaw-ui/internal/models/diagnostics.ts";
+import type { TurnDiagnostic } from "csgclaw-ui/internal/api/diagnostics.ts";
 const record: TurnDiagnostic = {
   id: "d",
   room_id: "r",

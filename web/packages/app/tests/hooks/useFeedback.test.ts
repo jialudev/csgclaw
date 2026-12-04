@@ -1,10 +1,13 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
-import { readFeedbackStatus, submitFeedback } from "@/api/feedback";
-import { useFeedback } from "@/components/business/Feedback/useFeedback";
-import { readFeedbackDraft, saveFeedbackDraft } from "@/shared/storage/feedbackDraft";
+import { readFeedbackStatus, submitFeedback } from "csgclaw-ui/internal/api/feedback.ts";
+import { useFeedback } from "csgclaw-ui/internal/business/Feedback/useFeedback.ts";
+import { readFeedbackDraft, saveFeedbackDraft } from "csgclaw-ui/internal/shared/storage/feedbackDraft.ts";
 
-vi.mock("@/api/feedback", () => ({ submitFeedback: vi.fn(), readFeedbackStatus: vi.fn() }));
-vi.mock("@/shared/storage/feedbackDraft", () => ({ readFeedbackDraft: vi.fn(), saveFeedbackDraft: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/feedback.ts", () => ({ submitFeedback: vi.fn(), readFeedbackStatus: vi.fn() }));
+vi.mock("csgclaw-ui/internal/shared/storage/feedbackDraft.ts", () => ({
+  readFeedbackDraft: vi.fn(),
+  saveFeedbackDraft: vi.fn(),
+}));
 beforeEach(() => {
   vi.resetAllMocks();
   vi.mocked(readFeedbackDraft).mockResolvedValue(undefined);

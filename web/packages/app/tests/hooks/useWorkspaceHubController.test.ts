@@ -2,9 +2,9 @@ import { createElement, type ReactNode } from "react";
 import { act, renderHook } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { UseQueryResult } from "@tanstack/react-query";
-import { deleteHubTemplateRequest, publishHubTemplateToCommunityRequest } from "@/api/hub";
-import { workspaceQueryKeys } from "@/hooks/workspace/workspaceQueries";
-import { deleteSkillRequest, installRemoteSkillRequest } from "@/api/skills";
+import { deleteHubTemplateRequest, publishHubTemplateToCommunityRequest } from "csgclaw-ui/internal/api/hub.ts";
+import { workspaceQueryKeys } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
+import { deleteSkillRequest, installRemoteSkillRequest } from "csgclaw-ui/internal/api/skills.ts";
 import {
   nextWorkspaceSkillAfterDelete,
   useWorkspaceHubController,
@@ -12,13 +12,13 @@ import {
   workspaceHubMutationError,
 } from "@/hooks/workspace/useWorkspaceHubController";
 import { useWorkspaceHubSelection } from "@/hooks/workspace/useWorkspaceHubSelection";
-import type { HubTemplate } from "@/models/hubWorkspace";
-import type { SkillSummary } from "@/models/skillhub";
-import { createTranslator } from "@/shared/i18n";
+import type { HubTemplate } from "csgclaw-ui/internal/models/hubWorkspace.ts";
+import type { SkillSummary } from "csgclaw-ui/internal/models/skillhub.ts";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import { openCSGAuthGuardStub } from "../helpers/openCSGAuthGuard";
-import { TemplateInstructionsDraftProvider } from "@/components/business/HubDetailPane/TemplateInstructionsDraftProvider";
-import { useTemplateInstructionsEditor } from "@/components/business/HubDetailPane/useTemplateInstructionsEditor";
-import { replaceManagedAgentInstructions } from "@/models/templateInstructions";
+import { TemplateInstructionsDraftProvider } from "csgclaw-ui/internal/business/HubDetailPane/TemplateInstructionsDraftProvider.tsx";
+import { useTemplateInstructionsEditor } from "csgclaw-ui/internal/business/HubDetailPane/useTemplateInstructionsEditor.ts";
+import { replaceManagedAgentInstructions } from "csgclaw-ui/internal/models/templateInstructions.ts";
 
 function unloadIsProtected() {
   const event = new Event("beforeunload", { cancelable: true });
@@ -26,14 +26,16 @@ function unloadIsProtected() {
   return event.defaultPrevented;
 }
 
-vi.mock("@/api/hub", async () => ({
-  ...(await vi.importActual<typeof import("@/api/hub")>("@/api/hub")),
+vi.mock("csgclaw-ui/internal/api/hub.ts", async () => ({
+  ...(await vi.importActual<typeof import("csgclaw-ui/internal/api/hub.ts")>("csgclaw-ui/internal/api/hub.ts")),
   deleteHubTemplateRequest: vi.fn(),
   publishHubTemplateToCommunityRequest: vi.fn(),
 }));
 
-vi.mock("@/api/skills", async () => {
-  const actual = await vi.importActual<typeof import("@/api/skills")>("@/api/skills");
+vi.mock("csgclaw-ui/internal/api/skills.ts", async () => {
+  const actual = await vi.importActual<typeof import("csgclaw-ui/internal/api/skills.ts")>(
+    "csgclaw-ui/internal/api/skills.ts",
+  );
   return {
     ...actual,
     deleteSkillRequest: vi.fn(),

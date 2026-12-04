@@ -1,16 +1,19 @@
 import { useState } from "react";
-import { OpenCSGConnectionDialog, OpenCSGSwitchDialog } from "@/components/business/OpenCSGConnectionDialog";
+import {
+  OpenCSGConnectionDialog,
+  OpenCSGSwitchDialog,
+  useAuthLoginDialog,
+} from "csgclaw-ui/business/OpenCSGConnectionDialog";
 import { Button } from "@/components/ui";
 import { useWorkspaceControllerContext } from "@/hooks/workspace";
-import { isAuthenticated } from "@/models/auth";
+import { isAuthenticated } from "csgclaw-ui/internal/models/auth.ts";
 import {
   authEnvironmentDisplayLabel,
   authEnvironmentDraftFromStatus,
   defaultAuthEnvironmentDraft,
   type AuthEnvironmentDraft,
-} from "@/models/authEnvironment";
+} from "csgclaw-ui/internal/models/authEnvironment.ts";
 import { SettingsRow } from "./SettingsRow";
-import { useAuthLoginDialog } from "@/hooks/workspace/useAuthLoginDialog";
 import styles from "../SettingsPage.module.css";
 import accountSectionStyles from "./AccountSection.module.css";
 
@@ -19,7 +22,7 @@ export function AccountSection() {
   const sidebar = controller.sidebarProps;
   const [switchOpen, setSwitchOpen] = useState(false);
   const [switchTarget, setSwitchTarget] = useState<AuthEnvironmentDraft | null>(null);
-  const { loginDialog, openLoginDialog } = useAuthLoginDialog();
+  const { loginDialog, openLoginDialog } = useAuthLoginDialog({ sidebar, t: sidebar?.t ?? controller.t });
 
   if (!sidebar) {
     return null;

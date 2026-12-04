@@ -1,6 +1,6 @@
 import { act, render, screen } from "@testing-library/react";
-import { ResourceLoadMore } from "@/components/business/AgentDetails/ResourceLoadMore";
-import type { ResourceContinuation } from "@/hooks/workspace/useInfiniteAgentResources";
+import { ResourceLoadMore } from "csgclaw-ui/internal/business/AgentDetails/ResourceLoadMore/index.ts";
+import type { ResourceContinuation } from "csgclaw-ui/internal/hooks/workspace/useInfiniteAgentResources.ts";
 
 it("observes the profile scroll region and only loads eligible batches", () => {
   const callbacks: IntersectionObserverCallback[] = [];

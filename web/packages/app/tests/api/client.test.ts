@@ -1,4 +1,4 @@
-import { apiErrorBillingURL, get, type ApiError } from "@/api/client";
+import { apiErrorBillingURL, get, type ApiError } from "csgclaw-ui/internal/api/client.ts";
 
 describe("API client structured errors", () => {
   it("preserves stable error codes and safe fallback messages", async () => {

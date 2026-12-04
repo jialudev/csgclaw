@@ -1,9 +1,9 @@
-import { createTranslator } from "@/shared/i18n";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import { describe, expect, it } from "vitest";
-import { collaborationTranscript } from "@/models/collaborationTranscript";
-import { collaborationWork, collaborationWorkSummary } from "@/models/collaborationWork";
-import type { IMMessage } from "@/models/conversations";
-import type { TurnProgress } from "@/models/turnProgress";
+import { collaborationTranscript } from "csgclaw-ui/internal/models/collaborationTranscript.ts";
+import { collaborationWork, collaborationWorkSummary } from "csgclaw-ui/internal/models/collaborationWork.ts";
+import type { IMMessage } from "csgclaw-ui/internal/models/conversations.ts";
+import type { TurnProgress } from "csgclaw-ui/internal/models/turnProgress.ts";
 
 const lease = { id: "dev", name: "Developer", roomID: "room", requestID: "request", leaseID: "lease", canStop: true };
 function message(status = "running", items: TurnProgress["items"] = []): IMMessage {

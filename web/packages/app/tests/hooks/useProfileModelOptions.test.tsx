@@ -1,12 +1,14 @@
 import { useState, type ReactNode } from "react";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fetchAgentProfileModels } from "@/api/agents";
+import { fetchAgentProfileModels } from "csgclaw-ui/internal/api/agents.ts";
 import { useProfileModelOptions } from "@/hooks/workspace/useProfileModelOptions";
-import type { AgentDraft } from "@/models/agents";
+import type { AgentDraft } from "csgclaw-ui/internal/models/agents.ts";
 
-vi.mock("@/api/agents", async () => {
-  const actual = await vi.importActual<typeof import("@/api/agents")>("@/api/agents");
+vi.mock("csgclaw-ui/internal/api/agents.ts", async () => {
+  const actual = await vi.importActual<typeof import("csgclaw-ui/internal/api/agents.ts")>(
+    "csgclaw-ui/internal/api/agents.ts",
+  );
   return {
     ...actual,
     fetchAgentProfileModels: vi.fn(),

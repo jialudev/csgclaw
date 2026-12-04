@@ -5,7 +5,7 @@ import { defineConfig } from "vite";
 import type { PluginOption } from "vite";
 import path from "node:path";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { pdfjsAssets } from "./vite.pdfjs-assets";
+import { csgclawBusinessAssets } from "csgclaw-ui/vite";
 
 const staticDistDir = path.resolve(__dirname, "../../static-dist");
 
@@ -43,7 +43,7 @@ export default defineConfig(({ command }) => ({
   plugins: [
     tailwindcss(),
     react(),
-    pdfjsAssets(),
+    csgclawBusinessAssets(),
     keepStaticDistPlaceholderPlugin,
     command === "serve" &&
       checker({
@@ -78,10 +78,9 @@ export default defineConfig(({ command }) => ({
     rolldownOptions: {
       input: {
         app: path.resolve(__dirname, "index.html"),
-        "sse-shared-worker": path.resolve(__dirname, "src/shared/realtime/sseSharedWorker.ts"),
       },
       output: {
-        entryFileNames: (chunk) => (chunk.name === "sse-shared-worker" ? "[name].js" : "assets/[name]-[hash].js"),
+        entryFileNames: "assets/[name]-[hash].js",
         chunkFileNames: "assets/[name]-[hash].js",
         assetFileNames: "assets/[name]-[hash][extname]",
         manualChunks,

@@ -1,14 +1,14 @@
-import { pickLocalDirectoryPath } from "@/components/business/ProfileControls/runtimeOptionDirectoryPicker";
-import { TASK_DIRECTORIES_STORAGE_KEY } from "@/shared/storage/keys";
+import { pickLocalDirectoryPath } from "csgclaw-ui/internal/business/ProfileControls/runtimeOptionDirectoryPicker.ts";
+import { TASK_DIRECTORIES_STORAGE_KEY } from "csgclaw-ui/internal/shared/storage/keys.ts";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { TaskConfigurationToolbar } from "@/components/business/TaskConfigurationToolbar";
+import { TaskConfigurationToolbar } from "csgclaw-ui/business/TaskConfigurationToolbar";
 import { WorkspaceControllerProvider } from "@/hooks/workspace";
 import type { WorkspaceController } from "@/hooks/workspace";
-import type { TaskConfiguration } from "@/models/taskConfiguration";
+import type { TaskConfiguration } from "csgclaw-ui/internal/models/taskConfiguration.ts";
 
-vi.mock("@/components/business/ProfileControls/runtimeOptionDirectoryPicker", () => ({
+vi.mock("csgclaw-ui/internal/business/ProfileControls/runtimeOptionDirectoryPicker.ts", () => ({
   pickLocalDirectoryPath: vi.fn(),
 }));
 

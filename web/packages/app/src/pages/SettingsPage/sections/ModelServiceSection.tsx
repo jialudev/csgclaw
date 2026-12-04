@@ -1,4 +1,4 @@
-import { ModelProviderSettings } from "@/components/business/ModelProviderSettings";
+import { ModelProviderSettings } from "csgclaw-ui/business/ModelProviderSettings";
 import { useWorkspaceControllerContext } from "@/hooks/workspace";
 import { SettingsRow } from "./SettingsRow";
 import styles from "../SettingsPage.module.css";

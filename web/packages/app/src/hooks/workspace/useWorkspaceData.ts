@@ -1,8 +1,8 @@
 import { useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { fetchAgents, fetchManagerProfile } from "@/api/agents";
-import type { FetchAgentsOptions } from "@/api/agents";
-import type { FetchVersionOptions } from "@/api/app";
+import { fetchAgents, fetchManagerProfile } from "csgclaw-ui/internal/api/agents.ts";
+import type { FetchAgentsOptions } from "csgclaw-ui/internal/api/agents.ts";
+import type { FetchVersionOptions } from "csgclaw-ui/internal/api/app.ts";
 import {
   fetchWorkspaceAppVersion,
   fetchWorkspaceBootstrapConfig,
@@ -16,12 +16,12 @@ import {
   useWorkspaceManagerProfileQuery,
   useWorkspaceUpgradeStatusQuery,
   workspaceQueryKeys,
-} from "./workspaceQueries";
-import { fetchHubTemplates } from "@/api/hub";
-import type { AgentLike, AgentProfileLike } from "@/models/agents";
-import type { IMData } from "@/models/conversations";
-import type { HubTemplate } from "@/models/hubWorkspace";
-import type { UpgradeStatus } from "@/models/upgradeStatus";
+} from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
+import { fetchHubTemplates } from "csgclaw-ui/internal/api/hub.ts";
+import type { AgentLike, AgentProfileLike } from "csgclaw-ui/internal/models/agents.ts";
+import type { IMData } from "csgclaw-ui/internal/models/conversations.ts";
+import type { HubTemplate } from "csgclaw-ui/internal/models/hubWorkspace.ts";
+import type { UpgradeStatus } from "csgclaw-ui/internal/models/upgradeStatus.ts";
 import type { WorkspaceQueryData } from "./types";
 import { useWorkspaceUiStore } from "./workspaceUiStore";
 import { useWorkspaceModelProviderCatalog } from "./useWorkspaceModelProviderCatalog";

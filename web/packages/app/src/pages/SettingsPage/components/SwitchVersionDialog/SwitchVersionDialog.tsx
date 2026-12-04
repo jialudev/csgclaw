@@ -10,8 +10,8 @@ import {
   DialogRoot,
   DialogTitle,
 } from "@/components/ui";
-import type { TranslateFn } from "@/models/conversations";
-import type { UpgradeChannel } from "@/models/upgradeStatus";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import type { UpgradeChannel } from "csgclaw-ui/internal/models/upgradeStatus.ts";
 import styles from "./SwitchVersionDialog.module.css";
 
 export type SwitchVersionDialogProps = {

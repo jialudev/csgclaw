@@ -1,20 +1,29 @@
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { errorMessage as apiErrorMessage } from "@/api/client";
-import { deleteHubTemplateRequest, publishHubTemplateToCommunityRequest } from "@/api/hub";
-import { deleteSkillRequest, fetchSkills, installRemoteSkillRequest, uploadSkillArchive } from "@/api/skills";
-import { useSkillUpdatePrompt, useSkillUpdatesQuery } from "./useSkillUpdates";
-import type { SkillUpdateInfo, SkillUpdateMode } from "@/models/skillUpdates";
-import { hasDifferentSkillOrigin } from "@/models/skillUpdates";
-import { hubTemplateFullName, isDeletableHubTemplate, isVisibleInHubTemplateList } from "@/models/hubWorkspace";
-import type { HubTemplate } from "@/models/hubWorkspace";
-import { isReadonlySkill, remoteSkillInstallName } from "@/models/skillhub";
-import type { SkillSummary } from "@/models/skillhub";
-import { localizeAPIError, localizeAPIErrorWithDiagnostics } from "@/shared/i18n";
+import { errorMessage as apiErrorMessage } from "csgclaw-ui/internal/api/client.ts";
+import { deleteHubTemplateRequest, publishHubTemplateToCommunityRequest } from "csgclaw-ui/internal/api/hub.ts";
+import {
+  deleteSkillRequest,
+  fetchSkills,
+  installRemoteSkillRequest,
+  uploadSkillArchive,
+} from "csgclaw-ui/internal/api/skills.ts";
+import { useSkillUpdatePrompt, useSkillUpdatesQuery } from "csgclaw-ui/internal/hooks/workspace/useSkillUpdates.ts";
+import type { SkillUpdateInfo, SkillUpdateMode } from "csgclaw-ui/internal/models/skillUpdates.ts";
+import { hasDifferentSkillOrigin } from "csgclaw-ui/internal/models/skillUpdates.ts";
+import {
+  hubTemplateFullName,
+  isDeletableHubTemplate,
+  isVisibleInHubTemplateList,
+} from "csgclaw-ui/internal/models/hubWorkspace.ts";
+import type { HubTemplate } from "csgclaw-ui/internal/models/hubWorkspace.ts";
+import { isReadonlySkill, remoteSkillInstallName } from "csgclaw-ui/internal/models/skillhub.ts";
+import type { SkillSummary } from "csgclaw-ui/internal/models/skillhub.ts";
+import { localizeAPIError, localizeAPIErrorWithDiagnostics } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import { confirmWithFocusRecovery } from "@/shared/platform/confirm";
-import { workspaceQueryKeys } from "./workspaceQueries";
+import { workspaceQueryKeys } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
 import { useWorkspaceHubSelection } from "./useWorkspaceHubSelection";
-import { TemplateInstructionsDraftContext } from "@/components/business/HubDetailPane/templateInstructionsDraftStore";
+import { TemplateInstructionsDraftContext } from "csgclaw-ui/internal/business/HubDetailPane/templateInstructionsDraftStore.ts";
 import type { UseWorkspaceHubControllerArgs } from "./types";
 
 type WorkspaceHubSelection = ReturnType<typeof useWorkspaceHubSelection>;

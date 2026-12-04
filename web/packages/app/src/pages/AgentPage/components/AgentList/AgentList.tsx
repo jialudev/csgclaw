@@ -1,5 +1,5 @@
 import agentListStyles from "./AgentList.module.css";
-import { SHOW_AGENT_LIFECYCLE_ACTIONS } from "@/shared/constants/agents";
+import { SHOW_AGENT_LIFECYCLE_ACTIONS } from "csgclaw-ui/internal/shared/constants/agents.ts";
 import {
   agentProfileConfig,
   canStartAgent,
@@ -15,14 +15,14 @@ import {
   isAgentRestartNeeded,
   isAgentUpgradeNeeded,
   isNotificationBotAgent,
-} from "@/models/agents";
-import { AgentIcon, PlayIcon, StopIcon, TrashIcon, WrenchIcon } from "@/components/business/Icons";
+} from "csgclaw-ui/internal/models/agents.ts";
+import { AgentIcon, PlayIcon, StopIcon, TrashIcon, WrenchIcon } from "csgclaw-ui/business/Icons";
 import { IconButton, StatusBadge, InlineError, Button, Tooltip } from "@/components/ui";
-import { AgentAvatarContent } from "@/components/business/AgentAvatar";
-import { avatarFallbackText } from "@/shared/avatar";
-import { providerNameForProviderID } from "@/models/modelProviders";
-import type { AgentLike } from "@/models/agents";
-import type { IMConversation, TranslateFn } from "@/models/conversations";
+import { AgentAvatarContent } from "csgclaw-ui/business/AgentAvatar";
+import { avatarFallbackText } from "csgclaw-ui/internal/shared/avatar.ts";
+import { providerNameForProviderID } from "csgclaw-ui/internal/models/modelProviders.ts";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
+import type { IMConversation, TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 
 type VoidOrPromise = void | Promise<void>;
 type AgentActionHandler = (item: AgentLike) => VoidOrPromise;

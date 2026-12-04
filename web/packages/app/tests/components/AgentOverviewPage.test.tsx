@@ -4,43 +4,46 @@ import { useState } from "react";
 import { MemoryRouter, useLocation, useNavigate } from "react-router-dom";
 import type { UseQueryResult } from "@tanstack/react-query";
 import { WorkspaceControllerProvider, type WorkspaceController } from "@/hooks/workspace";
-import { useWorkspaceHubTemplateQuery, useWorkspaceHubTemplatesQuery } from "@/hooks/workspace/workspaceQueries";
-import type { HubTemplate } from "@/models/hubWorkspace";
-import type { AgentLike } from "@/models/agents";
-import type { WorkspaceTeam } from "@/models/tasks";
+import {
+  useWorkspaceHubTemplateQuery,
+  useWorkspaceHubTemplatesQuery,
+} from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
+import type { HubTemplate } from "csgclaw-ui/internal/models/hubWorkspace.ts";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
+import type { WorkspaceTeam } from "csgclaw-ui/internal/models/tasks.ts";
 import { AgentOverviewPage } from "@/pages/AgentOverviewPage/AgentOverviewPage";
-import { createTranslator } from "@/shared/i18n";
-import { CLOUD_AGENTS_STORAGE_KEY, PINNED_ENTITIES_STORAGE_KEY } from "@/shared/storage/keys";
-import { RELAY_PUBLICATIONS_CHANGED_EVENT } from "@/shared/constants/relay";
-import { fetchCloudAgentTemplate, fetchRelayCatalog, fetchCloudProfile } from "@/api/relay";
-import { fetchConversationResourceBatch } from "@/api/agentResources";
-import * as hubAPI from "@/api/hub";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
+import { CLOUD_AGENTS_STORAGE_KEY, PINNED_ENTITIES_STORAGE_KEY } from "csgclaw-ui/internal/shared/storage/keys.ts";
+import { RELAY_PUBLICATIONS_CHANGED_EVENT } from "csgclaw-ui/internal/shared/constants/relay.ts";
+import { fetchCloudAgentTemplate, fetchRelayCatalog, fetchCloudProfile } from "csgclaw-ui/internal/api/relay.ts";
+import { fetchConversationResourceBatch } from "csgclaw-ui/internal/api/agentResources.ts";
+import * as hubAPI from "csgclaw-ui/internal/api/hub.ts";
 import { cloudAgentFixture } from "../helpers/cloudAgentFixture";
-import { paneFromLocation } from "@/models/routing";
+import { paneFromLocation } from "csgclaw-ui/internal/models/routing.ts";
 import { createQueryWrapper } from "../helpers/queryClient";
 
 vi.mock("@/api/cloudFavorites", () => ({
   fetchCloudFavorites: vi.fn().mockResolvedValue([]),
   updateCloudFavorite: vi.fn().mockResolvedValue([]),
 }));
-vi.mock("@/api/relay", () => ({
+vi.mock("csgclaw-ui/internal/api/relay.ts", () => ({
   fetchRelayCatalog: vi.fn(),
   fetchCloudAgentTemplate: vi.fn(),
   fetchCloudProfile: vi.fn(),
 }));
-vi.mock("@/api/agentResources", () => ({ fetchConversationResourceBatch: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/agentResources.ts", () => ({ fetchConversationResourceBatch: vi.fn() }));
 beforeEach(() => {
   vi.mocked(fetchRelayCatalog).mockResolvedValue([]);
   vi.mocked(fetchCloudAgentTemplate).mockResolvedValue(null);
 });
 
-vi.mock("@/hooks/workspace/workspaceQueries", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/hooks/workspace/workspaceQueries")>()),
+vi.mock("csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts")>()),
   useWorkspaceHubTemplatesQuery: vi.fn(),
   useWorkspaceHubTemplateQuery: vi.fn(),
 }));
 
-vi.mock("@/components/business/HubDetailPane", () => ({
+vi.mock("csgclaw-ui/business/HubDetailPane", () => ({
   HubDetailPane: ({
     hub,
     inlineTemplateDetail,
@@ -504,8 +507,8 @@ describe("agent overview guidance and template loading", () => {
 
   it("removes an unlisted remote template and closes its detail after window focus", async () => {
     const { useWorkspaceHubTemplatesQuery: useActualQuery } = await vi.importActual<
-      typeof import("@/hooks/workspace/workspaceQueries")
-    >("@/hooks/workspace/workspaceQueries");
+      typeof import("csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts")
+    >("csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts");
     vi.mocked(useWorkspaceHubTemplatesQuery).mockImplementation(useActualQuery);
     const remote: HubTemplate = {
       ...template,

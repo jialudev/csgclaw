@@ -6,20 +6,18 @@
 
 ## 范围
 
-`csgclaw-ui` 放仅依赖 React 和组件库主题即可使用的组件，例如按钮、表单控件、弹窗、徽标和错误提示。应用图标和跨页面共用的产品展示放在 App 的 `src/components/business`，例如 `Icons` 和 `PanelEmptyState`。页面专用布局由所属页面维护。App 的 `src/components/ui/index.ts` 只转发组件库导出，组件包的集成测试放在 `app/tests/components`。
-
-带业务语义的共享组件放在 `src/components/business`。页面私有组件放在所属页面目录下。
+`csgclaw-ui/src/components/` 维护基础控件和主题，`csgclaw-ui/src/business/` 维护可复用的 CSGClaw 业务组件。页面专用布局由所属页面维护。App 的 `src/components/ui/index.ts` 转发基础控件，组件集成测试放在 `app/tests/components` 和 `app/tests/business`。
 
 ## 组件分层原则
 
 项目内业务功能应优先使用已有组件库，而不是在页面里重复实现基础交互或样式：
 
 1. 页面和 feature 优先组合 `csgclaw-ui` 与现有业务组件。
-2. `src/components/business` 可以组合 UI 基础件、业务文案、业务状态和动作，但不应重新发明基础控件。
+2. `csgclaw-ui/src/business` 可以组合 UI 基础件、业务文案、业务状态和动作，但不应重新发明基础控件。
 3. 可复用基础件放进 `csgclaw-ui`，使用组件库主题 token。业务组件迁移按前端开发规范评估。
 4. Radix primitive 是组件库的交互底座，不是业务页面的默认直接依赖。
 
-如果一个页面需要新的、强业务定制的 UI，可以先放在页面私有组件里实现。有实际的跨页面复用后，可以抽到 `src/components/business`。通用部分的 props 和主题契约稳定后，可以迁到 `csgclaw-ui`。抽取时同步更新本规范或 `docs/tech/web/development.md` 中的样式/组件规则。
+如果一个页面需要新的、强业务定制的 UI，可以先放在页面私有组件里实现。有实际的跨页面复用后，可以抽到 `csgclaw-ui/src/business`。通用控件的 props 和主题契约稳定后，可以迁到 `csgclaw-ui/src/components`。抽取时同步更新本规范或 `docs/tech/web/development.md` 中的样式/组件规则。
 
 ## 组件包结构
 
@@ -31,12 +29,12 @@
 
 ## 样式
 
-- 颜色、圆角、阴影、focus ring 和共享层级值优先使用 `src/shared/styles/tokens.css` 里的 token。
+- 颜色、圆角、阴影、focus ring 和共享层级值优先使用 `csgclaw-ui/src/businessTokens.css` 里的 token。
 - 自有样式和动画使用同目录 CSS Modules；UI 样式不使用 `:global`、组件内主题选择器或 `!important`。
 - 少量布局细节可以使用 Tailwind CSS utility class；稳定组件样式应使用组件自己的 class name。
 - token 已存在时，不要在 UI 组件里使用裸的全局颜色、阴影或 z-index 值。
 - UI 基础件应保持足够中性，便于跨页面复用。业务专属布局和文案留在 `src/components/ui` 之外。
-- 明暗主题和共享状态角色统一在 `shared/styles/tokens.css` 管理；Tailwind 用于少量布局。
+- 明暗主题和共享状态角色统一在 `csgclaw-ui/src/businessTokens.css` 管理；Tailwind 用于少量布局。
 - 已有根节点和内容布局 class 仅在业务仍使用时作为兼容钩子保留，不覆盖基础控件的颜色、字体或状态；新增组合使用 props 和调用方布局 wrapper。
 - Combobox 在 UI 库内部复用选择控件的视觉模块；业务代码导入组件入口，不导入私有 stylesheet。
 
@@ -88,7 +86,7 @@
 
 弹层默认 Portal 到 document body，逃逸滚动容器裁切。在 Dialog 内使用嵌套 modal 焦点范围；Escape 保留父弹窗，Tab 回到弹窗内的下一项。contentProps.portalContainer 可指定不会裁切内容的宿主。保持视口碰撞处理，用 UI Lab 验收长列表、窄屏和弹窗焦点。
 
-`components/business/AgentModelFields` 负责提供商信息、认证保护和切换模型规则；ModelPicker 负责失效旧模型的保留与提示。创建弹窗和详情共用这些业务字段，基础 Combobox 不依赖业务 catalog。
+`csgclaw-ui/src/business/AgentModelFields` 负责提供商信息、认证保护和切换模型规则；ModelPicker 负责失效旧模型的保留与提示。创建弹窗和详情共用这些业务字段，基础 Combobox 不依赖业务 catalog。
 
 Field 向 TextInput、TextArea、SelectTrigger 和 Combobox 传递 label/control ID、hint/error 描述、invalid 和 required 可访问状态；显式 ID 与名称优先。Field 的 required 用于字段标记，需要原生校验时同时设置控件 required。一个 Field 对应一个逻辑控件。
 
@@ -96,7 +94,7 @@ Field 向 TextInput、TextArea、SelectTrigger 和 Combobox 传递 label/control
 
 TextInput、TextArea 管理自己的样式，Field 管理标签、提示和字段错误。整张表单或面板的错误用 `InlineError`。紧凑输入使用 `size="sm"`，组合搜索容器负责边框和背景时使用 `variant="plain"`。
 
-PanelHeader 提供内容与 actions 布局，EmptyState 提供标题、描述和操作，SegmentedControl 提供命名单选组及键盘导航。业务文案和持久化留给调用方。菜单表面、hover/selected、Tooltip 和 Dialog 背景颜色通过 shared/styles/tokens.css 的语义 token 管理。
+PanelHeader 提供内容与 actions 布局，EmptyState 提供标题、描述和操作，SegmentedControl 提供命名单选组及键盘导航。业务文案和持久化留给调用方。菜单表面、hover/selected、Tooltip 和 Dialog 背景颜色通过 csgclaw-ui/src/businessTokens.css 的语义 token 管理。
 
 在 web/packages/app 运行 `corepack pnpm ui:lab`，打开独立 ui-lab.html 展示生产组件和真实工作区 CSS 的组合场景；无需应用数据，也不进入生产构建。
 

@@ -7,8 +7,8 @@ import {
   workspaceAgentsRefetchInterval,
   workspaceAgentsStartupRefetchInterval,
   workspaceMCPServersRefetchInterval,
-} from "@/hooks/workspace/workspaceQueries";
-import type { AgentLike } from "@/models/agents";
+} from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
 
 const manager = (status: string): AgentLike => ({
   id: "u-manager",

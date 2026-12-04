@@ -8,7 +8,7 @@ import {
   saveComposerDraft,
   subscribeToComposerDraft,
 } from "@/shared/storage/composerDrafts";
-import type { ComposerAttachmentDraft } from "@/models/attachments";
+import type { ComposerAttachmentDraft } from "csgclaw-ui/internal/models/attachments.ts";
 
 type ComposerDraft<Content> = { content: Content; attachments: ComposerAttachmentDraft[] };
 

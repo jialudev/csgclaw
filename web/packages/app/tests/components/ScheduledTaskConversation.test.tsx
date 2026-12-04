@@ -1,10 +1,10 @@
 import { act, renderHook } from "@testing-library/react";
 import { WorkspaceControllerProvider, type WorkspaceController } from "@/hooks/workspace";
-import { sendMessageRequest } from "@/api/im";
+import { sendMessageRequest } from "csgclaw-ui/internal/api/im.ts";
 import { useScheduledTaskConversation } from "@/pages/TasksPage/useScheduledTaskConversation";
-import { createTranslator } from "@/shared/i18n";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import type { ReactNode } from "react";
-vi.mock("@/api/im", () => ({ sendMessageRequest: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/im.ts", () => ({ sendMessageRequest: vi.fn() }));
 function setup(model = "test-model") {
   const create = vi.fn().mockResolvedValue({ id: "new-manager-task" });
   const open = vi.fn();

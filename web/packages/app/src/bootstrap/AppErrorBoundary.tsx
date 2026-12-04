@@ -1,6 +1,6 @@
 import React from "react";
 import { Button } from "@/components/ui";
-import { createTranslator, detectInitialLocale } from "@/shared/i18n";
+import { createTranslator, detectInitialLocale } from "csgclaw-ui/internal/shared/i18n/index.ts";
 
 type AppErrorBoundaryProps = {
   children: React.ReactNode;

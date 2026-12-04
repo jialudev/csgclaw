@@ -6,14 +6,14 @@ import {
   streamAgentSessionResponse,
   type SessionAgent,
 } from "@/api/agentSessions";
-import { errorMessage } from "@/api/client";
+import { errorMessage } from "csgclaw-ui/internal/api/client.ts";
 import {
   agentSessionConversationLabel,
   createAgentSessionID,
   isValidAgentSessionID,
   type AgentSessionMessage,
 } from "@/models/agentSessions";
-import type { TranslateFn } from "@/models/conversations";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 import {
   findSessionRecord,
   loadSessionDemoStorage,
@@ -21,7 +21,7 @@ import {
   upsertSessionRecord,
   type SessionDemoStorageState,
 } from "@/pages/SessionDemoPage/sessionDemoStorage";
-import { SESSION_DEMO_STORAGE_KEY } from "@/shared/storage/keys";
+import { SESSION_DEMO_STORAGE_KEY } from "csgclaw-ui/internal/shared/storage/keys.ts";
 
 export type SessionDemoTransport = {
   listAgents: typeof fetchSessionAgents;

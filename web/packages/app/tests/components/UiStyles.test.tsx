@@ -58,7 +58,7 @@ test.each(["light", "dark"])("legacy workspace skins cannot restyle managed cont
       </section>
     </div>,
   );
-  const legacyCSS = ["src/pages/WorkspacePage/components/WorkspaceModals/WorkspaceModals.css"].flatMap((file) =>
+  const legacyCSS = ["../csgclaw-ui/src/businessStyles/workspace/WorkspaceModals.css"].flatMap((file) =>
     styleRules(stylesheetSource(resolve(file)).replace(/:global\(([^()]*)\)/g, "$1")),
   );
   const managed = [

@@ -1,6 +1,6 @@
 import { useWorkspaceControllerContext } from "@/hooks/workspace";
 import { HumanDetailPane } from "./components";
-import { useWorkspaceDialogs } from "@/hooks/workspace/useWorkspaceDialogs";
+import { useWorkspaceDialogs } from "csgclaw-ui/internal/hooks/workspace/useWorkspaceDialogs.ts";
 import { DialogRoot, DialogContent, DialogHeader, DialogTitle, DialogCloseButton } from "@/components/ui";
 
 export function HumanPage() {

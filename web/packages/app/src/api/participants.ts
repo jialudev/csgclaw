@@ -1,5 +1,5 @@
-import { patch } from "@/api/client";
-import type { IMUser } from "@/models/conversations";
+import { patch } from "csgclaw-ui/internal/api/client.ts";
+import type { IMUser } from "csgclaw-ui/internal/models/conversations.ts";
 
 export type ParticipantResponse = {
   channel_user_ref?: string | null;

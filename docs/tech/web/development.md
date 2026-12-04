@@ -38,7 +38,7 @@ pnpm --dir web install --frozen-lockfile
 
 ## Scope
 
-- Keep frontend source in `web/packages/app/src`.
+- Keep application source in `web/packages/app/src`.
 - Treat `web/static-dist` as generated output for Go embedding.
 - Prefer local conventions already present in `web/packages/app` before adding new patterns or dependencies.
 
@@ -52,6 +52,7 @@ pnpm --dir web install --frozen-lockfile
 
 ## Static Assets And Deployment Paths
 
+- Shared avatars, icons, model provider logos, and PDF preview assets are served by `csgclawBusinessAssets()` from `csgclaw-ui/vite`.
 - Reference `web/packages/app/public` assets with deployment-relative paths, for example `brand/logo.svg` or `icons/users.svg`.
 - Do not use root-absolute public asset URLs such as `/brand/...`, `/icons/...`, or `/favicon.ico`; cloud deployments may serve the Web UI from a subpath.
 - For bundled `src` assets, use ESM imports or `new URL("./asset.svg", import.meta.url)`.
@@ -81,7 +82,6 @@ Use this map when creating, moving, or reorganizing files under `web/packages/ap
 | `src/models/`                      | Pure data shaping, formatting, parsing, routing helpers, and domain helpers that are shared or independently testable.                      | React hooks, browser storage, fetch calls, or UI state.                  |
 | `src/hooks/`                       | Reusable React hooks that compose shared app data or controller state.                                                                      | Hooks owned by one page only; keep those beside that page.               |
 | `src/components/ui/`               | A forwarding entrypoint for `csgclaw-ui`.                                                              | Component implementations or stylesheets.                  |
-| `src/components/business/`         | Cross-page app-aware components that combine UI primitives with business labels, state, actions, or API data.                               | Components used by only one page.                                        |
 | `src/pages/<PageName>/`            | Route screens and modules owned by one page.                                                                                                | Cross-page abstractions before real reuse exists.                        |
 | `src/pages/<PageName>/components/` | Components private to that page.                                                                                                            | Imports from another page's private modules.                             |
 | `src/shared/constants/`            | Small, named constant modules for stable cross-cutting contracts such as API endpoints, agent defaults, or structured message type strings. | A single catch-all constants file, page-private values, or domain logic. |
@@ -115,8 +115,8 @@ If a subdirectory later needs its own rules, add a short README in that subdirec
 ## Shared Components
 
 - Build reusable UI in `web/packages/csgclaw-ui/src/components/`. The app's `src/components/ui/index.ts` only re-exports the package.
-- Use `src/components/business/` for cross-page compositions that still depend on app state, business rules, product presentation, or assets. App icons belong in `src/components/business/Icons/`. Keep page-only components with their page.
-- Review business components as they are changed. Move a component or its reusable parts into `csgclaw-ui` once they work through props and package theme tokens, independently of app APIs, hooks, routes, translations, and assets. Keep the app-specific composition with its owning feature.
+- Put shared CSGClaw feature views in `web/packages/csgclaw-ui/src/business/`. Keep route assembly, workspace controllers and page-specific composition in the app.
+- Supply host state and actions through props or `BusinessWorkspaceProvider`. Keep business API modules and models in the package when its views use them. The UI package must resolve without the app.
 - Check the UI package and existing business components before adding base button, form, select, overlay, or tooltip interactions.
 - If shared components do not fit, prefer a page- or feature-private component near the owner before introducing new shared surface area. Promote it later only after reuse or a stable interaction contract is clear.
 - Follow `docs/tech/web/ui-components.md` when adding or changing UI primitives, Radix wrappers, form controls, overlay layers, or component-library exports. Also read it when deciding whether to use an existing component, wrap a Radix primitive, or extract a new local component.
@@ -150,7 +150,7 @@ src/pages/WorkspacePage/components/
 
 - Use the `@/` alias for shared app modules.
 - Use relative imports for files inside the same feature or page package.
-- Import shared components from package entrypoints, for example `@/components/ui` or `@/components/business/ProfileControls`.
+- Import shared components from package entrypoints, for example `@/components/ui` or `csgclaw-ui/business/ProfileControls`.
 - Do not add compatibility re-export folders for old paths after moving a component; update callers instead.
 - Avoid importing page-private modules from another page. Promote truly shared code first.
 
@@ -167,7 +167,7 @@ src/pages/WorkspacePage/components/
 - Keep CSS class names tied to component or feature semantics. Existing public layout hooks remain during the workspace migration; do not use them to override another control's skin or state.
 - Legacy native-input and disabled-button skins exclude `data-csg-control` elements. A library control owns its own variant, focus, invalid, loading and disabled styling; preserve this boundary when editing legacy CSS.
 - Do not put page-specific styles in `src/shared/styles/`.
-- Cross-component overlay layers must use the z-index tokens in `src/shared/styles/tokens.css`; see `docs/tech/web/ui-components.md` for the modal, popover, portal, and tooltip layering model.
+- Cross-component overlay layers must use the z-index tokens in `web/packages/csgclaw-ui/src/businessTokens.css`; see `docs/tech/web/ui-components.md` for the modal, popover, portal, and tooltip layering model.
 - These styling rules are progressive for new files and new component work. Existing files that do not yet follow this order do not need churn-only rewrites; when a single file is already being functionally refactored, it is reasonable to move that file's touched styles toward this order.
 
 ## State And Data
@@ -195,7 +195,7 @@ src/pages/WorkspacePage/components/
 - Preserve structured API errors through the controller layer and localize them with `localizeAPIError`; do not discard `error.code` before localization.
 - Convert raw API responses into app-facing shapes before they reach broad UI code when the conversion is reused, non-trivial, or needs regression coverage. Put those pure helpers in `src/models/<domain>.ts` or a focused model module.
 - Route pages or page-owned hooks should compose data loading, mutations, loading/error/empty state, and page-specific defaults. Keep this orchestration near the route until another page needs the same behavior.
-- Shared components should receive already-shaped props or focused callbacks. They may display business state, but they should not fetch directly unless they are intentionally app-aware components in `src/components/business/` with a documented cross-page use.
+- Shared components should receive already-shaped props or focused callbacks. They may display business state, but they should not fetch directly unless they own a reusable CSGClaw feature in `csgclaw-ui/src/business/`.
 - UI primitives in `csgclaw-ui` receive data through props. Their dependencies stay inside the package and its declared libraries.
 - Realtime events, polling, and shared subscriptions belong in `src/shared/realtime/` or in a page-owned hook when only one page consumes them. Normalize realtime payloads through the same model helpers used by HTTP data when possible.
 - Keep mutation flows explicit: call the API at the page/controller layer, update local or shared state in one place, and surface loading, disabled, and error states through props. Use optimistic updates only when rollback behavior is clear.

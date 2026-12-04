@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useGlobalNotice } from "@/components/ui";
-import type { TranslateFn } from "@/models/conversations";
-import { errorMessage } from "@/api/client";
-import { localizeAPIError } from "@/shared/i18n";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import { errorMessage } from "csgclaw-ui/internal/api/client.ts";
+import { localizeAPIError } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import {
   createMCPServerRequest,
   deleteMCPServerRequest,
@@ -12,11 +12,21 @@ import {
   probeMCPServerRequest,
   syncMCPServerSource,
   updateMCPServerRequest,
-} from "@/api/mcp";
+} from "csgclaw-ui/internal/api/mcp.ts";
 import { resolveHubListSelection } from "@/models/hubSelection";
-import { mcpManagedKnowledgeBaseSource, mcpServersFromCatalogResponse } from "@/models/mcp";
-import type { MCPProbeResult, MCPServer, MCPServerPayload, MCPServerSourceStatus, RemoteMCPServer } from "@/models/mcp";
-import { workspaceQueryKeys, useWorkspaceMCPServersQuery, useWorkspaceRemoteMCPServersQuery } from "./workspaceQueries";
+import { mcpManagedKnowledgeBaseSource, mcpServersFromCatalogResponse } from "csgclaw-ui/internal/models/mcp.ts";
+import type {
+  MCPProbeResult,
+  MCPServer,
+  MCPServerPayload,
+  MCPServerSourceStatus,
+  RemoteMCPServer,
+} from "csgclaw-ui/internal/models/mcp.ts";
+import {
+  workspaceQueryKeys,
+  useWorkspaceMCPServersQuery,
+  useWorkspaceRemoteMCPServersQuery,
+} from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
 import { isOpenCSGAuthenticationError, type OpenCSGAuthGuard } from "./useOpenCSGAuthGuard";
 
 type HubResourceType = "knowledge" | "template" | "skill" | "mcp";

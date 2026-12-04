@@ -1,12 +1,12 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { fetchModelProviderPresets } from "@/api/modelProviders";
+import { fetchModelProviderPresets } from "csgclaw-ui/internal/api/modelProviders.ts";
 import { WorkspaceControllerProvider } from "@/hooks/workspace";
-import { normalizeModelProviderCatalog } from "@/models/modelProviders";
+import { normalizeModelProviderCatalog } from "csgclaw-ui/internal/models/modelProviders.ts";
 import { ModelServiceSection } from "@/pages/SettingsPage/sections/ModelServiceSection";
-import { createTranslator } from "@/shared/i18n";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 
-vi.mock("@/api/modelProviders", () => ({ fetchModelProviderPresets: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/modelProviders.ts", () => ({ fetchModelProviderPresets: vi.fn() }));
 
 it("offers provider creation through the directory without a duplicate settings header action", async () => {
   const t = createTranslator("en");

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { applyIMEvent, type IMData, type IMMessage } from "./conversations";
-import { latestContextUsage, type ContextUsage } from "./modelMetadata";
+import { applyIMEvent, type IMData, type IMMessage } from "csgclaw-ui/internal/models/conversations.ts";
+import { latestContextUsage, type ContextUsage } from "csgclaw-ui/internal/models/modelMetadata.ts";
 const old: ContextUsage = {
   session_id: "s",
   model_id: "m",

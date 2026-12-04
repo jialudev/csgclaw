@@ -1,10 +1,10 @@
-import { PanelEmptyState } from "@/components/business/PanelEmptyState";
-import { EntityPane } from "@/components/business/EntityDetail";
+import { PanelEmptyState } from "csgclaw-ui/business/PanelEmptyState";
+import { EntityPane } from "csgclaw-ui/business/EntityDetail";
 import { useWorkspaceControllerContext } from "@/hooks/workspace";
-import { WorkspacePaneTypes } from "@/models/routing";
-import { ConversationView } from "@/components/business/ConversationWorkspace";
+import { WorkspacePaneTypes } from "csgclaw-ui/internal/models/routing.ts";
+import { ConversationView } from "csgclaw-ui/business/ConversationWorkspace";
 import { useAgentViewBindings } from "@/hooks/workspace/useAgentViewBindings";
-import { AgentView } from "@/components/business/AgentDetails";
+import { AgentView } from "csgclaw-ui/business/AgentDetails";
 
 export function AgentPage() {
   const controller = useWorkspaceControllerContext();

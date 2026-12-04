@@ -1,26 +1,26 @@
-import { conversationMemoryAgent } from "@/components/business/ConversationPane/useConversationMemory";
-import messageLayoutStyles from "@/components/business/ConversationPane/MessageLayout.module.css";
-import chatPanelStyles from "@/components/business/ConversationPane/ChatPanel.module.css";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { ReactNode } from "react";
-import { errorMessage } from "@/api/client";
 import {
+  conversationMemoryAgent,
   Conversation,
   type ConversationMessageListProps,
   type ConversationPaneProps,
   useConversationDraftEditorSync,
-} from "@/components/business/ConversationPane";
-import type { DocumentPreviewRequest } from "@/components/business/DocumentPreviewPanel";
-import { ChatSidePanel, useChatTools } from "@/components/business/ChatSidePanel";
-import { normalizeAuthProviderName } from "@/models/agents";
+} from "csgclaw-ui/business/ConversationPane";
+import messageLayoutStyles from "csgclaw-ui/internal/business/ConversationPane/MessageLayout.module.css";
+import chatPanelStyles from "csgclaw-ui/internal/business/ConversationPane/ChatPanel.module.css";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { ReactNode } from "react";
+import { errorMessage } from "csgclaw-ui/internal/api/client.ts";
+import type { DocumentPreviewRequest } from "csgclaw-ui/business/DocumentPreviewPanel";
+import { ChatSidePanel, useChatTools } from "csgclaw-ui/business/ChatSidePanel";
+import { normalizeAuthProviderName } from "csgclaw-ui/internal/models/agents.ts";
 import {
   getConversationDescription,
   isDirectConversation,
   type IMMessage,
   type TranslateFn,
-} from "@/models/conversations";
-import { classNames } from "@/shared/lib/classNames";
-import { localizeAPIError } from "@/shared/i18n";
+} from "csgclaw-ui/internal/models/conversations.ts";
+import { classNames } from "csgclaw-ui/internal/shared/lib/classNames.ts";
+import { localizeAPIError } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import { FloatingChatPromptSuggestions } from "./FloatingChatPromptSuggestions";
 import styles from "./FloatingChat.module.css";
 

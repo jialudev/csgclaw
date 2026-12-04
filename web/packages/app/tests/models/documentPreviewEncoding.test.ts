@@ -1,4 +1,4 @@
-import { formatPreviewText } from "@/components/business/DocumentPreviewPanel";
+import { formatPreviewText } from "csgclaw-ui/business/DocumentPreviewPanel";
 import samples from "../fixtures/textEncodings.json";
 
 function bytesFromBase64(value: string): Uint8Array<ArrayBuffer> {

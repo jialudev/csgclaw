@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { dataTransferHasFiles, filesFromDataTransfer } from "@/components/business/ConversationPane/attachmentFiles";
+import {
+  dataTransferHasFiles,
+  filesFromDataTransfer,
+} from "csgclaw-ui/internal/business/ConversationPane/attachmentFiles.ts";
 
 describe("attachment drag data", () => {
   it.each([

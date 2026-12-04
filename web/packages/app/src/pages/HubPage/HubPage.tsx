@@ -1,5 +1,5 @@
 import { useWorkspaceControllerContext } from "@/hooks/workspace";
-import { HubDetailPane } from "@/components/business/HubDetailPane";
+import { HubDetailPane } from "csgclaw-ui/business/HubDetailPane";
 
 export function HubPage() {
   const controller = useWorkspaceControllerContext();

@@ -15,18 +15,18 @@ import {
   SidebarTimer2Icon,
   SidebarUserIcon,
   SidebarUsersIcon,
-} from "@/components/business/Icons";
+} from "csgclaw-ui/business/Icons";
 import { SidebarRailControlButton } from "./SidebarRailControlButton";
 import { WorkspaceAccountFooter } from "../WorkspaceUserMenu";
-import { KnowledgeBaseDiscoveryDialog } from "@/components/business/KnowledgeBaseDiscoveryDialog";
+import { KnowledgeBaseDiscoveryDialog } from "csgclaw-ui/business/KnowledgeBaseDiscoveryDialog";
 import { LogoMark, LogoWordmark } from "./WorkspaceSidebarBrand";
-import { SkillUploadDialog } from "@/components/business/SkillUploadDialog";
+import { SkillUploadDialog } from "csgclaw-ui/business/SkillUploadDialog";
 import { WorkspacePrimaryNavigation } from "./WorkspacePrimaryNavigation";
 import { WorkspaceTabPanels } from "./WorkspaceTabPanels";
 import { WorkspaceContextSectionIds } from "./types";
 import { TextInput, Tooltip } from "@/components/ui";
-import { WorkspacePaneTypes, WorkspaceTabs, workspaceHasContextSidebar } from "@/models/routing";
-import { classNames } from "@/shared/lib/classNames";
+import { WorkspacePaneTypes, WorkspaceTabs, workspaceHasContextSidebar } from "csgclaw-ui/internal/models/routing.ts";
+import { classNames } from "csgclaw-ui/internal/shared/lib/classNames.ts";
 import styles from "./WorkspaceSidebar.module.css";
 import type { ComponentType, ReactNode } from "react";
 

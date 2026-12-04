@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { hasPendingCloudTask } from "@/models/cloudTasks";
-import type { IMConversation } from "@/models/conversations";
+import { hasPendingCloudTask } from "csgclaw-ui/internal/models/cloudTasks.ts";
+import type { IMConversation } from "csgclaw-ui/internal/models/conversations.ts";
 const room: IMConversation = {
   id: "task",
   created_by: "user-admin",

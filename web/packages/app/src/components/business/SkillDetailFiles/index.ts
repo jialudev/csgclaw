@@ -1,1 +1,0 @@
-export { SkillDetailFiles } from "./SkillDetailFiles";

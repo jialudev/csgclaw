@@ -1,6 +1,6 @@
 import { Button, Select, Switch } from "@/components/ui";
 import { useWorkspaceControllerContext } from "@/hooks/workspace";
-import { classNames } from "@/shared/lib/classNames";
+import { classNames } from "csgclaw-ui/internal/shared/lib/classNames.ts";
 import {
   DEFAULT_TURN_NOTIFICATION_MODE,
   normalizeTurnNotificationMode,

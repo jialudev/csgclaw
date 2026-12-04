@@ -1,5 +1,5 @@
-import { get, post, put } from "@/api/client";
-import { ApiEndpoints } from "@/shared/constants/api";
+import { get, post, put } from "csgclaw-ui/internal/api/client.ts";
+import { ApiEndpoints } from "csgclaw-ui/internal/shared/constants/api.ts";
 import type { ConfigSettings, ConfigSettingsUpdatePayload } from "@/models/configSettings";
 
 export type ServerRestartStatusResponse = {

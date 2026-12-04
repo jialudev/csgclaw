@@ -1,10 +1,13 @@
 import { act, renderHook } from "@testing-library/react";
 import { useCallback, useState } from "react";
-import { fetchMessageOutline, fetchTranscriptPage } from "@/api/im";
-import { applyIMEvent, type IMData, type IMMessage } from "@/models/conversations";
+import { fetchMessageOutline, fetchTranscriptPage } from "csgclaw-ui/internal/api/im.ts";
+import { applyIMEvent, type IMData, type IMMessage } from "csgclaw-ui/internal/models/conversations.ts";
 import { useConversationMessageSync } from "./useConversationMessageSync";
 
-vi.mock("@/api/im", () => ({ fetchMessageOutline: vi.fn().mockResolvedValue([]), fetchTranscriptPage: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/im.ts", () => ({
+  fetchMessageOutline: vi.fn().mockResolvedValue([]),
+  fetchTranscriptPage: vi.fn(),
+}));
 const fetchMessages = vi.fn<() => Promise<IMMessage[]>>();
 const message = (id: string): IMMessage => ({ id, sender_id: "agent", content: id });
 function setup() {

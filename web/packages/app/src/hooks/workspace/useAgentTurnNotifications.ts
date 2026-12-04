@@ -1,13 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { AgentLike } from "@/models/agents";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
 import {
   isEventMessage,
   isToolCallMessage,
   localIdentitiesMatch,
   resolveAgentForUser,
   resolveUserByLocalIdentity,
-} from "@/models/conversations";
-import type { IMConversation, IMMessage, IMServerEvent, TranslateFn, UsersById } from "@/models/conversations";
+} from "csgclaw-ui/internal/models/conversations.ts";
+import type {
+  IMConversation,
+  IMMessage,
+  IMServerEvent,
+  TranslateFn,
+  UsersById,
+} from "csgclaw-ui/internal/models/conversations.ts";
 import {
   buildTurnNotificationTag,
   isFailedAgentTurnMessage,
@@ -20,7 +26,7 @@ import {
   TurnNotificationModes,
 } from "@/models/turnNotifications";
 import type { TurnNotificationMode } from "@/models/turnNotifications";
-import { getDesktopBridge } from "@/shared/platform/desktopBridge";
+import { getDesktopBridge } from "csgclaw-ui/internal/shared/platform/desktopBridge.ts";
 
 export type SystemNotificationPermission = NotificationPermission | "unsupported";
 

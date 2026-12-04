@@ -1,5 +1,5 @@
-import { get, put } from "@/api/client";
-import type { RelayCatalogTarget } from "./relay";
+import { get, put } from "csgclaw-ui/internal/api/client.ts";
+import type { RelayCatalogTarget } from "csgclaw-ui/internal/api/relay.ts";
 
 export type CloudFavorite = RelayCatalogTarget & { added: boolean };
 

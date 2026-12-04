@@ -1,6 +1,6 @@
-import { normalizeContextUsage } from "@/models/modelMetadata";
-import { localIdentitiesMatch, participantIDForLocalIdentity } from "@/models/conversations";
-import type { ParticipantWorkStage, ParticipantWorkUpdate } from "@/models/conversations";
+import { normalizeContextUsage } from "csgclaw-ui/internal/models/modelMetadata.ts";
+import { localIdentitiesMatch, participantIDForLocalIdentity } from "csgclaw-ui/internal/models/conversations.ts";
+import type { ParticipantWorkStage, ParticipantWorkUpdate } from "csgclaw-ui/internal/models/conversations.ts";
 
 export const PARTICIPANT_WORK_CLOSED_RETENTION_MS = 70_000;
 

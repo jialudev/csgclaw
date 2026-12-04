@@ -2,19 +2,19 @@ import type { ComponentProps } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, vi, it, expect } from "vitest";
-import { fetchCloudAgentTemplate, fetchCloudProfile } from "@/api/relay";
-import { fetchConversationResourceBatch } from "@/api/agentResources";
+import { fetchCloudAgentTemplate, fetchCloudProfile } from "csgclaw-ui/internal/api/relay.ts";
+import { fetchConversationResourceBatch } from "csgclaw-ui/internal/api/agentResources.ts";
 import { createQueryWrapper } from "../../../../../../tests/helpers/queryClient";
 import { cloudAgentFixture } from "../../../../../../tests/helpers/cloudAgentFixture";
-import { createTranslator } from "@/shared/i18n";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import { CloudAgentDetail } from "../AgentPlaza";
 
-vi.mock("@/api/relay", () => ({
+vi.mock("csgclaw-ui/internal/api/relay.ts", () => ({
   fetchCloudProfile: vi.fn(),
   fetchCloudAgentTemplate: vi.fn(),
   fetchRelayCatalog: vi.fn(),
 }));
-vi.mock("@/api/agentResources", () => ({ fetchConversationResourceBatch: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/agentResources.ts", () => ({ fetchConversationResourceBatch: vi.fn() }));
 const profile = {
   id: "worker",
   name: "Runtime worker",

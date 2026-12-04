@@ -2,7 +2,7 @@ import { lazy, Suspense } from "react";
 import type { ComponentType, ReactElement } from "react";
 import { createHashRouter, RouterProvider, Navigate, useLocation } from "react-router-dom";
 import { DesktopStartupReady } from "@/bootstrap/DesktopStartupReady";
-import { settingsDialogSearch } from "@/models/workspaceDialogs";
+import { settingsDialogSearch } from "csgclaw-ui/internal/models/workspaceDialogs.ts";
 import type { RouteObject } from "react-router-dom";
 import { WorkspacePage } from "@/pages/WorkspacePage/WorkspacePage";
 import { loadRouteModule } from "./loadRouteModule";

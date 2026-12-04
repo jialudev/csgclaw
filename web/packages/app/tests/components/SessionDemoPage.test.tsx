@@ -2,7 +2,7 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import { SessionDemoPage } from "@/pages/SessionDemoPage";
-import { SESSION_DEMO_STORAGE_KEY } from "@/shared/storage/keys";
+import { SESSION_DEMO_STORAGE_KEY } from "csgclaw-ui/internal/shared/storage/keys.ts";
 
 function CurrentLocation() {
   return <output data-testid="current-location">{useLocation().search}</output>;

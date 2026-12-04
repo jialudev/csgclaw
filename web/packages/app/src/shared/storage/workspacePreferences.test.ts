@@ -1,6 +1,10 @@
-import { detectInitialLocale } from "@/shared/i18n";
-import { readCollapsedWorkspaceGroups, readSidebarCollapsed, writeWorkspacePreference } from "./workspacePreferences";
-import { SIDEBAR_COLLAPSED_STORAGE_KEY } from "./keys";
+import { detectInitialLocale } from "csgclaw-ui/internal/shared/i18n/index.ts";
+import {
+  readCollapsedWorkspaceGroups,
+  readSidebarCollapsed,
+  writeWorkspacePreference,
+} from "csgclaw-ui/internal/shared/storage/workspacePreferences.ts";
+import { SIDEBAR_COLLAPSED_STORAGE_KEY } from "csgclaw-ui/internal/shared/storage/keys.ts";
 
 afterEach(() => {
   vi.restoreAllMocks();

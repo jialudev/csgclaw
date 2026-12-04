@@ -1,9 +1,9 @@
-import type { AgentDraft } from "@/models/agents";
+import type { AgentDraft } from "csgclaw-ui/internal/models/agents.ts";
 import {
   modelIDsForProviderSelection,
   providerNameForProviderID,
   type ModelProviderCatalog,
-} from "@/models/modelProviders";
+} from "csgclaw-ui/internal/models/modelProviders.ts";
 
 type ModelChoice = { provider_id: string; model_id: string };
 

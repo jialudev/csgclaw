@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { RoomTaskPanel } from "@/components/business/ConversationWorkspace/RoomTaskPanel";
-import { normalizeTaskList } from "@/models/tasks";
-import { createTranslator } from "@/shared/i18n";
+import { RoomTaskPanel } from "csgclaw-ui/internal/business/ConversationWorkspace/RoomTaskPanel/index.ts";
+import { normalizeTaskList } from "csgclaw-ui/internal/models/tasks.ts";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 
 const t = createTranslator("en");
 

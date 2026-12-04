@@ -1,13 +1,16 @@
 import { act, cleanup, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { fetchRelayCatalog } from "@/api/relay";
-import { emptyAuthStatus } from "@/models/auth";
-import { RELAY_PUBLICATIONS_CHANGED_EVENT } from "@/shared/constants/relay";
+import { fetchRelayCatalog } from "csgclaw-ui/internal/api/relay.ts";
+import { emptyAuthStatus } from "csgclaw-ui/internal/models/auth.ts";
+import { RELAY_PUBLICATIONS_CHANGED_EVENT } from "csgclaw-ui/internal/shared/constants/relay.ts";
 import { cloudAgentFixture } from "../../../tests/helpers/cloudAgentFixture";
 import { createQueryWrapper } from "../../../tests/helpers/queryClient";
-import { cloudAgentCatalogKey, useCloudAgentCatalog } from "./useCloudAgentCatalog";
+import {
+  cloudAgentCatalogKey,
+  useCloudAgentCatalog,
+} from "csgclaw-ui/internal/hooks/workspace/useCloudAgentCatalog.ts";
 
-vi.mock("@/api/relay", () => ({ fetchRelayCatalog: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/relay.ts", () => ({ fetchRelayCatalog: vi.fn() }));
 const auth = { ...emptyAuthStatus(), authenticated: true, base_url: "https://community.test", user_id: "alice" };
 
 beforeEach(() => {

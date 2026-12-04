@@ -11,7 +11,7 @@ import {
   workspaceHasContextSidebar,
   workspaceShowsFloatingChat,
   workspaceTabForPane,
-} from "@/models/routing";
+} from "csgclaw-ui/internal/models/routing.ts";
 
 describe("task routing", () => {
   it("round trips scheduled task navigation independently of ordinary task routes", () => {

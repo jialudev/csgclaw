@@ -4,7 +4,7 @@ import {
   THREAD_RELATION_TYPE,
   type IMData,
   type IMMessage,
-} from "@/models/conversations";
+} from "csgclaw-ui/internal/models/conversations.ts";
 
 const message = (id: string): IMMessage => ({ id, sender_id: "agent", content: id });
 const data = (messages: IMMessage[]): IMData => ({ users: [], rooms: [{ id: "room", members: [], messages }] });

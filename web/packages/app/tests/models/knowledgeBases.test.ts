@@ -3,8 +3,8 @@ import {
   configuredKnowledgeBases,
   mergeRemoteKnowledgeBasePages,
   knowledgeBaseMCPServer,
-} from "@/models/knowledgeBases";
-import type { RemoteKnowledgeBase } from "@/models/knowledgeBases";
+} from "csgclaw-ui/internal/models/knowledgeBases.ts";
+import type { RemoteKnowledgeBase } from "csgclaw-ui/internal/models/knowledgeBases.ts";
 
 const REMOTE_KNOWLEDGE_BASES: RemoteKnowledgeBase[] = [
   {

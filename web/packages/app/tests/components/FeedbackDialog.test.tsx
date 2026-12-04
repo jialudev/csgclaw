@@ -1,11 +1,11 @@
 import { act, render as renderWithProviders, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactElement } from "react";
-import type { LocaleCode } from "@/models/conversations";
-import { FeedbackDialog } from "@/components/business/Feedback";
-import { useFeedback } from "@/components/business/Feedback/useFeedback";
+import type { LocaleCode } from "csgclaw-ui/internal/models/conversations.ts";
+import { FeedbackDialog } from "csgclaw-ui/business/Feedback";
+import { useFeedback } from "csgclaw-ui/internal/business/Feedback/useFeedback.ts";
 import { TooltipProvider } from "@/components/ui";
-import { createTranslator } from "@/shared/i18n";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 
 afterEach(() => {
   vi.restoreAllMocks();

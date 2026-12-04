@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { FileTypeIcon } from "@/components/business/FileTypeIcon";
+import { FileTypeIcon } from "csgclaw-ui/business/FileTypeIcon";
 
 describe("FileTypeIcon", () => {
   it("uses the Figma folder icon without a document page or generic mark", () => {

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ExternalLink } from "lucide-react";
-import type { ModelProviderPayload } from "@/api/modelProviders";
+import type { ModelProviderPayload } from "csgclaw-ui/internal/api/modelProviders.ts";
 import {
   Button,
   Select,
@@ -16,19 +16,19 @@ import {
   TextArea,
   Field,
 } from "@/components/ui";
-import { useModelProviderPresets } from "@/hooks/useModelProviderPresets";
+import { useModelProviderPresets } from "csgclaw-ui/internal/hooks/useModelProviderPresets.ts";
 import {
   modelProviderProtocolOptions,
   modelProviderProtocolURL,
   usesModelProviderPresetURL,
-} from "@/models/modelProviderPresets";
+} from "csgclaw-ui/internal/models/modelProviderPresets.ts";
 import {
   modelProviderDisplayNameExists,
   nextAvailableModelProviderDisplayName,
   parseModelProviderModelsText,
   type ModelProviderCatalog,
-} from "@/models/modelProviders";
-import type { LocaleCode, TranslateFn } from "@/models/conversations";
+} from "csgclaw-ui/internal/models/modelProviders.ts";
+import type { LocaleCode, TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 import { confirmWithFocusRecovery } from "@/shared/platform/confirm";
 import styles from "./CreateModelProviderModal.module.css";
 

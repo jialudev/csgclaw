@@ -1,5 +1,5 @@
-import { effectiveConversationProfile } from "@/models/taskConfiguration";
-import { normalizeModelProviderCatalog } from "@/models/modelProviders";
+import { effectiveConversationProfile } from "csgclaw-ui/internal/models/taskConfiguration.ts";
+import { normalizeModelProviderCatalog } from "csgclaw-ui/internal/models/modelProviders.ts";
 
 const agent = {
   model_config: { model_provider_id: "codex", model_id: "default", provider: "codex", profile_complete: false },

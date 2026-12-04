@@ -1,12 +1,12 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { CreateModelProviderModal } from "@/pages/WorkspacePage/components/WorkspaceModals";
-import { fetchModelProviderPresets } from "@/api/modelProviders";
-import { createTranslator } from "@/shared/i18n";
-import type { ModelServicePreset } from "@/models/modelProviderPresets";
-import { normalizeModelProviderCatalog } from "@/models/modelProviders";
+import { fetchModelProviderPresets } from "csgclaw-ui/internal/api/modelProviders.ts";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
+import type { ModelServicePreset } from "csgclaw-ui/internal/models/modelProviderPresets.ts";
+import { normalizeModelProviderCatalog } from "csgclaw-ui/internal/models/modelProviders.ts";
 
-vi.mock("@/api/modelProviders", () => ({ fetchModelProviderPresets: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/modelProviders.ts", () => ({ fetchModelProviderPresets: vi.fn() }));
 const t = createTranslator("en");
 const presets: ModelServicePreset[] = [
   {

@@ -1,12 +1,12 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
-import { probeConversation } from "@/api/im";
-import { fetchWorkspaceBootstrapData } from "@/hooks/workspace/workspaceQueries";
-import type { IMData } from "@/models/conversations";
+import { probeConversation } from "csgclaw-ui/internal/api/im.ts";
+import { fetchWorkspaceBootstrapData } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
+import type { IMData } from "csgclaw-ui/internal/models/conversations.ts";
 import { useMissingConversationRoute } from "@/hooks/workspace/useMissingConversationRoute";
 
-vi.mock("@/api/im", () => ({ probeConversation: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/im.ts", () => ({ probeConversation: vi.fn() }));
 
-vi.mock("@/hooks/workspace/workspaceQueries", () => ({ fetchWorkspaceBootstrapData: vi.fn() }));
+vi.mock("csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts", () => ({ fetchWorkspaceBootstrapData: vi.fn() }));
 
 const roomMissing = { status: 404, code: "room_not_found" };
 

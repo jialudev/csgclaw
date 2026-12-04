@@ -7,7 +7,7 @@ import {
   mergeHubTemplateDetail,
   upsertHubTemplateReviewState,
   type HubTemplate,
-} from "./hubWorkspace";
+} from "csgclaw-ui/internal/models/hubWorkspace.ts";
 
 function templateWithStatus(status: string, details: Array<{ path?: string; message?: string }> = []): HubTemplate {
   return {

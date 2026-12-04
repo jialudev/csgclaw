@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { ParticipantWorkUpdate } from "@/models/conversations";
+import type { ParticipantWorkUpdate } from "csgclaw-ui/internal/models/conversations.ts";
 import {
   activeParticipantWorkForRoom,
   createParticipantWorkState,

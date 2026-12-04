@@ -1,13 +1,18 @@
 import { useEffect, useRef } from "react";
 import { useQueryClient, type QueryClient } from "@tanstack/react-query";
-import type { FetchAgentsOptions } from "@/api/agents";
-import { agentMatchesUser, applyIMEvent, isAgentRosterEvent, resolveUserByLocalIdentity } from "@/models/conversations";
-import { isAgentRunning } from "@/models/agents";
-import { subscribeIMEvents } from "@/shared/realtime/imEvents";
-import type { AgentLike } from "@/models/agents";
-import type { IMData, IMServerEvent, UsersById } from "@/models/conversations";
+import type { FetchAgentsOptions } from "csgclaw-ui/internal/api/agents.ts";
+import {
+  agentMatchesUser,
+  applyIMEvent,
+  isAgentRosterEvent,
+  resolveUserByLocalIdentity,
+} from "csgclaw-ui/internal/models/conversations.ts";
+import { isAgentRunning } from "csgclaw-ui/internal/models/agents.ts";
+import { subscribeIMEvents } from "csgclaw-ui/internal/shared/realtime/imEvents.ts";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
+import type { IMData, IMServerEvent, UsersById } from "csgclaw-ui/internal/models/conversations.ts";
 import type { WorkspaceQuerySetter } from "./types";
-import { workspaceQueryKeys } from "./workspaceQueries";
+import { workspaceQueryKeys } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
 
 const WORKSPACE_REALTIME_REFRESH_DEBOUNCE_MS = 100;
 

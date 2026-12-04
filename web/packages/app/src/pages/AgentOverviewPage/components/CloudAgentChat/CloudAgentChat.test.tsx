@@ -1,12 +1,15 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { fetchCloudAgentResponse, sendCloudAgentMessage } from "@/api/relay";
+import { fetchCloudAgentResponse, sendCloudAgentMessage } from "csgclaw-ui/internal/api/relay.ts";
 import { cloudAgentFixture } from "../../../../../tests/helpers/cloudAgentFixture";
-import { CLOUD_CHAT_STORAGE_KEY } from "@/shared/storage/keys";
-import { createTranslator } from "@/shared/i18n";
+import { CLOUD_CHAT_STORAGE_KEY } from "csgclaw-ui/internal/shared/storage/keys.ts";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import { CloudAgentChat } from "./CloudAgentChat";
-vi.mock("@/api/relay", () => ({ sendCloudAgentMessage: vi.fn(), fetchCloudAgentResponse: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/relay.ts", () => ({
+  sendCloudAgentMessage: vi.fn(),
+  fetchCloudAgentResponse: vi.fn(),
+}));
 const agent = cloudAgentFixture[0];
 const key = `${CLOUD_CHAT_STORAGE_KEY}:${agent.connectionID}:${agent.id}`;
 const completed = (id: string, text: string) => ({

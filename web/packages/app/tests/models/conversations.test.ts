@@ -27,9 +27,9 @@ import {
   resolveConversationUser,
   resolveUserByLocalIdentity,
   userDisplayName,
-} from "@/models/conversations";
-import { AgentActivityMsgTypes, CSGCLAW_AGENT_ACTIVITY_TYPE } from "@/shared/constants/messages";
-import type { IMConversation, IMMessage } from "@/models/conversations";
+} from "csgclaw-ui/internal/models/conversations.ts";
+import { AgentActivityMsgTypes, CSGCLAW_AGENT_ACTIVITY_TYPE } from "csgclaw-ui/internal/shared/constants/messages.ts";
+import type { IMConversation, IMMessage } from "csgclaw-ui/internal/models/conversations.ts";
 import { vi } from "vitest";
 
 const t = (key: string) => key;

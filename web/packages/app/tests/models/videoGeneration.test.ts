@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { videoProgressTiming } from "@/models/videoGeneration";
-import { progressDuration, type TurnProgress } from "@/models/turnProgress";
+import { videoProgressTiming } from "csgclaw-ui/internal/models/videoGeneration.ts";
+import { progressDuration, type TurnProgress } from "csgclaw-ui/internal/models/turnProgress.ts";
 
 const start = "2026-09-30T02:44:00Z";
 const progress: TurnProgress = {

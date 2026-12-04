@@ -1,11 +1,14 @@
 import type { ReactNode } from "react";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fetchRemoteKnowledgeBaseMCPConfig, fetchRemoteKnowledgeBases } from "@/api/knowledgeBases";
+import {
+  fetchRemoteKnowledgeBaseMCPConfig,
+  fetchRemoteKnowledgeBases,
+} from "csgclaw-ui/internal/api/knowledgeBases.ts";
 import { useWorkspaceKnowledgeBaseSelection } from "@/hooks/workspace/useWorkspaceKnowledgeBaseSelection";
 import { openCSGAuthGuardStub } from "../helpers/openCSGAuthGuard";
 
-vi.mock("@/api/knowledgeBases", () => ({
+vi.mock("csgclaw-ui/internal/api/knowledgeBases.ts", () => ({
   fetchRemoteKnowledgeBaseMCPConfig: vi.fn(),
   fetchRemoteKnowledgeBases: vi.fn(),
 }));

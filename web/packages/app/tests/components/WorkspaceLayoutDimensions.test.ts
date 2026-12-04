@@ -7,7 +7,7 @@ import {
   workspacePrimarySidebarWidthBounds,
   workspaceSidebarWidthBounds,
 } from "@/pages/WorkspacePage/components/WorkspaceLayout/sidebarDimensions";
-import type { TranslateFn } from "@/models/conversations";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 
 describe("workspace sidebar dimensions", () => {
   it("uses a middle primary sidebar width for the current Chinese navigation labels", () => {

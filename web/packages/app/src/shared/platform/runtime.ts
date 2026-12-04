@@ -1,4 +1,4 @@
-import { getDesktopBridge } from "./desktopBridge";
+import { getDesktopBridge } from "csgclaw-ui/internal/shared/platform/desktopBridge.ts";
 
 export type PlatformRuntime = "browser" | "desktop";
 

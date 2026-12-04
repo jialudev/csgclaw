@@ -1,4 +1,4 @@
-import { createTranslator } from "@/shared/i18n";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import { describe, expect, it } from "vitest";
 import {
   matchesSkillQuery,
@@ -9,8 +9,8 @@ import {
   skillVersionLabel,
   skillLibraryVersion,
   skillMetadataLabel,
-} from "@/models/skillLibrary";
-import type { SkillSummary } from "@/models/skillhub";
+} from "csgclaw-ui/internal/models/skillLibrary.ts";
+import type { SkillSummary } from "csgclaw-ui/internal/models/skillhub.ts";
 const shared: SkillSummary = {
   name: "pdf",
   discovery: {

@@ -1,11 +1,14 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { acknowledgeDiscoveredSkills, rescanDiscoveredSkills } from "@/api/skills";
-import { createTranslator } from "@/shared/i18n";
-import type { SkillSummary } from "@/models/skillhub";
+import { acknowledgeDiscoveredSkills, rescanDiscoveredSkills } from "csgclaw-ui/internal/api/skills.ts";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
+import type { SkillSummary } from "csgclaw-ui/internal/models/skillhub.ts";
 import { InstalledSkillLibrary } from "./InstalledSkillLibrary";
-vi.mock("@/api/skills", () => ({ acknowledgeDiscoveredSkills: vi.fn(), rescanDiscoveredSkills: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/skills.ts", () => ({
+  acknowledgeDiscoveredSkills: vi.fn(),
+  rescanDiscoveredSkills: vi.fn(),
+}));
 const source = { tool: "Codex", path: "/test/.codex/skills/pdf", updated_at: "2026-10-30" };
 const skills: SkillSummary[] = [
   {

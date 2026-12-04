@@ -1,14 +1,17 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
-import { fetchRelayCatalog } from "@/api/relay";
-import { emptyAuthStatus } from "@/models/auth";
-import { cloudAgentAvatar, withCloudAgentAvatars } from "@/models/cloudAgents";
+import { fetchRelayCatalog } from "csgclaw-ui/internal/api/relay.ts";
+import { emptyAuthStatus } from "csgclaw-ui/internal/models/auth.ts";
+import { cloudAgentAvatar, withCloudAgentAvatars } from "csgclaw-ui/internal/models/cloudAgents.ts";
 import { cloudAgentFixture } from "../../../tests/helpers/cloudAgentFixture";
 import { createQueryWrapper } from "../../../tests/helpers/queryClient";
-import { cloudAgentCatalogKey, useCloudAgentCatalog } from "./useCloudAgentCatalog";
-import { useCloudAgentAvatarMetadata } from "./useCloudAgentAvatarMetadata";
+import {
+  cloudAgentCatalogKey,
+  useCloudAgentCatalog,
+} from "csgclaw-ui/internal/hooks/workspace/useCloudAgentCatalog.ts";
+import { useCloudAgentAvatarMetadata } from "csgclaw-ui/internal/hooks/workspace/useCloudAgentAvatarMetadata.ts";
 
-vi.mock("@/api/relay", () => ({ fetchRelayCatalog: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/relay.ts", () => ({ fetchRelayCatalog: vi.fn() }));
 const auth = { ...emptyAuthStatus(), authenticated: true, base_url: "https://community.test", user_id: "alice" };
 const agent = { ...cloudAgentFixture[0], type: "code" };
 const target = { agent_id: agent.id, connection_id: agent.connectionID };

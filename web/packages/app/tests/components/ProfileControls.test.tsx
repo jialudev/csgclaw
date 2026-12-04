@@ -6,9 +6,9 @@ import {
   APIKeyField,
   CLIProxyAuthControl,
   RuntimeOptionsFields,
-} from "@/components/business/ProfileControls";
+} from "csgclaw-ui/business/ProfileControls";
 import { TooltipProvider } from "@/components/ui";
-import { agentToDraft, type AgentDraft } from "@/models/agents";
+import { agentToDraft, type AgentDraft } from "csgclaw-ui/internal/models/agents.ts";
 
 const labels: Record<string, string> = {
   agentCreateProgressDone: "Done",

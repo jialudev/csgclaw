@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { pickHostDirectoryRequest } from "@/api/agents";
+import { pickHostDirectoryRequest } from "csgclaw-ui/internal/api/agents.ts";
 import {
   pickLocalDirectoryPath,
   rendererDirectoryPickerAvailable,
-} from "@/components/business/ProfileControls/runtimeOptionDirectoryPicker";
+} from "csgclaw-ui/internal/business/ProfileControls/runtimeOptionDirectoryPicker.ts";
 
-vi.mock("@/api/agents", () => ({
+vi.mock("csgclaw-ui/internal/api/agents.ts", () => ({
   pickHostDirectoryRequest: vi.fn(),
 }));
 

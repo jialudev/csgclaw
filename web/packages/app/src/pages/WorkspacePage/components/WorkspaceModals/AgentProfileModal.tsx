@@ -1,6 +1,6 @@
-import profileFormLayoutStyles from "@/components/business/ProfileControls/ProfileFormLayout.module.css";
-import { AgentModelConfiguration } from "@/components/business/AgentModelConfiguration";
-import { BOT_TYPE_NORMAL } from "@/shared/constants/agents";
+import profileFormLayoutStyles from "csgclaw-ui/internal/business/ProfileControls/ProfileFormLayout.module.css";
+import { AgentModelConfiguration } from "csgclaw-ui/business/AgentModelConfiguration";
+import { BOT_TYPE_NORMAL } from "csgclaw-ui/internal/shared/constants/agents.ts";
 import { useEffect, useRef, useState, type SetStateAction } from "react";
 import {
   AgentCreateProgress,
@@ -11,7 +11,7 @@ import {
   NotifierControls,
   RuntimeOptionsFields,
   AgentSaveError,
-} from "@/components/business/ProfileControls";
+} from "csgclaw-ui/business/ProfileControls";
 import {
   Field,
   TextInput,
@@ -27,9 +27,9 @@ import {
   DialogDescription,
   DialogCloseButton,
 } from "@/components/ui";
-import { AgentAvatarContent, AgentAvatarPicker } from "@/components/business/AgentAvatar";
-import { RuntimeInstallProgress } from "@/components/business/RuntimeInstallProgress";
-import type { AgentRuntimeInstallation } from "@/api/agentRuntimes";
+import { AgentAvatarContent, AgentAvatarPicker } from "csgclaw-ui/business/AgentAvatar";
+import { RuntimeInstallProgress } from "csgclaw-ui/business/RuntimeInstallProgress";
+import type { AgentRuntimeInstallation } from "csgclaw-ui/internal/api/agentRuntimes.ts";
 import {
   agentRuntimeKind,
   agentDraftMissingRequiredEnv,
@@ -41,8 +41,8 @@ import {
   notifierFormIsComplete,
   runtimeOptionSchemasForAgent,
   supportsMCPServers,
-} from "@/models/agents";
-import type { AgentDraft, AgentLike, RuntimeBootstrapConfig } from "@/models/agents";
+} from "csgclaw-ui/internal/models/agents.ts";
+import type { AgentDraft, AgentLike, RuntimeBootstrapConfig } from "csgclaw-ui/internal/models/agents.ts";
 import {
   modelIDsForProviderSelection,
   providerNameForProviderID,
@@ -51,10 +51,10 @@ import {
   selectorForProviderModel,
   type ModelProviderCatalog,
   type ModelProviderOption,
-} from "@/models/modelProviders";
-import type { TranslateFn } from "@/models/conversations";
-import type { LocaleCode } from "@/models/conversations";
-import type { HubTemplate } from "@/models/hubWorkspace";
+} from "csgclaw-ui/internal/models/modelProviders.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import type { LocaleCode } from "csgclaw-ui/internal/models/conversations.ts";
+import type { HubTemplate } from "csgclaw-ui/internal/models/hubWorkspace.ts";
 import type { AgentCreationResources } from "@/models/agentCreation";
 import { AgentCreateWizard } from "./AgentCreateWizard";
 import { CreationExitDialog } from "./CreationExitDialog";

@@ -1,18 +1,21 @@
-import { readCollapsedWorkspaceGroups, readSidebarCollapsed } from "@/shared/storage/workspacePreferences";
+import {
+  readCollapsedWorkspaceGroups,
+  readSidebarCollapsed,
+} from "csgclaw-ui/internal/shared/storage/workspacePreferences.ts";
 import { create } from "zustand";
-import { detectInitialLocale } from "@/shared/i18n";
-import { detectInitialTheme } from "@/shared/theme/theme";
+import { detectInitialLocale } from "csgclaw-ui/internal/shared/i18n/index.ts";
+import { detectInitialTheme } from "csgclaw-ui/internal/shared/theme/theme.ts";
 import {
   readStoredTurnNotificationMode,
   writeStoredTurnNotificationMode,
   readStoredTurnNotificationSound,
   writeStoredTurnNotificationSound,
 } from "@/shared/storage/turnNotifications";
-import { HUB_RESOURCE_TYPE_STORAGE_KEY } from "@/shared/storage/keys";
-import { WorkspacePaneTypes, paneFromLocation, workspaceTabForPane } from "@/models/routing";
-import type { LocaleCode } from "@/models/conversations";
-import type { CollapsedWorkspaceGroups, WorkspaceTab } from "@/models/routing";
-import type { ThemeMode } from "@/shared/theme/theme";
+import { HUB_RESOURCE_TYPE_STORAGE_KEY } from "csgclaw-ui/internal/shared/storage/keys.ts";
+import { WorkspacePaneTypes, paneFromLocation, workspaceTabForPane } from "csgclaw-ui/internal/models/routing.ts";
+import type { LocaleCode } from "csgclaw-ui/internal/models/conversations.ts";
+import type { CollapsedWorkspaceGroups, WorkspaceTab } from "csgclaw-ui/internal/models/routing.ts";
+import type { ThemeMode } from "csgclaw-ui/internal/shared/theme/theme.ts";
 import type { TurnNotificationMode } from "@/models/turnNotifications";
 
 type MaybeUpdater<T> = T | ((current: T) => T);

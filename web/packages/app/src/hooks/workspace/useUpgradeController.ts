@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { apiErrorCode, errorMessage as apiErrorMessage } from "@/api/client";
+import { apiErrorCode, errorMessage as apiErrorMessage } from "csgclaw-ui/internal/api/client.ts";
 import {
   classifyDesktopUpdateErrorKind,
   formatSidebarVersionLabel,
@@ -9,14 +9,14 @@ import {
   normalizeUpgradeStatus,
   upgradeErrorKey,
   upgradeErrorMessage,
-} from "@/models/upgradeStatus";
-import type { UpgradeChannel, UpgradePhase, UpgradeStatus } from "@/models/upgradeStatus";
+} from "csgclaw-ui/internal/models/upgradeStatus.ts";
+import type { UpgradeChannel, UpgradePhase, UpgradeStatus } from "csgclaw-ui/internal/models/upgradeStatus.ts";
 import {
   applyPlatformUpgrade,
   setPlatformUpgradeChannel,
   subscribePlatformUpgradeStatus,
-} from "@/shared/platform/updatePort";
-import { getDesktopBridge } from "@/shared/platform/desktopBridge";
+} from "csgclaw-ui/internal/shared/platform/updatePort.ts";
+import { getDesktopBridge } from "csgclaw-ui/internal/shared/platform/desktopBridge.ts";
 import type { UpgradeController, UseUpgradeControllerArgs } from "./types";
 
 export const UPGRADE_PAGE_RELOAD_DELAY_MS = 600;

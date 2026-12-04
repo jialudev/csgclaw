@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
 import { Field, TextInput, SegmentedControl } from "@/components/ui";
 import reference from "../figmaTypography.json";
-import tokenSource from "@/shared/styles/tokens.css?raw";
+import tokenSource from "csgclaw-ui/business-tokens.css?raw";
 import styles from "./TypographyFoundations.module.css";
 
 const scaleTokens: Record<string, string> = {

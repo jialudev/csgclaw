@@ -37,7 +37,7 @@ Key 无效、权限不足、余额或套餐额度不足、限流、网络异常�
 只有图片接入点时，连接检查通过模型目录验证 Key，接入点权限在生成图片时验证。
 
 Key 由后端持久化，连接目录与错误消息保持脱敏。
-官方 Logo 随应用本地打包，来源记录在 `web/packages/app/public/model-providers/SOURCES.md`。
+官方 Logo 随应用本地打包，来源记录在 `web/packages/csgclaw-ui/assets/model-providers/SOURCES.md`。
 
 ## 内置服务的余额与额度
 

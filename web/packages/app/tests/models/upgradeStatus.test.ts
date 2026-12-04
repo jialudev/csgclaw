@@ -9,8 +9,8 @@ import {
   normalizeUpgradeStatus,
   upgradeErrorMessage,
   upgradeStatusLabel,
-} from "@/models/upgradeStatus";
-import type { UpgradeStatus } from "@/models/upgradeStatus";
+} from "csgclaw-ui/internal/models/upgradeStatus.ts";
+import type { UpgradeStatus } from "csgclaw-ui/internal/models/upgradeStatus.ts";
 
 describe("upgrade status helpers", () => {
   it("formats sidebar versions as plain semver labels", () => {

@@ -1,4 +1,4 @@
-import { classNames } from "@/shared/lib/classNames";
+import { classNames } from "csgclaw-ui/internal/shared/lib/classNames.ts";
 import styles from "./WorkspaceSidebar.module.css";
 
 export function LogoWordmark() {

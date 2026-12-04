@@ -3,12 +3,12 @@ import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactElement } from "react";
 import { AgentActivityPanel } from "@/pages/AgentPage/components/AgentActivityPanel/AgentActivityPanel";
-import { AgentActivityMsgTypes, CSGCLAW_AGENT_ACTIVITY_TYPE } from "@/shared/constants/messages";
-import type { IMServerEvent } from "@/models/conversations";
+import { AgentActivityMsgTypes, CSGCLAW_AGENT_ACTIVITY_TYPE } from "csgclaw-ui/internal/shared/constants/messages.ts";
+import type { IMServerEvent } from "csgclaw-ui/internal/models/conversations.ts";
 
 const subscribeIMEventsMock = vi.fn();
 
-vi.mock("@/shared/realtime/imEvents", () => ({
+vi.mock("csgclaw-ui/internal/shared/realtime/imEvents.ts", () => ({
   subscribeIMEvents: (handler: (payload: IMServerEvent) => void) => subscribeIMEventsMock(handler),
 }));
 

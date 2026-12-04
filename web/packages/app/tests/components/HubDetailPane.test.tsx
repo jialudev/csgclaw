@@ -1,11 +1,11 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { workspaceQueryKeys } from "@/hooks/workspace/workspaceQueries";
+import { workspaceQueryKeys } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
 import { render as rtlRender, screen, within, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { useState, type ReactNode } from "react";
-import { HubDetailPane } from "@/components/business/HubDetailPane";
-import type { HubTemplate } from "@/models/hubWorkspace";
+import { HubDetailPane } from "csgclaw-ui/business/HubDetailPane";
+import type { HubTemplate } from "csgclaw-ui/internal/models/hubWorkspace.ts";
 
 function render(ui: ReactNode) {
   return rtlRender(<MemoryRouter>{ui}</MemoryRouter>);

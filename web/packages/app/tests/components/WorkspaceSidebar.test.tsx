@@ -1,17 +1,17 @@
-import { createTranslator } from "@/shared/i18n";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, useLocation } from "react-router-dom";
-import { fetchTaskConversations } from "@/api/taskConversations";
-import { emptyAuthStatus } from "@/models/auth";
-import { defaultAuthEnvironmentDraft } from "@/models/authEnvironment";
-import { WorkspacePaneTypes, WorkspaceTabs } from "@/models/routing";
+import { fetchTaskConversations } from "csgclaw-ui/internal/api/taskConversations.ts";
+import { emptyAuthStatus } from "csgclaw-ui/internal/models/auth.ts";
+import { defaultAuthEnvironmentDraft } from "csgclaw-ui/internal/models/authEnvironment.ts";
+import { WorkspacePaneTypes, WorkspaceTabs } from "csgclaw-ui/internal/models/routing.ts";
 import { WorkspaceSidebar } from "@/pages/WorkspacePage/components/WorkspaceSidebar";
 import type { WorkspaceSidebarProps } from "@/hooks/workspace/contracts/sidebar";
-import type { TranslateFn } from "@/models/conversations";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 import { createQueryWrapper } from "../helpers/queryClient";
 
-vi.mock("@/api/taskConversations", () => ({ fetchTaskConversations: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/taskConversations.ts", () => ({ fetchTaskConversations: vi.fn() }));
 
 function CurrentPath() {
   const { pathname, search } = useLocation();

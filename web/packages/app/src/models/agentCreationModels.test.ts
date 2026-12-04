@@ -1,5 +1,5 @@
-import { agentToDraft } from "@/models/agents";
-import { normalizeModelProviderCatalog } from "@/models/modelProviders";
+import { agentToDraft } from "csgclaw-ui/internal/models/agents.ts";
+import { normalizeModelProviderCatalog } from "csgclaw-ui/internal/models/modelProviders.ts";
 import { agentDraftWithAvailableModels } from "./agentCreationModels";
 
 const catalog = normalizeModelProviderCatalog({

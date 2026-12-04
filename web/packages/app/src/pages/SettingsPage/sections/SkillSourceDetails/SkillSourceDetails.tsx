@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui";
-import { skillSourceDirectories, skillVersionLabel } from "@/models/skillLibrary";
-import type { SkillSummary } from "@/models/skillhub";
-import type { LocaleCode, TranslateFn } from "@/models/conversations";
+import { skillSourceDirectories, skillVersionLabel } from "csgclaw-ui/internal/models/skillLibrary.ts";
+import type { SkillSummary } from "csgclaw-ui/internal/models/skillhub.ts";
+import type { LocaleCode, TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 import styles from "./SkillSourceDetails.module.css";
 
 export function SkillSourceDetails({ skill, locale, t }: { skill: SkillSummary; locale: LocaleCode; t: TranslateFn }) {

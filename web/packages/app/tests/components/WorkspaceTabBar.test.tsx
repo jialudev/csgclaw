@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import { WorkspaceTabBar } from "@/pages/WorkspacePage/components/WorkspaceSidebar/WorkspaceTabBar";
-import { WorkspaceTabs } from "@/models/routing";
-import type { TranslateFn } from "@/models/conversations";
+import { WorkspaceTabs } from "csgclaw-ui/internal/models/routing.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 
 const labels: Record<string, string> = {
   agentsTab: "Agents",

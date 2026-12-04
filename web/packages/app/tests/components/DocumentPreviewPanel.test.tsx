@@ -1,10 +1,10 @@
-import testDocumentPreviewPanelStyles from "@/components/business/DocumentPreviewPanel/DocumentPreviewPanel.module.css";
+import testDocumentPreviewPanelStyles from "csgclaw-ui/internal/business/DocumentPreviewPanel/DocumentPreviewPanel.module.css";
 import JSZip from "jszip";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
-import { DocumentPreviewPanel } from "@/components/business/DocumentPreviewPanel";
-import type { AttachmentPreviewItem } from "@/models/attachments";
+import { DocumentPreviewPanel } from "csgclaw-ui/business/DocumentPreviewPanel";
+import type { AttachmentPreviewItem } from "csgclaw-ui/internal/models/attachments.ts";
 
 const pdfMock = vi.hoisted(() => ({ pageCount: 1, options: undefined as Record<string, unknown> | undefined }));
 

@@ -1,13 +1,15 @@
 import { act, render } from "@testing-library/react";
 import { AppThemeSynchronizer } from "./AppThemeSynchronizer";
 import { useWorkspaceUiStore } from "@/hooks/workspace/workspaceUiStore";
-import { THEME_STORAGE_KEY } from "@/shared/storage/keys";
-import { initializeMermaidTheme } from "@/components/business/MessageContent/mermaid";
+import { THEME_STORAGE_KEY } from "csgclaw-ui/internal/shared/storage/keys.ts";
+import { initializeMermaidTheme } from "csgclaw-ui/internal/business/MessageContent/mermaid.ts";
 
 const { setThemeSource } = vi.hoisted(() => ({ setThemeSource: vi.fn().mockResolvedValue(undefined) }));
 
-vi.mock("@/components/business/MessageContent/mermaid", () => ({ initializeMermaidTheme: vi.fn() }));
-vi.mock("@/shared/platform/desktopBridge", () => ({ getDesktopBridge: () => ({ setThemeSource }) }));
+vi.mock("csgclaw-ui/internal/business/MessageContent/mermaid.ts", () => ({ initializeMermaidTheme: vi.fn() }));
+vi.mock("csgclaw-ui/internal/shared/platform/desktopBridge.ts", () => ({
+  getDesktopBridge: () => ({ setThemeSource }),
+}));
 
 afterEach(() => {
   vi.restoreAllMocks();

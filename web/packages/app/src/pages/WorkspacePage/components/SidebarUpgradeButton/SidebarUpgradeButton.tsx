@@ -1,7 +1,7 @@
 import { ArrowUpCircle, ChevronRight, X } from "lucide-react";
 import { Button, Tooltip } from "@/components/ui";
-import type { TranslateFn } from "@/models/conversations";
-import { classNames } from "@/shared/lib/classNames";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import { classNames } from "csgclaw-ui/internal/shared/lib/classNames.ts";
 import styles from "./SidebarUpgradeButton.module.css";
 
 type SidebarUpgradeButtonProps = {

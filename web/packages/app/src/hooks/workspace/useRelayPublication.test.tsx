@@ -2,10 +2,14 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { expect, it, vi } from "vitest";
-import { fetchRelayPublication, publishRelayAgent, type RelayPublicationStatus } from "@/api/relay";
-import { useRelayPublication } from "./useRelayPublication";
+import {
+  fetchRelayPublication,
+  publishRelayAgent,
+  type RelayPublicationStatus,
+} from "csgclaw-ui/internal/api/relay.ts";
+import { useRelayPublication } from "csgclaw-ui/internal/hooks/workspace/useRelayPublication.ts";
 
-vi.mock("@/api/relay", () => ({
+vi.mock("csgclaw-ui/internal/api/relay.ts", () => ({
   fetchRelayPublication: vi.fn(),
   publishRelayAgent: vi.fn(),
   unpublishRelayAgent: vi.fn(),

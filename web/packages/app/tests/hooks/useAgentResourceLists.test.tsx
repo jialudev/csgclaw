@@ -1,10 +1,13 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
-import { fetchAgentSkillBatch, fetchAgentMCPBatch } from "@/api/agentResources";
+import { fetchAgentSkillBatch, fetchAgentMCPBatch } from "csgclaw-ui/internal/api/agentResources.ts";
 import { useAgentResourceLists } from "@/hooks/workspace/useAgentResourceLists";
-import { workspaceQueryKeys } from "@/hooks/workspace/workspaceQueries";
+import { workspaceQueryKeys } from "csgclaw-ui/internal/hooks/workspace/workspaceQueries.ts";
 import { createQueryWrapper } from "../helpers/queryClient";
 
-vi.mock("@/api/agentResources", () => ({ fetchAgentSkillBatch: vi.fn(), fetchAgentMCPBatch: vi.fn() }));
+vi.mock("csgclaw-ui/internal/api/agentResources.ts", () => ({
+  fetchAgentSkillBatch: vi.fn(),
+  fetchAgentMCPBatch: vi.fn(),
+}));
 it("appends resources, refreshes mutations, and isolates agents", async () => {
   let total = 25;
   let enabled = true;

@@ -2,9 +2,9 @@ import { useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import { useEffect, useState, type PropsWithChildren } from "react";
 import { ArrowLeft, ArrowRight, PanelLeft, RotateCw } from "lucide-react";
 import { Button, Tooltip } from "@/components/ui";
-import { getDesktopBridge, type DesktopPlatform } from "@/shared/platform/desktopBridge";
-import type { TranslateFn } from "@/models/conversations";
-import { createTranslator } from "@/shared/i18n";
+import { getDesktopBridge, type DesktopPlatform } from "csgclaw-ui/internal/shared/platform/desktopBridge.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 import styles from "./DesktopChrome.module.css";
 
 export function DesktopChrome({

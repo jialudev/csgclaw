@@ -4,7 +4,7 @@ import {
   normalizeAgentRuntime,
   normalizeAgentRuntimeList,
   upsertAgentRuntime,
-} from "@/models/agentRuntimes";
+} from "csgclaw-ui/internal/models/agentRuntimes.ts";
 
 describe("agent runtimes", () => {
   it("normalizes the API list and keeps Codex and DSH before Claude Code", () => {

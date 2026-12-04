@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import type { LocaleCode } from "@/models/conversations";
+import type { LocaleCode } from "csgclaw-ui/internal/models/conversations.ts";
 import { createLabText } from "./translation";
 
 type LabLocaleValue = { locale: LocaleCode; setLocale: (locale: LocaleCode) => void; text: (source: string) => string };

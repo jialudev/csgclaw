@@ -1,10 +1,10 @@
-import testConversationAttachmentsStyles from "@/components/business/ConversationPane/ConversationAttachments.module.css";
+import testConversationAttachmentsStyles from "csgclaw-ui/internal/business/ConversationPane/ConversationAttachments.module.css";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
-import { MessageAttachments } from "@/components/business/ConversationPane/ConversationAttachments";
-import type { MessageAttachment } from "@/models/attachments";
-import type { TranslateFn } from "@/models/conversations";
+import { MessageAttachments } from "csgclaw-ui/internal/business/ConversationPane/ConversationAttachments.tsx";
+import type { MessageAttachment } from "csgclaw-ui/internal/models/attachments.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 
 const t: TranslateFn = (key, params) => {
   const labels: Record<string, string> = {

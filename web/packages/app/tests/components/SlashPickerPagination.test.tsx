@@ -1,9 +1,9 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { SlashPicker } from "@/components/business/ConversationPane/SlashPicker";
-import { handleSlashPickerNavigation } from "@/components/business/ConversationPane/slashPickerNavigation";
+import { SlashPicker } from "csgclaw-ui/internal/business/ConversationPane/SlashPicker.tsx";
+import { handleSlashPickerNavigation } from "csgclaw-ui/internal/business/ConversationPane/slashPickerNavigation.ts";
 import type { KeyboardEvent } from "react";
 import userEvent from "@testing-library/user-event";
-import { createTranslator } from "@/shared/i18n";
+import { createTranslator } from "csgclaw-ui/internal/shared/i18n/index.ts";
 
 it("exposes retry and prevents duplicate load-more requests while pending", async () => {
   const user = userEvent.setup();

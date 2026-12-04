@@ -1,21 +1,27 @@
 import type { UseQueryResult } from "@tanstack/react-query";
 import type { RefObject } from "react";
 import type { Location, NavigateFunction } from "react-router-dom";
-import type { FetchAgentsOptions } from "@/api/agents";
-import type { FetchVersionOptions } from "@/api/app";
-import type { AgentDetailPaneProps } from "@/components/business/AgentDetails";
-import type { MessageAction, MessageActionFeedback, MessageLike } from "@/components/business/MessageContent/types";
-import type { AgentLike, AgentProfileLike, RuntimeBootstrapConfig } from "@/models/agents";
-import type { CloudAgent, CloudAgentAvatarMetadata } from "@/models/cloudAgents";
-import type { IMConversation, IMData, IMUser, LocaleCode, TranslateFn, UsersById } from "@/models/conversations";
-import type { HubTemplate } from "@/models/hubWorkspace";
-import type { ModelProviderCatalog } from "@/models/modelProviders";
-import type { CollapsedWorkspaceGroups, WorkspacePane, WorkspaceTab } from "@/models/routing";
-import type { SkillSummary } from "@/models/skillhub";
-import type { UpgradeChannel, UpgradePhase, UpgradeStatus } from "@/models/upgradeStatus";
-import type { ThemeMode } from "@/shared/theme/theme";
+import type { FetchAgentsOptions } from "csgclaw-ui/internal/api/agents.ts";
+import type { FetchVersionOptions } from "csgclaw-ui/internal/api/app.ts";
+import type { MessageAction, MessageActionFeedback, MessageLike } from "csgclaw-ui/business/MessageContent";
+import type { AgentLike, AgentProfileLike, RuntimeBootstrapConfig } from "csgclaw-ui/internal/models/agents.ts";
+import type { CloudAgent, CloudAgentAvatarMetadata } from "csgclaw-ui/internal/models/cloudAgents.ts";
+import type {
+  IMConversation,
+  IMData,
+  IMUser,
+  LocaleCode,
+  TranslateFn,
+  UsersById,
+} from "csgclaw-ui/internal/models/conversations.ts";
+import type { HubTemplate } from "csgclaw-ui/internal/models/hubWorkspace.ts";
+import type { ModelProviderCatalog } from "csgclaw-ui/internal/models/modelProviders.ts";
+import type { CollapsedWorkspaceGroups, WorkspacePane, WorkspaceTab } from "csgclaw-ui/internal/models/routing.ts";
+import type { SkillSummary } from "csgclaw-ui/internal/models/skillhub.ts";
+import type { UpgradeChannel, UpgradePhase, UpgradeStatus } from "csgclaw-ui/internal/models/upgradeStatus.ts";
+import type { ThemeMode } from "csgclaw-ui/internal/shared/theme/theme.ts";
 import type { ConfigSettingsDraft } from "@/models/configSettings";
-import type { CLIProxyAuthStatusMap } from "./useCLIProxyAuthStatuses";
+import type { CLIProxyAuthStatusMap } from "csgclaw-ui/internal/hooks/workspace/useCLIProxyAuthStatuses.ts";
 import type { ConfigPhase } from "./useConfigController";
 import type { WorkspaceUiState } from "./workspaceUiStore";
 import type { ParticipantWorkStatus } from "./useParticipantWorkStatus";
@@ -299,10 +305,4 @@ export type UseAgentControllerArgs = {
   t: TranslateFn;
 };
 
-export type AgentDetailSidePanelProps = AgentDetailPaneProps & {
-  hasUnsavedDescription?: boolean;
-  onClose: (
-    restoreFocus?: boolean,
-    options?: { skipUnsavedCheck?: boolean },
-  ) => boolean | void | Promise<boolean | void>;
-};
+export type { AgentDetailSidePanelProps } from "csgclaw-ui/business/ConversationWorkspace";

@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { ReasoningControls } from "@/components/business/ProfileControls";
+import { ReasoningControls } from "csgclaw-ui/business/ProfileControls";
 
 const labels: Record<string, string> = {
   profileReasoning: "Reasoning",

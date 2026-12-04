@@ -1,4 +1,4 @@
-import { createUUID } from "@/shared/lib/uuid";
+import { createUUID } from "csgclaw-ui/internal/shared/lib/uuid.ts";
 import { webcrypto } from "node:crypto";
 
 afterEach(() => vi.unstubAllGlobals());

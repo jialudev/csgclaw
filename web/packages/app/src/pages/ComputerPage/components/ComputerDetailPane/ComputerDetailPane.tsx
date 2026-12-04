@@ -1,13 +1,13 @@
 import { ComputerAgentList } from "./ComputerAgentList";
-import { EntityAvatar, EntityHeader, EntityPane } from "@/components/business/EntityDetail";
+import { EntityAvatar, EntityHeader, EntityPane } from "csgclaw-ui/business/EntityDetail";
 import computerDetailPaneStyles from "./ComputerDetailPane.module.css";
-import { isAgentRunning } from "@/models/agents";
-import { ComputerIcon } from "@/components/business/Icons";
+import { isAgentRunning } from "csgclaw-ui/internal/models/agents.ts";
+import { ComputerIcon } from "csgclaw-ui/business/Icons";
 import { StatusBadge } from "@/components/ui";
-import type { AgentLike } from "@/models/agents";
-import type { IMConversation, TranslateFn } from "@/models/conversations";
-import { AgentRuntimeSection } from "@/components/business/AgentRuntimeSection";
-import type { AgentRuntimeSectionProps } from "@/components/business/AgentRuntimeSection";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
+import type { IMConversation, TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import { AgentRuntimeSection } from "csgclaw-ui/business/AgentRuntimeSection";
+import type { AgentRuntimeSectionProps } from "csgclaw-ui/business/AgentRuntimeSection";
 
 type VoidOrPromise = void | Promise<void>;
 

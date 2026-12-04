@@ -1,5 +1,10 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { fetchFileLocation, fetchWorkspaceDirectory, fileContentURL, openFileLocation } from "@/api/chatFiles";
+import {
+  fetchFileLocation,
+  fetchWorkspaceDirectory,
+  fileContentURL,
+  openFileLocation,
+} from "csgclaw-ui/internal/api/chatFiles.ts";
 
 afterEach(() => vi.unstubAllGlobals());
 

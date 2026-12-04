@@ -1,6 +1,6 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { useSearchMessageNavigation } from "./useSearchMessageNavigation";
-import { MESSAGE_LIST_NAVIGATE_EVENT } from "@/shared/constants/workspace";
+import { MESSAGE_LIST_NAVIGATE_EVENT } from "csgclaw-ui/internal/shared/constants/workspace.ts";
 
 it("waits for the selected conversation and positions the matching message", async () => {
   const list = document.createElement("div");

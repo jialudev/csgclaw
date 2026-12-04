@@ -1,8 +1,8 @@
 import { CalendarDays, ChevronDown, Clock } from "lucide-react";
 import { useRef, useState } from "react";
 import { Button, PopoverContent, PopoverRoot, PopoverTrigger } from "@/components/ui";
-import type { TranslateFn } from "@/models/conversations";
-import { classNames } from "@/shared/lib/classNames";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import { classNames } from "csgclaw-ui/internal/shared/lib/classNames.ts";
 import { CalendarMonth } from "./CalendarMonth";
 import { displayDate, displayDateTime, localDateISO, pad2, parseClock, parseISODate } from "./calendarUtils";
 import { TimeColumns } from "./TimeColumns";

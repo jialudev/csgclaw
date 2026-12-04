@@ -1,10 +1,10 @@
 import { createRef } from "react";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import type { ConversationPaneProps } from "@/components/business/ConversationPane";
+import type { ConversationPaneProps } from "csgclaw-ui/business/ConversationPane";
 import { FloatingChat } from "@/pages/WorkspacePage/components/FloatingChat";
-import type { IMConversation, IMUser, TranslateFn } from "@/models/conversations";
-import { AgentActivityMsgTypes, CSGCLAW_AGENT_ACTIVITY_TYPE } from "@/shared/constants/messages";
+import type { IMConversation, IMUser, TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import { AgentActivityMsgTypes, CSGCLAW_AGENT_ACTIVITY_TYPE } from "csgclaw-ui/internal/shared/constants/messages.ts";
 
 const GUIDE_STORAGE_KEY = "csgclaw:floating-chat:manager-guide:v1";
 

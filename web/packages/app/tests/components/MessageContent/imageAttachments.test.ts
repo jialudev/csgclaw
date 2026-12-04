@@ -1,6 +1,6 @@
-import { resolveImageAttachmentURL } from "@/components/business/MessageContent/imageAttachments";
-import { renderMarkdownWithCitations } from "@/components/business/MessageContent/markdown";
-import type { MessageAttachment } from "@/models/attachments";
+import { resolveImageAttachmentURL } from "csgclaw-ui/internal/business/MessageContent/imageAttachments.ts";
+import { renderMarkdownWithCitations } from "csgclaw-ui/internal/business/MessageContent/markdown.ts";
+import type { MessageAttachment } from "csgclaw-ui/internal/models/attachments.ts";
 
 const attachment: MessageAttachment = {
   id: "qr-image",

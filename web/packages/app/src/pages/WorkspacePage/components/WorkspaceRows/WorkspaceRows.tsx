@@ -8,8 +8,8 @@ import {
   isAgentRestartNeeded,
   isAgentUpgradeNeeded,
   notificationBotMetaLabel,
-} from "@/models/agents";
-import { providerNameForProviderID } from "@/models/modelProviders";
+} from "csgclaw-ui/internal/models/agents.ts";
+import { providerNameForProviderID } from "csgclaw-ui/internal/models/modelProviders.ts";
 import {
   formatConversationPreview,
   formatMessagePreviewText,
@@ -21,23 +21,23 @@ import {
   resolveAgentForUser,
   resolveConversationUser,
   RoomTypes,
-} from "@/models/conversations";
-import { MessagePreviewText } from "@/components/business/MessageContent";
-import { ChevronIcon, ComputerIcon, RoomPlusIcon, RoomsIcon } from "@/components/business/Icons";
+} from "csgclaw-ui/internal/models/conversations.ts";
+import { MessagePreviewText } from "csgclaw-ui/business/MessageContent";
+import { ChevronIcon, ComputerIcon, RoomPlusIcon, RoomsIcon } from "csgclaw-ui/business/Icons";
 import { IconButton, Tooltip } from "@/components/ui";
-import { AgentAvatarContent } from "@/components/business/AgentAvatar";
-import { avatarFallbackText } from "@/shared/avatar";
-import { localizeRole } from "@/shared/i18n";
-import { RoomAvatar, resolveRoomAvatarMembers } from "@/components/business/RoomAvatar";
-import { classNames } from "@/shared/lib/classNames";
+import { AgentAvatarContent } from "csgclaw-ui/business/AgentAvatar";
+import { avatarFallbackText } from "csgclaw-ui/internal/shared/avatar.ts";
+import { localizeRole } from "csgclaw-ui/internal/shared/i18n/index.ts";
+import { RoomAvatar, resolveRoomAvatarMembers } from "csgclaw-ui/business/RoomAvatar";
+import { classNames } from "csgclaw-ui/internal/shared/lib/classNames.ts";
 import {
   conversationPendingQuestionCount,
   isAutonomousCoordinationNotice,
   threadPendingQuestionCount,
-} from "@/models/agentActivity";
+} from "csgclaw-ui/internal/models/agentActivity.ts";
 import styles from "./WorkspaceRows.module.css";
 import type { DragEvent, ReactNode } from "react";
-import type { AgentLike } from "@/models/agents";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
 import type {
   IMConversation,
   IMMessage,
@@ -46,7 +46,7 @@ import type {
   ThreadView,
   TranslateFn,
   UsersById,
-} from "@/models/conversations";
+} from "csgclaw-ui/internal/models/conversations.ts";
 
 export type WorkspaceGroupProps = {
   addIcon?: ReactNode;

@@ -18,9 +18,9 @@ import { useId, useRef } from "react";
 import { CreationExitDialog } from "../CreationExitDialog";
 import { useCreationExit, type CreationDraftExit } from "../useCreationExit";
 import styles from "./CreateTeamModal.module.css";
-import { toggleSelection } from "@/shared/lib/collections";
-import type { AgentLike } from "@/models/agents";
-import type { TranslateFn } from "@/models/conversations";
+import { toggleSelection } from "csgclaw-ui/internal/shared/lib/collections.ts";
+import type { AgentLike } from "csgclaw-ui/internal/models/agents.ts";
+import type { TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
 import type { Dispatch, SetStateAction } from "react";
 
 type CreateTeamModalProps = {

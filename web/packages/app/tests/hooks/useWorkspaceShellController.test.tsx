@@ -1,10 +1,10 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { useState } from "react";
 import { useWorkspaceShellController } from "@/hooks/workspace/useWorkspaceShellController";
-import { WorkspacePaneTypes, WorkspaceTabs } from "@/models/routing";
-import type { IMConversation, TranslateFn } from "@/models/conversations";
-import type { WorkspaceTab } from "@/models/routing";
-import { HUB_NEW_BADGE_SEEN_STORAGE_KEY } from "@/shared/storage/keys";
+import { WorkspacePaneTypes, WorkspaceTabs } from "csgclaw-ui/internal/models/routing.ts";
+import type { IMConversation, TranslateFn } from "csgclaw-ui/internal/models/conversations.ts";
+import type { WorkspaceTab } from "csgclaw-ui/internal/models/routing.ts";
+import { HUB_NEW_BADGE_SEEN_STORAGE_KEY } from "csgclaw-ui/internal/shared/storage/keys.ts";
 
 const rooms: IMConversation[] = [
   {

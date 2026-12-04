@@ -4,8 +4,8 @@ import {
   templatePublicationDestination,
   templatePublicationTarget,
   templateVersionLabel,
-} from "@/models/templatePublication";
-import type { HubTemplate } from "@/models/hubWorkspace";
+} from "csgclaw-ui/internal/models/templatePublication.ts";
+import type { HubTemplate } from "csgclaw-ui/internal/models/hubWorkspace.ts";
 
 const local: HubTemplate = {
   id: "local.renamed",
